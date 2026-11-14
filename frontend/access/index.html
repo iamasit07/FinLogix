@@ -1,452 +1,716 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Access</title>
-  <link rel="stylesheet" href="../assets/css/style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinLogix — Access</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
     <!-- Fixed Left Sidebar: Universal Navigation -->
-  <aside class="sidebar">
-    <div class="brand-box">
-      <span class="brand-title">FinLogix</span>
-      <span class="brand-tag">SGB Platform</span>
-    </div>
-    <div class="nav-section-label">Services</div>
-    <ul class="nav-list">
-      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
-      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
-      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link active"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
-    </ul>
-    <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
-      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
-    </div>
-  </aside>
-
-  <!-- Main Content Shell -->
-  <div class="main-wrapper">
-        <!-- Fixed Topbar -->
-    <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+    <aside class="sidebar">
+      <div class="brand-box">
+        <span class="brand-title">FinLogix</span>
+        <span class="brand-tag">SGB Platform</span>
       </div>
-    </header>
-
-    <main class="workspace">
-      <!-- Page Header -->
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Access</h1>
-          <div class="rbac-bar">
-            <span class="rbac-badge">Business Owner</span>
-            <span class="rbac-badge">Platform Administrator</span>
-          </div>
-        </div>
+      <div class="nav-section-label">Services</div>
+      <ul class="nav-list">
+        <li>
+          <a href="../dashboard/index.html" class="nav-link"
+            ><span>Dashboard</span
+            ><span class="nav-level-pill">Overview</span></a
+          >
+        </li>
+        <li>
+          <a href="../finance/index.html" class="nav-link"
+            ><span>Finance &amp; Accounting</span
+            ><span class="nav-level-pill">L1 / L2</span></a
+          >
+        </li>
+        <li>
+          <a href="../inventory/index.html" class="nav-link"
+            ><span>Inventory</span><span class="nav-level-pill">L3</span></a
+          >
+        </li>
+        <li>
+          <a href="../procurement/index.html" class="nav-link"
+            ><span>Procurement</span><span class="nav-level-pill">L3</span></a
+          >
+        </li>
+        <li>
+          <a href="../logistics/index.html" class="nav-link"
+            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
+          >
+        </li>
+        <li>
+          <a href="../sales/index.html" class="nav-link"
+            ><span>Sales</span><span class="nav-level-pill">L3</span></a
+          >
+        </li>
+        <li>
+          <a href="../approvals/index.html" class="nav-link"
+            ><span>Approvals</span
+            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+          >
+        </li>
+        <li>
+          <a href="../access/index.html" class="nav-link active"
+            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+          >
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <button
+          id="btn-reset-db"
+          class="btn btn-secondary btn-sm"
+          style="margin-top: 8px; width: 100%; font-size: 12px;"
+        >
+          Reset Demo Data
+        </button>
       </div>
+    </aside>
 
-      <!-- Quick Metrics -->
-      <div class="kpi-grid">
-        <div class="card">
-          <span class="kpi-label">Total Accounts</span>
-          <span class="kpi-value">12 Users</span>
-          <span class="kpi-sub">All Active</span>
+    <!-- Main Content Shell -->
+    <div class="main-wrapper">
+      <!-- Fixed Topbar -->
+      <header class="topbar">
+        <div class="pov-indicator">
+          Active Perspective: Business Owner / Management
         </div>
-        <div class="card">
-          <span class="kpi-label">Executive &bull; L1</span>
-          <span class="kpi-value">1 Owner</span>
-          <span class="kpi-sub">Unrestricted Authority</span>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <a href="../dashboard/index.html#alerts" style="text-decoration: none"
+            ><span class="badge badge-danger">3 Active Alerts</span></a
+          >
+          <span>Ramesh Logistics Pvt Ltd</span>
         </div>
-        <div class="card">
-          <span class="kpi-label">Managerial &bull; L2</span>
-          <span class="kpi-value">2 Managers</span>
-          <span class="kpi-sub">Senior Mgr &bull; Accountant</span>
-        </div>
-        <div class="card">
-          <span class="kpi-label">Operational &bull; L3</span>
-          <span class="kpi-value">9 Officers</span>
-          <span class="kpi-sub">Inventory &bull; Procurement &bull; Sales</span>
-        </div>
-      </div>
+      </header>
 
-      <!-- Employee Access Matrix Table -->
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Employee Access</span>
-          <span class="badge badge-success">7 Configured Accounts</span>
-        </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
-          Active employee credentials and assigned authority tiers. Click "Edit" to modify role delegations in the access management panel below.
-        </p>
-        <div class="table-wrap">
-          <table id="employee-table">
-            <thead>
-              <tr>
-                <th>Employee Name</th>
-                <th>Corporate Email</th>
-                <th>Department</th>
-                <th>Assigned Roles</th>
-                <th>Authority Level</th>
-                <th>Assigned Facilities</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ramesh Gupta</strong></td>
-                <td>ramesh@rameshlogistics.in</td>
-                <td>Executive Management</td>
-                <td><span class="badge badge-success">Business Owner</span></td>
-                <td><strong>Level 1 (Full Owner)</strong></td>
-                <td>All Facilities</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr style="background:#f0fdf4;">
-                <td><strong>Arjun Mehta</strong></td>
-                <td>arjun@rameshlogistics.in</td>
-                <td>Operations Management</td>
-                <td>
-                  <span class="badge badge-success" style="margin-right:4px;">Senior Manager</span>
-                  <span class="badge badge-muted">Inventory Manager</span>
-                </td>
-                <td><strong>Level 2 (Managerial)</strong></td>
-                <td>Noida, Gurugram</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-primary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>Sunita Rao</strong></td>
-                <td>sunita@rameshlogistics.in</td>
-                <td>Finance &amp; Accounts</td>
-                <td><span class="badge badge-success">Accountant</span></td>
-                <td><strong>Level 2 (Managerial)</strong></td>
-                <td>All Facilities</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>Vikram Singh</strong></td>
-                <td>vikram@rameshlogistics.in</td>
-                <td>Warehousing &amp; Inventory</td>
-                <td><span class="badge badge-muted">Inventory Manager</span></td>
-                <td><strong>Level 3 (Operations)</strong></td>
-                <td>WH-NOI-03 (Noida)</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>Amit Verma</strong></td>
-                <td>amit@rameshlogistics.in</td>
-                <td>Vendor Procurement</td>
-                <td><span class="badge badge-muted">Procurement Officer</span></td>
-                <td><strong>Level 3 (Operations)</strong></td>
-                <td>All Facilities</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>Deepak Yadav</strong></td>
-                <td>deepak@rameshlogistics.in</td>
-                <td>Dispatch &amp; Transport</td>
-                <td><span class="badge badge-muted">Logistics Manager</span></td>
-                <td><strong>Level 3 (Operations)</strong></td>
-                <td>All Facilities</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>Priya Sharma</strong></td>
-                <td>priya@rameshlogistics.in</td>
-                <td>Commercial Sales</td>
-                <td><span class="badge badge-muted">Sales Officer</span></td>
-                <td><strong>Level 3 (Operations)</strong></td>
-                <td>WH-MRT-02 (Meerut)</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td><a href="#update-mode" class="btn btn-secondary btn-sm">Edit &rarr;</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Task 4: Rebuilt User Provisioning & Access Modification Workflow -->
-      <div class="card-header" style="margin-top:20px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #bbf7d0;">
-        <span class="card-title">Manage Access</span>
-        <span class="badge badge-muted">Role &amp; Authority Configuration</span>
-      </div>
-
-      <!-- Mode Selector Bar (Create New vs. Update Existing) -->
-      <div class="option-bar">
-        <a href="#create-mode" class="option-btn active">
-          <span>+ Create New User</span>
-        </a>
-        <a href="#update-mode" class="option-btn">
-          <span>Update Existing User Access</span>
-        </a>
-      </div>
-
-      <!-- Mode 1: Create New User Form -->
-      <div id="create-mode" class="card">
-        <div class="card-header">
-          <span class="card-title">Create User</span>
-          <span class="badge badge-success">Step 1 of 2: Profile &bull; Step 2: Roles</span>
-        </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
-          Onboard a new employee to the FinLogix tenant workspace. Senior Manager and Accountant roles require Business Owner (Level 1) sign-off.
-        </p>
-
-        <form id="form-create-user">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="new-user-name">Employee Full Name</label>
-            <input id="new-user-name" class="form-control" type="text" placeholder="e.g. Neha Kapoor" required />
-          </div>
-          <div class="form-group">
-            <label for="new-user-email">Corporate Email</label>
-            <input id="new-user-email" class="form-control" type="email" placeholder="e.g. neha@rameshlogistics.in" required />
-          </div>
-          <div class="form-group">
-            <label for="new-user-phone">Primary Phone</label>
-            <input id="new-user-phone" class="form-control" type="text" placeholder="e.g. +91 98451 22334" />
-          </div>
-          <div class="form-group">
-            <label for="new-user-dept">Department</label>
-            <select id="new-user-dept" class="form-control">
-              <option>Supply Chain &amp; Warehousing</option>
-              <option>Procurement &amp; Vendor Relations</option>
-              <option>Logistics &amp; Transport</option>
-              <option>Commercial Sales</option>
-              <option>Finance &amp; Accounts</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="new-user-facility">Assigned Facility Scope</label>
-            <select id="new-user-facility" class="form-control">
-              <option>All Facilities (Tenant Wide)</option>
-              <option>Gurugram Regional Hub (WH-GGN-01)</option>
-              <option>Noida Facility (WH-NOI-03)</option>
-              <option>Meerut Distribution Center (WH-MRT-02)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="new-user-password">Initial Password</label>
-            <input id="new-user-password" class="form-control password-field" type="password" placeholder="At least 8 chars (alphanumeric + symbol)" required />
-            <div class="password-checklist">
-              <span class="checklist-item checklist-length">&bull; At least 8 characters</span>
-              <span class="checklist-item checklist-alphanumeric">&bull; Contains letters and numbers</span>
-              <span class="checklist-item checklist-special">&bull; Contains at least 1 special character (!@#$...)</span>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="new-user-confirm-password">Confirm Password</label>
-            <input id="new-user-confirm-password" class="form-control" type="password" placeholder="Confirm password" required />
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:10px;background:#f8fafc;">
-          <div class="card-header">
-            <span class="card-title">Assign Roles</span>
-            <span class="badge badge-muted">Multi-Role Selection Supported</span>
-          </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cb-new-proc"><input id="cb-new-proc" type="checkbox" /> Procurement Officer (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-new-inv"><input id="cb-new-inv" type="checkbox" checked /> Inventory Manager (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-new-log"><input id="cb-new-log" type="checkbox" /> Logistics Manager (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-new-sales"><input id="cb-new-sales" type="checkbox" /> Sales Officer (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-new-sen"><input id="cb-new-sen" type="checkbox" disabled /> Senior Manager (Level 2) <span class="badge badge-danger">🔒 Owner Only</span></label>
-            </div>
-            <div class="form-group">
-              <label for="cb-new-acc"><input id="cb-new-acc" type="checkbox" disabled /> Accountant (Level 2) <span class="badge badge-danger">🔒 Owner Only</span></label>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-          <button type="submit" class="btn btn-primary">Create User Account &amp; Grant Access</button>
-        </div>
-      </form>
-      </div>
-
-      <!-- Mode 2: Update Existing User Access Form -->
-      <div id="update-mode" class="card" style="border-top:3px solid var(--primary);">
-        <div class="card-header">
+      <main class="workspace">
+        <!-- Page Header -->
+        <div class="page-header">
           <div>
-            <span class="card-title">Update User</span>
-            <span class="badge badge-warn" style="margin-left:8px;">Editing Existing Credentials</span>
-          </div>
-          <span class="badge badge-success">User Selected: Arjun Mehta</span>
-        </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
-          Choose any active employee to adjust their assigned operational roles, facility clearances, or account status.
-        </p>
-
-        <form id="form-update-user">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="update-user-select">Select Employee to Update</label>
-            <select id="update-user-select" class="form-control" style="font-weight:700;">
-              <option selected>Arjun Mehta &bull; Operations Management (Level 2)</option>
-              <option>Vikram Singh &bull; Warehousing &amp; Inventory (Level 3)</option>
-              <option>Priya Sharma &bull; Commercial Sales (Level 3)</option>
-              <option>Amit Verma &bull; Vendor Procurement (Level 3)</option>
-              <option>Deepak Yadav &bull; Dispatch &amp; Transport (Level 3)</option>
-              <option>Sunita Rao &bull; Finance &amp; Accounts (Level 2)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="update-user-email">Corporate Email</label>
-            <input id="update-user-email" class="form-control" type="text" value="arjun@rameshlogistics.in" readonly />
-          </div>
-          <div class="form-group">
-            <label for="update-user-authority">Current Authority Level</label>
-            <input id="update-user-authority" class="form-control" type="text" value="Level 2 (Senior Managerial Sign-Off)" readonly />
-          </div>
-          <div class="form-group">
-            <label for="update-user-facilities">Assigned Facilities</label>
-            <select id="update-user-facilities" class="form-control">
-              <option selected>Noida Facility &amp; Gurugram Hub</option>
-              <option>All Facilities (Tenant Wide)</option>
-              <option>Gurugram Regional Hub Only</option>
-              <option>Meerut Distribution Center Only</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="update-user-status">Account Status</label>
-            <select id="update-user-status" class="form-control">
-              <option selected>Active (Unrestricted)</option>
-              <option>Suspended (Access Paused)</option>
-              <option>Revoked (Departed Personnel)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="update-user-password">Reset Password (Optional)</label>
-            <input id="update-user-password" class="form-control password-field" type="password" placeholder="New password (8+ alphanumeric + symbol)" />
-            <div class="password-checklist">
-              <span class="checklist-item checklist-length">&bull; At least 8 characters</span>
-              <span class="checklist-item checklist-alphanumeric">&bull; Contains letters and numbers</span>
-              <span class="checklist-item checklist-special">&bull; Contains at least 1 special character (!@#$...)</span>
+            <h1 class="page-title">Access</h1>
+            <div class="rbac-bar">
+              <span class="rbac-badge">Business Owner</span>
+              <span class="rbac-badge">Platform Administrator</span>
             </div>
           </div>
         </div>
 
-        <div class="card" style="margin-top:10px;background:#f8fafc;">
+        <!-- Quick Metrics -->
+        <div class="kpi-grid">
+          <div class="card">
+            <span class="kpi-label">Total Accounts</span>
+            <span class="kpi-value">12 Users</span>
+            <span class="kpi-sub">All Active</span>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Executive &bull; L1</span>
+            <span class="kpi-value">1 Owner</span>
+            <span class="kpi-sub">Unrestricted Authority</span>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Managerial &bull; L2</span>
+            <span class="kpi-value">2 Managers</span>
+            <span class="kpi-sub">Senior Mgr &bull; Accountant</span>
+          </div>
+          <div class="card">
+            <span class="kpi-label">Operational &bull; L3</span>
+            <span class="kpi-value">9 Officers</span>
+            <span class="kpi-sub"
+              >Inventory &bull; Procurement &bull; Sales</span
+            >
+          </div>
+        </div>
+
+        <!-- Employee Access Matrix Table -->
+        <div class="card">
           <div class="card-header">
-            <span class="card-title">Modify Assigned Roles</span>
-            <span class="badge badge-success">Effective Permissions = Union of All Roles</span>
+            <span class="card-title">Employee Access</span>
+            <span class="badge badge-success">7 Configured Accounts</span>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cb-up-proc"><input id="cb-up-proc" type="checkbox" /> Procurement Officer (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-up-inv"><input id="cb-up-inv" type="checkbox" checked /> Inventory Manager (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-up-log"><input id="cb-up-log" type="checkbox" /> Logistics Manager (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-up-sales"><input id="cb-up-sales" type="checkbox" /> Sales Officer (Level 3)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-up-sen"><input id="cb-up-sen" type="checkbox" checked /> Senior Manager (Level 2)</label>
-            </div>
-            <div class="form-group">
-              <label for="cb-up-acc"><input id="cb-up-acc" type="checkbox" /> Accountant (Level 2)</label>
-            </div>
+          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+            Active employee credentials and assigned authority tiers. Click
+            "Edit" to modify role delegations in the access management panel
+            below.
+          </p>
+          <div class="table-wrap">
+            <table id="employee-table">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Corporate Email</th>
+                  <th>Department</th>
+                  <th>Assigned Roles</th>
+                  <th>Authority Level</th>
+                  <th>Assigned Facilities</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ramesh Gupta</strong></td>
+                  <td>ramesh@rameshlogistics.in</td>
+                  <td>Executive Management</td>
+                  <td>
+                    <span class="badge badge-success">Business Owner</span>
+                  </td>
+                  <td><strong>Level 1 (Full Owner)</strong></td>
+                  <td>All Facilities</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr style="background: #f0fdf4">
+                  <td><strong>Arjun Mehta</strong></td>
+                  <td>arjun@rameshlogistics.in</td>
+                  <td>Operations Management</td>
+                  <td>
+                    <span class="badge badge-success" style="margin-right: 4px"
+                      >Senior Manager</span
+                    >
+                    <span class="badge badge-muted">Inventory Manager</span>
+                  </td>
+                  <td><strong>Level 2 (Managerial)</strong></td>
+                  <td>Noida, Gurugram</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-primary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Sunita Rao</strong></td>
+                  <td>sunita@rameshlogistics.in</td>
+                  <td>Finance &amp; Accounts</td>
+                  <td><span class="badge badge-success">Accountant</span></td>
+                  <td><strong>Level 2 (Managerial)</strong></td>
+                  <td>All Facilities</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Vikram Singh</strong></td>
+                  <td>vikram@rameshlogistics.in</td>
+                  <td>Warehousing &amp; Inventory</td>
+                  <td>
+                    <span class="badge badge-muted">Inventory Manager</span>
+                  </td>
+                  <td><strong>Level 3 (Operations)</strong></td>
+                  <td>WH-NOI-03 (Noida)</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Amit Verma</strong></td>
+                  <td>amit@rameshlogistics.in</td>
+                  <td>Vendor Procurement</td>
+                  <td>
+                    <span class="badge badge-muted">Procurement Officer</span>
+                  </td>
+                  <td><strong>Level 3 (Operations)</strong></td>
+                  <td>All Facilities</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Deepak Yadav</strong></td>
+                  <td>deepak@rameshlogistics.in</td>
+                  <td>Dispatch &amp; Transport</td>
+                  <td>
+                    <span class="badge badge-muted">Logistics Manager</span>
+                  </td>
+                  <td><strong>Level 3 (Operations)</strong></td>
+                  <td>All Facilities</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Priya Sharma</strong></td>
+                  <td>priya@rameshlogistics.in</td>
+                  <td>Commercial Sales</td>
+                  <td><span class="badge badge-muted">Sales Officer</span></td>
+                  <td><strong>Level 3 (Operations)</strong></td>
+                  <td>WH-MRT-02 (Meerut)</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <a href="#update-mode" class="btn btn-secondary btn-sm"
+                      >Edit &rarr;</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:12px;color:var(--text-muted);">Last Modified: 12-Nov-2026 by Ramesh Gupta (Owner)</span>
-          <div style="display:flex;gap:10px;">
-            <a href="#create-mode" class="btn btn-secondary">Switch to Create User</a>
-            <button type="submit" class="btn btn-primary btn-toast-trigger" data-toast-msg="Saved updated user permissions!">Save Updated Permissions</button>
+        <!-- Task 4: Rebuilt User Provisioning & Access Modification Workflow -->
+        <div
+          class="card-header"
+          style="
+            margin-top: 20px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #bbf7d0;
+          "
+        >
+          <span class="card-title">Manage Access</span>
+          <span class="badge badge-muted"
+            >Role &amp; Authority Configuration</span
+          >
+        </div>
+
+        <!-- Mode Selector Bar (Create New vs. Update Existing) -->
+        <div class="option-bar">
+          <a href="#create-mode" class="option-btn active">
+            <span>+ Create New User</span>
+          </a>
+          <a href="#update-mode" class="option-btn">
+            <span>Update Existing User Access</span>
+          </a>
+        </div>
+
+        <!-- Mode 1: Create New User Form -->
+        <div id="create-mode" class="card">
+          <div class="card-header">
+            <span class="card-title">Create User</span>
+            <span class="badge badge-success"
+              >Step 1 of 2: Profile &bull; Step 2: Roles</span
+            >
+          </div>
+          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+            Onboard a new employee to the FinLogix tenant workspace. Senior
+            Manager and Accountant roles require Business Owner (Level 1)
+            sign-off.
+          </p>
+
+          <form id="form-create-user">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="new-user-name">Employee Full Name</label>
+                <input
+                  id="new-user-name"
+                  class="form-control"
+                  type="text"
+                  placeholder="e.g. Neha Kapoor"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="new-user-email">Corporate Email</label>
+                <input
+                  id="new-user-email"
+                  class="form-control"
+                  type="email"
+                  placeholder="e.g. neha@rameshlogistics.in"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="new-user-phone">Primary Phone</label>
+                <input
+                  id="new-user-phone"
+                  class="form-control"
+                  type="text"
+                  placeholder="e.g. 98451 22334"
+                />
+              </div>
+              <div class="form-group">
+                <label for="new-user-dept">Department</label>
+                <select id="new-user-dept" class="form-control">
+                  <option>Supply Chain &amp; Warehousing</option>
+                  <option>Procurement &amp; Vendor Relations</option>
+                  <option>Logistics &amp; Transport</option>
+                  <option>Commercial Sales</option>
+                  <option>Finance &amp; Accounts</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-user-facility">Assigned Facility Scope</label>
+                <select id="new-user-facility" class="form-control">
+                  <option>All Facilities (Tenant Wide)</option>
+                  <option>Gurugram Regional Hub (WH-GGN-01)</option>
+                  <option>Noida Facility (WH-NOI-03)</option>
+                  <option>Meerut Distribution Center (WH-MRT-02)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-user-password">Initial Password</label>
+                <input
+                  id="new-user-password"
+                  class="form-control password-field"
+                  type="password"
+                  placeholder="At least 8 chars (alphanumeric + symbol)"
+                  required
+                />
+                <div class="password-checklist">
+                  <span class="checklist-item checklist-length"
+                    >&bull; At least 8 characters</span
+                  >
+                  <span class="checklist-item checklist-alphanumeric"
+                    >&bull; Contains letters and numbers</span
+                  >
+                  <span class="checklist-item checklist-special"
+                    >&bull; Contains at least 1 special character
+                    (!@#$...)</span
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="new-user-confirm-password">Confirm Password</label>
+                <input
+                  id="new-user-confirm-password"
+                  class="form-control"
+                  type="password"
+                  placeholder="Confirm password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 10px; background: #f8fafc">
+              <div class="card-header">
+                <span class="card-title">Assign Roles</span>
+                <span class="badge badge-muted"
+                  >Multi-Role Selection Supported</span
+                >
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cb-new-proc"
+                    ><input id="cb-new-proc" type="checkbox" /> Procurement
+                    Officer (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-new-inv"
+                    ><input id="cb-new-inv" type="checkbox" checked /> Inventory
+                    Manager (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-new-log"
+                    ><input id="cb-new-log" type="checkbox" /> Logistics Manager
+                    (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-new-sales"
+                    ><input id="cb-new-sales" type="checkbox" /> Sales Officer
+                    (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-new-sen"
+                    ><input id="cb-new-sen" type="checkbox" disabled /> Senior
+                    Manager (Level 2)
+                    <span class="badge badge-danger">🔒 Owner Only</span></label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-new-acc"
+                    ><input id="cb-new-acc" type="checkbox" disabled />
+                    Accountant (Level 2)
+                    <span class="badge badge-danger">🔒 Owner Only</span></label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="margin-top: 14px; display: flex; justify-content: flex-end"
+            >
+              <button type="submit" class="btn btn-primary">
+                Create User Account &amp; Grant Access
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Mode 2: Update Existing User Access Form -->
+        <div
+          id="update-mode"
+          class="card"
+          style="border-top: 3px solid var(--primary)"
+        >
+          <div class="card-header">
+            <div>
+              <span class="card-title">Update User</span>
+              <span class="badge badge-warn" style="margin-left: 8px"
+                >Editing Existing Credentials</span
+              >
+            </div>
+            <span class="badge badge-success">User Selected: Arjun Mehta</span>
+          </div>
+          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+            Choose any active employee to adjust their assigned operational
+            roles, facility clearances, or account status.
+          </p>
+
+          <form id="form-update-user">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="update-user-select"
+                  >Select Employee to Update</label
+                >
+                <select
+                  id="update-user-select"
+                  class="form-control"
+                  style="font-weight: 700"
+                >
+                  <option selected>
+                    Arjun Mehta &bull; Operations Management (Level 2)
+                  </option>
+                  <option>
+                    Vikram Singh &bull; Warehousing &amp; Inventory (Level 3)
+                  </option>
+                  <option>
+                    Priya Sharma &bull; Commercial Sales (Level 3)
+                  </option>
+                  <option>
+                    Amit Verma &bull; Vendor Procurement (Level 3)
+                  </option>
+                  <option>
+                    Deepak Yadav &bull; Dispatch &amp; Transport (Level 3)
+                  </option>
+                  <option>
+                    Sunita Rao &bull; Finance &amp; Accounts (Level 2)
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="update-user-email">Corporate Email</label>
+                <input
+                  id="update-user-email"
+                  class="form-control"
+                  type="text"
+                  value="arjun@rameshlogistics.in"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label for="update-user-authority"
+                  >Current Authority Level</label
+                >
+                <input
+                  id="update-user-authority"
+                  class="form-control"
+                  type="text"
+                  value="Level 2 (Senior Managerial Sign-Off)"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label for="update-user-facilities">Assigned Facilities</label>
+                <select id="update-user-facilities" class="form-control">
+                  <option selected>Noida Facility &amp; Gurugram Hub</option>
+                  <option>All Facilities (Tenant Wide)</option>
+                  <option>Gurugram Regional Hub Only</option>
+                  <option>Meerut Distribution Center Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="update-user-status">Account Status</label>
+                <select id="update-user-status" class="form-control">
+                  <option selected>Active (Unrestricted)</option>
+                  <option>Suspended (Access Paused)</option>
+                  <option>Revoked (Departed Personnel)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="update-user-password"
+                  >Reset Password (Optional)</label
+                >
+                <input
+                  id="update-user-password"
+                  class="form-control password-field"
+                  type="password"
+                  placeholder="New password (8+ alphanumeric + symbol)"
+                />
+                <div class="password-checklist">
+                  <span class="checklist-item checklist-length"
+                    >&bull; At least 8 characters</span
+                  >
+                  <span class="checklist-item checklist-alphanumeric"
+                    >&bull; Contains letters and numbers</span
+                  >
+                  <span class="checklist-item checklist-special"
+                    >&bull; Contains at least 1 special character
+                    (!@#$...)</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 10px; background: #f8fafc">
+              <div class="card-header">
+                <span class="card-title">Modify Assigned Roles</span>
+                <span class="badge badge-success"
+                  >Effective Permissions = Union of All Roles</span
+                >
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cb-up-proc"
+                    ><input id="cb-up-proc" type="checkbox" /> Procurement
+                    Officer (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-up-inv"
+                    ><input id="cb-up-inv" type="checkbox" checked /> Inventory
+                    Manager (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-up-log"
+                    ><input id="cb-up-log" type="checkbox" /> Logistics Manager
+                    (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-up-sales"
+                    ><input id="cb-up-sales" type="checkbox" /> Sales Officer
+                    (Level 3)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-up-sen"
+                    ><input id="cb-up-sen" type="checkbox" checked /> Senior
+                    Manager (Level 2)</label
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="cb-up-acc"
+                    ><input id="cb-up-acc" type="checkbox" /> Accountant (Level
+                    2)</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="
+                margin-top: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <span style="font-size: 13px; color: var(--text-muted);"
+                >Last Modified: 12-Nov-2026 by Ramesh Gupta (Owner)</span
+              >
+              <div style="display: flex; gap: 10px">
+                <a href="#create-mode" class="btn btn-secondary"
+                  >Switch to Create User</a
+                >
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-toast-trigger"
+                  data-toast-msg="Saved updated user permissions!"
+                >
+                  Save Updated Permissions
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Platform Administrator Section (L0 View) -->
+        <div class="card" style="margin-top: 24px">
+          <div class="card-header">
+            <span class="card-title">Platform Admin</span>
+            <span class="rbac-badge">Platform Administrator (Level 0)</span>
+          </div>
+          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+            Multi-tenant platform oversight. Platform administrators can inspect
+            enterprise tenant health, account limits, and compliance status.
+          </p>
+          <div class="table-wrap">
+            <table id="tenants-table">
+              <thead>
+                <tr>
+                  <th>Tenant ID</th>
+                  <th>Enterprise Business</th>
+                  <th>Primary Owner</th>
+                  <th>Active Users</th>
+                  <th>Warehouses</th>
+                  <th>System Status</th>
+                  <th>Compliance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>T-001</strong></td>
+                  <td>Ramesh Logistics Pvt Ltd</td>
+                  <td>Ramesh Gupta</td>
+                  <td>12 Accounts</td>
+                  <td>3 Facilities</td>
+                  <td><span class="badge badge-success">Optimal</span></td>
+                  <td><span class="badge badge-success">Compliant</span></td>
+                  <td>
+                    <button class="btn btn-secondary btn-sm">Inspect</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>T-002</strong></td>
+                  <td>Gupta Freight Services</td>
+                  <td>Sunita Gupta</td>
+                  <td>8 Accounts</td>
+                  <td>2 Facilities</td>
+                  <td><span class="badge badge-success">Optimal</span></td>
+                  <td><span class="badge badge-success">Compliant</span></td>
+                  <td>
+                    <button class="btn btn-secondary btn-sm">Inspect</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>T-003</strong></td>
+                  <td>Verma Supply Chain Co</td>
+                  <td>Ajay Verma</td>
+                  <td>5 Accounts</td>
+                  <td>1 Facility</td>
+                  <td><span class="badge badge-warn">Latency Alert</span></td>
+                  <td>
+                    <span class="badge badge-danger">Policy Violation</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-danger btn-sm">
+                      Suspend Access
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </form>
-      </div>
-
-      <!-- Platform Administrator Section (L0 View) -->
-      <div class="card" style="margin-top:24px;">
-        <div class="card-header">
-          <span class="card-title">Platform Admin</span>
-          <span class="rbac-badge">Platform Administrator (Level 0)</span>
-        </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
-          Multi-tenant platform oversight. Platform administrators can inspect enterprise tenant health, account limits, and compliance status.
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tenant ID</th>
-                <th>Enterprise Business</th>
-                <th>Primary Owner</th>
-                <th>Active Users</th>
-                <th>Warehouses</th>
-                <th>System Status</th>
-                <th>Compliance</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>T-001</strong></td>
-                <td>Ramesh Logistics Pvt Ltd</td>
-                <td>Ramesh Gupta</td>
-                <td>12 Accounts</td>
-                <td>3 Facilities</td>
-                <td><span class="badge badge-success">Optimal</span></td>
-                <td><span class="badge badge-success">Compliant</span></td>
-                <td><button class="btn btn-secondary btn-sm">Inspect</button></td>
-              </tr>
-              <tr>
-                <td><strong>T-002</strong></td>
-                <td>Gupta Freight Services</td>
-                <td>Sunita Gupta</td>
-                <td>8 Accounts</td>
-                <td>2 Facilities</td>
-                <td><span class="badge badge-success">Optimal</span></td>
-                <td><span class="badge badge-success">Compliant</span></td>
-                <td><button class="btn btn-secondary btn-sm">Inspect</button></td>
-              </tr>
-              <tr>
-                <td><strong>T-003</strong></td>
-                <td>Verma Supply Chain Co</td>
-                <td>Ajay Verma</td>
-                <td>5 Accounts</td>
-                <td>1 Facility</td>
-                <td><span class="badge badge-warn">Latency Alert</span></td>
-                <td><span class="badge badge-danger">Policy Violation</span></td>
-                <td><button class="btn btn-danger btn-sm">Suspend Access</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </main>
-  </div>
-  <script src="../assets/js/db.js"></script>
-  <script src="../assets/js/toast.js"></script>
-  <script src="../assets/js/validation.js"></script>
-</body>
+      </main>
+    </div>
+    <script src="../assets/js/db.js"></script>
+    <script src="../assets/js/toast.js"></script>
+    <script src="../assets/js/validation.js"></script>
+  </body>
 </html>

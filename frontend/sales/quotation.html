@@ -26,7 +26,7 @@
     </ul>
     <div class="sidebar-footer">
       <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
-      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
@@ -120,7 +120,7 @@
           <span class="card-title">Commercial Discount</span>
           <span class="badge badge-warn">Warehouse Cap: 4.0%</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
           Discounts within the warehouse policy limit (≤4.0% for Meerut) are auto-approved. Entering an exceptional discount triggers managerial authorization.
         </p>
         <div class="form-grid">
@@ -148,7 +148,7 @@
             You have offered an <strong>8.0% discount</strong> to Rajesh Traders to secure commercial business. Because this exceeds the 4.0% policy cap for Meerut, the system has routed quotation <strong>#SQ-118</strong> to the Senior Manager approval queue.
           </p>
           <div style="margin-top:10px;display:flex;gap:10px;">
-            <button type="button" class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Quotation #SQ-118 submitted to Senior Manager approval queue!">Submit to Manager for Approval</button>
+            <button type="button" id="btn-submit-quote-approval" class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Quotation #SQ-118 submitted to Senior Manager approval queue!">Submit to Manager for Approval</button>
             <a href="../approvals/index.html" class="btn btn-secondary btn-sm">Inspect Approval Queue &rarr;</a>
           </div>
         </div>
@@ -158,7 +158,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <span class="badge badge-success">Manager Status: Approved by Arjun Mehta (Senior Mgr)</span>
-              <p style="font-size:11px;color:#064e3b;margin-top:4px;">Special 8.0% discount authorized. Final Payable: <strong>₹83,720.00</strong>.</p>
+              <p style="font-size: 13px; color: #064e3b; margin-top: 4px;">Special 8.0% discount authorized. Final Payable: <strong>₹83,720.00</strong>.</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm btn-toast-trigger" data-toast-msg="Quotation bill regenerated with approved 8% terms!">Regenerate Approved Quotation</button>
           </div>
@@ -167,10 +167,10 @@
         <!-- Finalize & Transfer Order to Inventory Manager -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border-subtle);">
           <div>
-            <span style="font-size:12px;color:var(--text-main);font-weight:700;">Final Amount: ₹83,720.00</span>
-            <p style="font-size:11px;color:var(--text-muted);">Transfer will lock stock allocation at Meerut Warehouse (WH-MRT-02).</p>
+            <span style="font-size: 14px; color: var(--text-main); font-weight: 700;">Final Amount: ₹83,720.00</span>
+            <p style="font-size: 13px; color: var(--text-muted);">Transfer will lock stock allocation at Meerut Warehouse (WH-MRT-02).</p>
           </div>
-          <button type="button" class="btn btn-primary btn-toast-trigger" data-toast-msg="Order #SO-904 finalized and transferred to Inventory Manager!" style="padding:10px 20px;">Finalize &amp; Transfer to Inventory Manager &rarr;</button>
+          <button type="button" id="btn-finalize-sales-order" class="btn btn-primary btn-toast-trigger" data-toast-msg="Order #SO-904 finalized and transferred to Inventory Manager!" style="padding:10px 20px;">Finalize &amp; Transfer to Inventory Manager &rarr;</button>
         </div>
       </div>
     </main>

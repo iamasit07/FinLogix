@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
 
 :root {
   /* Money & Finance Resilience Green Palette */
@@ -41,14 +41,74 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- GLOBAL HEADINGS HIERARCHY --- */
+h1, .h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+h2, .h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
+  letter-spacing: -0.3px;
+}
+
+h3, .h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+h4, .h4 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+h5, .h5 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+h6, .h6 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.card > p,
+.card-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 16px;
 }
 
 body {
   background-color: var(--bg-main);
   color: var(--text-body);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
   display: flex;
   min-height: 100vh;
 }
@@ -79,27 +139,29 @@ body {
 }
 
 .brand-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--accent-mint);
   letter-spacing: -0.5px;
 }
 
 .brand-tag {
-  font-size: 10px;
+  font-size: 11px;
   background: var(--primary);
   color: #fff;
-  padding: 2px 6px;
+  padding: 2px 8px;
   border-radius: 4px;
+  font-weight: 600;
 }
 
 .nav-section-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   color: #6ee7b7;
-  padding: 18px 20px 6px;
-  opacity: 0.8;
+  padding: 20px 20px 8px;
+  opacity: 0.85;
+  font-weight: 700;
 }
 
 .nav-list {
@@ -111,10 +173,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 20px;
+  padding: 12px 20px;
   color: #d1fae5;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   border-left: 3px solid transparent;
   transition: background 0.15s, border-color 0.15s;
@@ -133,18 +195,20 @@ body {
 }
 
 .nav-level-pill {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
   color: #a7f3d0;
+  font-weight: 600;
 }
 
 .sidebar-footer {
   padding: 14px 20px;
   border-top: 1px solid var(--border-sidebar);
-  font-size: 11px;
+  font-size: 13px;
   background-color: #022c22;
+  color: #a7f3d0;
 }
 
 /* --- MAIN SHELL & FIXED TOPBAR --- */
@@ -176,9 +240,9 @@ body {
   background-color: var(--primary-light);
   border: 1px solid var(--primary);
   color: var(--text-main);
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -198,10 +262,12 @@ body {
 }
 
 .page-title {
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 6px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
 }
 
 .rbac-bar {
@@ -213,12 +279,12 @@ body {
 }
 
 .rbac-badge {
-  font-size: 11px;
-  padding: 3px 8px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 4px;
   background-color: #064e3b;
   color: #ecfdf5;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* --- GRIDS & CARDS --- */
@@ -255,26 +321,31 @@ body {
 }
 
 .card-title {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-main);
+  line-height: 1.4;
+  letter-spacing: -0.2px;
 }
 
 .kpi-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .kpi-value {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   color: var(--text-main);
   margin: 6px 0 4px;
+  line-height: 1.2;
 }
 
 .kpi-sub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--primary);
   font-weight: 600;
 }
@@ -307,22 +378,25 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 th {
   background-color: #ecfdf5;
   color: var(--text-main);
   text-align: left;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-bottom: 2px solid var(--border-card);
   font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
 }
 
 td {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
+  font-size: 14px;
 }
 
 tr:hover td {
@@ -332,9 +406,9 @@ tr:hover td {
 /* --- STATUS PILLS --- */
 .badge {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -353,26 +427,26 @@ tr:hover td {
 
 .form-group label {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .form-control {
   width: 100%;
-  padding: 8px 10px;
+  padding: 9px 12px;
   border: 1px solid #cbd5e1;
-  border-radius: 5px;
-  font-size: 12px;
+  border-radius: 6px;
+  font-size: 14px;
   background: #fff;
 }
 
 .btn {
   display: inline-block;
-  padding: 8px 14px;
-  border-radius: 5px;
-  font-size: 12px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
@@ -411,8 +485,9 @@ tr:hover td {
 }
 
 .btn-sm {
-  padding: 4px 8px;
-  font-size: 11px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .back-link {
@@ -421,7 +496,7 @@ tr:hover td {
   gap: 6px;
   color: var(--primary);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   margin-bottom: 14px;
 }
@@ -462,9 +537,9 @@ tr:hover td {
 }
 
 .option-btn {
-  padding: 8px 16px;
+  padding: 9px 16px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   border: 1px solid var(--border-subtle);
   background: #ffffff;
@@ -529,8 +604,8 @@ tr:hover td {
   overflow: hidden;
   background: #ffffff;
   border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
   font-weight: 500;
   display: flex;
   align-items: flex-start;
@@ -562,14 +637,14 @@ tr:hover td {
 
 .toast-title {
   font-weight: 700;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-main);
 }
 
 .toast-message {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-body);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .toast-close {
@@ -664,16 +739,16 @@ tr:hover td {
 
 .invalid-feedback {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--danger-text);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .valid-feedback {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--primary);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .password-checklist {
@@ -682,10 +757,10 @@ tr:hover td {
   background-color: #f8fafc;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .checklist-item {
@@ -813,21 +888,21 @@ tr:hover td {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .step-num {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #e2e8f0;
   color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -866,21 +941,22 @@ tr:hover td {
 .bar-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: 12px;
+  font-size: 13px;
 }
 
 .bar-label {
-  width: 120px;
+  width: 130px;
   color: var(--text-muted);
   text-align: right;
   flex-shrink: 0;
   white-space: nowrap;
+  font-size: 13px;
 }
 
 .bar-track {
   flex: 1;
-  height: 16px;
+  height: 18px;
   background-color: #e2e8f0;
   border-radius: 4px;
   overflow: hidden;
@@ -905,9 +981,203 @@ tr:hover td {
 }
 
 .bar-val {
-  width: 80px;
+  width: 90px;
   font-weight: 600;
   color: var(--text-main);
   text-align: right;
   flex-shrink: 0;
+  font-size: 13px;
 }
+
+/* --- AUTHENTICATION & LOGIN PORTAL --- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-app);
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-card);
+  border-radius: 10px;
+  padding: 36px 32px;
+  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.08);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-brand .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.login-brand .brand-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.login-brand .brand-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.demo-users-card {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+
+.demo-users-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-user-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-user-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.demo-user-pill:hover {
+  border-color: var(--primary);
+  background: #f0fdf4;
+  color: var(--primary-dark);
+}
+
+.demo-user-pill strong {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.demo-user-pill span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- TABLE ACTION BUTTONS (DELETE / REMOVE) --- */
+.btn-table-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.4;
+}
+
+.btn-table-del:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.btn-reset-db {
+  font-size: 11px;
+}
+
+.modal-header .card-title,
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-save-threshold {}
+
+/* JS Target Hook Classes */
+.btn-receive-po,
+.btn-dispatch-quote,
+.btn-resolve-transfer,
+.btn-resolve-buy,
+.btn-cancel-po,
+.btn-delete-to,
+.btn-delete-quote,
+.btn-delete-user,
+.btn-approve-action,
+.btn-edit-user,
+.btn-reject-action,
+.btn-detail-approve,
+.btn-detail-reject,
+.btn-submit-vendor-quote,
+.btn-add-to-cart,
+.btn-select-customer,
+.vi-live-price,
+.vi-live-qty,
+.card-desc {}
+
+
+
+
+

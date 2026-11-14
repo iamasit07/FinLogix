@@ -26,7 +26,7 @@
     </ul>
     <div class="sidebar-footer">
       <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
-      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
@@ -83,11 +83,11 @@
           <span class="card-title">Approval Queue</span>
           <span class="badge badge-danger">Click Row to Inspect</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
           Enforcing strict corporate segregation of duties: An employee can never authorize an order or discount that they initiated themselves. Click any row to review full itemized details and authorize or reject.
         </p>
         <div class="table-wrap">
-          <table>
+          <table id="approvals-queue-table">
             <thead>
               <tr>
                 <th>Reference #</th>
@@ -149,9 +149,9 @@
             <span class="card-title">Purchase Order &bull; #PO-402</span>
             <span class="badge badge-success" style="margin-left:8px;">Ready for Authorization</span>
           </div>
-          <span style="font-size:12px;color:var(--text-muted);">Initiated: 14-Nov-2026, 10:15 AM</span>
+          <span style="font-size: 13px; color: var(--text-muted);">Initiated: 14-Nov-2026, 10:15 AM</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:12px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 14px; line-height: 1.5;">
           Order value of <strong>₹85,000</strong> exceeds the designated warehouse threshold of <strong>₹50,000</strong> for Noida Facility.
         </p>
         <div class="table-wrap" style="margin-bottom:14px;">
@@ -180,7 +180,7 @@
             </tbody>
           </table>
         </div>
-        <div style="background:#f8fafc;padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:14px;">
+        <div style="background: #f8fafc; padding: 12px 16px; border-radius: 6px; font-size: 13px; margin-bottom: 14px;">
           <div style="display:flex;justify-content:space-between;">
             <span>Initiated by: <strong>Vikram Singh (Inventory Manager)</strong></span>
             <span>Reviewing: <strong>Arjun Mehta (Senior Manager)</strong></span>
@@ -188,8 +188,8 @@
           </div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-danger btn-toast-trigger" data-toast-msg="Purchase Order #PO-402 rejected." data-toast-type="error">Reject PO</button>
-          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="Purchase Order #PO-402 authorized and dispatched!">Authorize &amp; Issue PO #PO-402</button>
+          <button type="button" class="btn btn-danger btn-detail-reject" data-ref="#PO-402">Reject PO</button>
+          <button type="button" class="btn btn-primary btn-detail-approve" data-ref="#PO-402">Authorize &amp; Issue PO #PO-402</button>
         </div>
       </div>
 
@@ -200,7 +200,7 @@
             <span class="card-title">Purchase Order &bull; #PO-405</span>
             <span class="badge badge-danger" style="margin-left:8px;">Self-Approval Prohibited</span>
           </div>
-          <span style="font-size:12px;color:var(--text-muted);">Initiated: 14-Nov-2026, 11:30 AM</span>
+          <span style="font-size: 13px; color: var(--text-muted);">Initiated: 14-Nov-2026, 11:30 AM</span>
         </div>
         <div class="alert-box alert-danger" style="margin-bottom:14px;">
           <strong>⚠ Segregation of Duties Violation Prevented</strong>
@@ -233,8 +233,8 @@
           </table>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-disabled">Self-Approval Disabled</button>
-          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="Purchase Order #PO-405 signed off by Business Owner!">Sign-Off as Business Owner (Level 1)</button>
+          <button type="button" class="btn btn-disabled" disabled title="Creator cannot self-approve transaction">Self-Approval Disabled</button>
+          <button type="button" class="btn btn-primary btn-detail-approve" data-ref="#PO-405">Sign-Off as Business Owner (Level 1)</button>
         </div>
       </div>
 
@@ -245,9 +245,9 @@
             <span class="card-title">Customer Quotation &bull; #SQ-118</span>
             <span class="badge badge-warn" style="margin-left:8px;">8.0% Discount Exception</span>
           </div>
-          <span style="font-size:12px;color:var(--text-muted);">Customer: Rajesh Traders, Lucknow</span>
+          <span style="font-size: 13px; color: var(--text-muted);">Customer: Rajesh Traders, Lucknow</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:12px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 14px; line-height: 1.5;">
           Sales Officer Priya Sharma requested an <strong>8.0% commercial discount</strong> (exceeding Meerut quota of 4.0%) to secure client agreement.
         </p>
         <div class="table-wrap" style="margin-bottom:14px;">
@@ -284,8 +284,8 @@
           </table>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-danger btn-toast-trigger" data-toast-msg="8.0% discount request rejected." data-toast-type="error">Reject 8% Discount</button>
-          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="8.0% Discount authorized for Rajesh Traders!">Authorize 8% Discount for Rajesh Traders</button>
+          <button type="button" class="btn btn-danger btn-detail-reject" data-ref="#SQ-118">Reject 8% Discount</button>
+          <button type="button" class="btn btn-primary btn-detail-approve" data-ref="#SQ-118">Authorize 8% Discount for Rajesh Traders</button>
         </div>
       </div>
     </main>

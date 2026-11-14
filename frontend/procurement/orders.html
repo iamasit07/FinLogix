@@ -26,7 +26,7 @@
     </ul>
     <div class="sidebar-footer">
       <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
-      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
@@ -61,11 +61,11 @@
           <span class="card-title">Active Orders</span>
           <span class="badge badge-muted">Supplier Dispatches</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
           Track live procurement commitments, authorization status, invoice attachments, and 3PL cargo transit milestones.
         </p>
         <div class="table-wrap">
-          <table>
+          <table id="orders-table">
             <thead>
               <tr>
                 <th>PO Number</th>
@@ -77,6 +77,7 @@
                 <th>Vendor Invoice</th>
                 <th>3PL Carrier &amp; Tracking</th>
                 <th>Est. Arrival</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>

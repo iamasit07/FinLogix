@@ -2,10 +2,90 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=dashboard/index.html" />
-  <title>FinLogix — Redirecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Enterprise Sign In</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:50px;">
-  <p>Redirecting to <a href="dashboard/index.html">FinLogix Strategic Operations Dashboard</a>...</p>
+<body class="login-page">
+  <div class="login-card">
+    <!-- Brand Header -->
+    <div class="login-brand">
+      <div class="brand-logo">FL</div>
+      <h1 class="brand-title">FinLogix</h1>
+      <p class="brand-tag">Small Business Finance Resilience Platform</p>
+    </div>
+
+    <!-- Sign In Form -->
+    <form id="form-login" novalidate>
+      <div class="form-group">
+        <label for="login-email">Corporate Work Email</label>
+        <input 
+          type="email" 
+          id="login-email" 
+          class="form-control" 
+          placeholder="e.g. ramesh@rameshlogistics.in" 
+          autocomplete="username" 
+          required 
+        />
+        <div class="invalid-feedback">Please enter a valid business email address.</div>
+      </div>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label for="login-password">Password</label>
+        <input 
+          type="password" 
+          id="login-password" 
+          class="form-control" 
+          placeholder="••••••••" 
+          autocomplete="current-password" 
+          required 
+        />
+        <div class="invalid-feedback">Password must be at least 4 characters.</div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button type="submit" class="btn btn-primary login-submit-btn" id="btn-login">
+          <span>Sign In to FinLogix</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Demo Quick-Select Credentials -->
+    <div class="demo-users-card">
+      <div class="demo-users-title">
+        <span>Demo Accounts (Click to Fill)</span>
+        <span class="badge badge-success">Client Demo</span>
+      </div>
+      <div class="demo-user-pills">
+        <button type="button" class="demo-user-pill" data-email="ramesh@rameshlogistics.in" data-pass="FinLogix@2026">
+          <strong>Ramesh Gupta</strong>
+          <span>Business Owner &bull; Level 1</span>
+        </button>
+        <button type="button" class="demo-user-pill" data-email="arjun@rameshlogistics.in" data-pass="FinLogix@2026">
+          <strong>Arjun Mehta</strong>
+          <span>Senior Manager &bull; Level 2</span>
+        </button>
+        <button type="button" class="demo-user-pill" data-email="sunita@rameshlogistics.in" data-pass="FinLogix@2026">
+          <strong>Sunita Rao</strong>
+          <span>Accountant &bull; Level 2</span>
+        </button>
+        <button type="button" class="demo-user-pill" data-email="vikram@rameshlogistics.in" data-pass="FinLogix@2026">
+          <strong>Vikram Singh</strong>
+          <span>Inventory Manager &bull; Level 3</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Footer -->
+    <div class="login-footer">
+      Protected under Strategic Growth Business (SGB) Framework &bull; FinLogix Enterprise v2.4
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/validation.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
     </ul>
     <div class="sidebar-footer">
       <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
-      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
@@ -143,7 +143,7 @@
           <span class="card-title">Financial Policies</span>
           <span class="badge badge-warn">Edit Access: Level 0 / 1 Only</span>
         </div>
-        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+        <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
           Configured approval limits, price surge alert tolerances, and discretionary sales discount caps tailored by warehouse location.
         </p>
         <div class="table-wrap">
@@ -167,7 +167,7 @@
                 <td><label for="thresh-spike-ggn" class="visually-hidden">Gurugram Price Spike Alert %</label><input id="thresh-spike-ggn" class="form-control" type="text" value="8.0%" style="width:80px;" /></td>
                 <td><label for="thresh-disc-ggn" class="visually-hidden">Gurugram Max Discount %</label><input id="thresh-disc-ggn" class="form-control" type="text" value="6.0%" style="width:80px;" /></td>
                 <td><span class="badge badge-success">Editable (L1)</span></td>
-                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Gurugram financial limits!">Save</button></td>
+                <td><button type="button" class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold" data-wh-code="WH-GGN-01" data-toast-msg="Saved Gurugram financial limits!">Save</button></td>
               </tr>
               <tr>
                 <td><strong>Noida Facility</strong></td>
@@ -176,7 +176,7 @@
                 <td><label for="thresh-spike-noi" class="visually-hidden">Noida Price Spike Alert %</label><input id="thresh-spike-noi" class="form-control" type="text" value="10.0%" style="width:80px;" /></td>
                 <td><label for="thresh-disc-noi" class="visually-hidden">Noida Max Discount %</label><input id="thresh-disc-noi" class="form-control" type="text" value="5.0%" style="width:80px;" /></td>
                 <td><span class="badge badge-success">Editable (L1)</span></td>
-                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Noida financial limits!">Save</button></td>
+                <td><button type="button" class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold" data-wh-code="WH-NOI-03" data-toast-msg="Saved Noida financial limits!">Save</button></td>
               </tr>
               <tr>
                 <td><strong>Meerut Distribution Center</strong></td>
@@ -185,7 +185,7 @@
                 <td><label for="thresh-spike-mrt" class="visually-hidden">Meerut Price Spike Alert %</label><input id="thresh-spike-mrt" class="form-control" type="text" value="12.0%" style="width:80px;" /></td>
                 <td><label for="thresh-disc-mrt" class="visually-hidden">Meerut Max Discount %</label><input id="thresh-disc-mrt" class="form-control" type="text" value="4.0%" style="width:80px;" /></td>
                 <td><span class="badge badge-success">Editable (L1)</span></td>
-                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Meerut financial limits!">Save</button></td>
+                <td><button type="button" class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold" data-wh-code="WH-MRT-02" data-toast-msg="Saved Meerut financial limits!">Save</button></td>
               </tr>
             </tbody>
           </table>
