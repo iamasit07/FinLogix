@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Logistics</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link active"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Logistics</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Logistics Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Pending Requests</span>
+          <span class="kpi-value">2 Urgent</span>
+          <span class="kpi-sub"><span class="badge badge-danger">Action Required</span></span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Active Dispatches</span>
+          <span class="kpi-value">4 Orders</span>
+          <span class="kpi-sub">2 Customer &bull; 2 Transfers</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Total Freight Bill</span>
+          <span class="kpi-value">₹20,875</span>
+          <span class="kpi-sub">Active Transit Loads</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Origin Validation</span>
+          <span class="kpi-value">100% Valid</span>
+          <span class="kpi-sub"><span class="badge badge-success">Source Enforced</span></span>
+        </div>
+      </div>
+
+      <!-- Task 3: Inbound Transfer & Customer Dispatch Alerts for Logistics Manager -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Dispatch Alerts</span>
+          <span class="badge badge-danger">2 Requests from Inventory</span>
+        </div>
+
+        <!-- Alert 1: Customer Dispatch Request from Inventory Manager -->
+        <div class="alert-box alert-danger">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong>📦 Customer Consignment Dispatch &bull; Order #SO-904</strong>
+            <span class="badge badge-danger">Delivery Window: 2 Days</span>
+          </div>
+          <p>
+            <strong>Inventory Manager Vikram Singh</strong> confirmed stock allocation for <strong>Rajesh Traders, Lucknow (UP)</strong>. Consignment of <strong>400 units of Flange Coupling (IND-FLNG-50)</strong> is packed at Meerut Warehouse (WH-MRT-02). Payload: 1.25 Tonnes. Assign carrier and generate transportation waybill.
+          </p>
+          <div style="margin-top:10px;display:flex;gap:10px;">
+            <a href="calculator.html" class="btn btn-primary btn-sm">Calculate Freight &amp; Assign Carrier &rarr;</a>
+            <a href="orders.html" class="btn btn-secondary btn-sm">View Dispatch Orders</a>
+          </div>
+        </div>
+
+        <!-- Alert 2: Inter-Warehouse Replenishment Request -->
+        <div class="alert-box alert-warn">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong>🔄 Inter-Warehouse Stock Transfer &bull; Request #REQ-TR-088</strong>
+            <span class="badge badge-warn">Inventory Replenishment</span>
+          </div>
+          <p>
+            Noida Facility (WH-NOI-03) stock for <strong>90° Industrial Ball Valve (IND-VALVE-90)</strong> has reached 38 units (breached safety ROP of 50). Transfer authorization issued to move <strong>200 units from Gurugram Regional Hub (WH-GGN-01)</strong> surplus inventory to Noida.
+          </p>
+          <div style="margin-top:10px;display:flex;gap:10px;">
+            <a href="orders.html" class="btn btn-primary btn-sm">Schedule Inter-Warehouse Freight &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Menu -->
+      <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Services</span>
+        <span class="badge badge-muted">Select Logistics Service</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Service Card 1: Freight Calculator -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Freight Calculator</span>
+            <span class="badge badge-success">Real-Time Estimator</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Calculate tonnage and distance freight costs dynamically for deliveries, inter-warehouse transfers, and customer bids.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-muted">₹/km/tonne Engine</span>
+            <a href="calculator.html" class="btn btn-primary">Open Calculator &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service Card 2: Transport Orders -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Transport Orders</span>
+            <span class="badge badge-success">Origin Enforced</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Track active customer dispatches and inter-warehouse freight movements, ensuring non-null source warehouse compliance.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-muted">4 Orders Active</span>
+            <a href="orders.html" class="btn btn-primary">View Orders &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Purchase Orders</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link active"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Back Navigation -->
+      <a href="index.html" class="back-link">&larr; Back to Procurement Services</a>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Purchase Orders</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Procurement Officer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Orders & 3PL Inbound Shipments Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Active Orders</span>
+          <span class="badge badge-muted">Supplier Dispatches</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          Track live procurement commitments, authorization status, invoice attachments, and 3PL cargo transit milestones.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PO Number</th>
+                <th>Supplier</th>
+                <th>Material</th>
+                <th>Units</th>
+                <th>Order Value (₹)</th>
+                <th>Status</th>
+                <th>Vendor Invoice</th>
+                <th>3PL Carrier &amp; Tracking</th>
+                <th>Est. Arrival</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#PO-398</strong></td>
+                <td>Tata Steel Distribution</td>
+                <td>IND-CRS-200</td>
+                <td>300</td>
+                <td>₹3,72,000</td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td>INV-TST-20261108</td>
+                <td>DL-2609847321 (Delhivery Freight)</td>
+                <td>15-Nov-2026</td>
+              </tr>
+              <tr>
+                <td><strong>#PO-401</strong></td>
+                <td>Patel Industrial Supplies</td>
+                <td>IND-VALVE-90</td>
+                <td>200</td>
+                <td>₹38,000</td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td>INV-PIS-4410</td>
+                <td>BB-CRG-77021 (BlueDart Cargo)</td>
+                <td>18-Nov-2026</td>
+              </tr>
+              <tr>
+                <td><strong>#PO-402</strong></td>
+                <td>Bharat Steel Corp</td>
+                <td>IND-PIPE-100</td>
+                <td>150</td>
+                <td>₹85,000</td>
+                <td><span class="badge badge-warn">Awaiting Approval</span></td>
+                <td>Pending Approval</td>
+                <td>Awaiting Dispatch</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td><strong>#PO-405</strong></td>
+                <td>Ambuja Raw Materials</td>
+                <td>IND-FLNG-50</td>
+                <td>400</td>
+                <td>₹64,000</td>
+                <td><span class="badge badge-danger">Escalated</span></td>
+                <td>Pending Approval</td>
+                <td>Awaiting Dispatch</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td><strong>#PO-390</strong></td>
+                <td>Jindal Stainless Ltd</td>
+                <td>IND-SS-SHEET</td>
+                <td>100</td>
+                <td>₹1,45,000</td>
+                <td><span class="badge badge-muted">Received</span></td>
+                <td>INV-JSL-88012</td>
+                <td>DL-2601239087 (Delhivery Freight)</td>
+                <td>Delivered</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

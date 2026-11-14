@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link active"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Business Owner</span>
+            <span class="rbac-badge">Senior Manager</span>
+            <span class="rbac-badge">Accountant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Level Financial & Operational KPIs -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Available Capital</span>
+          <span class="kpi-value">₹48,50,000</span>
+          <span class="kpi-sub">↑ 3.2% vs Previous Quarter</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Locked Inventory</span>
+          <span class="kpi-value">₹19,20,000</span>
+          <span class="kpi-sub">Spread across 3 Warehouses</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Net Profit Margin</span>
+          <span class="kpi-value">18.4%</span>
+          <span class="kpi-sub">Target: ≥ 15.0%</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Active Alerts</span>
+          <span class="kpi-value">3 Pending</span>
+          <span class="kpi-sub"><span class="badge badge-danger">Action Required</span></span>
+        </div>
+      </div>
+
+      <!-- Task 1: Projection Charts -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Revenue Projections</span>
+            <span class="badge badge-success">FY 2026-27 Target</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-item">
+              <span class="bar-label">Q1 Actual</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 65%;"></div>
+              </div>
+              <span class="bar-val">₹1.42 Cr</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Q2 Projected</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 76%;"></div>
+              </div>
+              <span class="bar-val">₹1.68 Cr</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Q3 Projected</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-accent" style="width: 88%;"></div>
+              </div>
+              <span class="bar-val">₹1.95 Cr</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Q4 Projected</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-accent" style="width: 100%;"></div>
+              </div>
+              <span class="bar-val">₹2.20 Cr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Capital Utilisation</span>
+            <span class="badge badge-muted">Monthly Reserve</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-item">
+              <span class="bar-label">Gurugram Hub</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-accent" style="width: 72%;"></div>
+              </div>
+              <span class="bar-val">₹24.5 L</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Noida Warehouse</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 58%;"></div>
+              </div>
+              <span class="bar-val">₹14.2 L</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Meerut Center</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-warn" style="width: 42%;"></div>
+              </div>
+              <span class="bar-val">₹9.8 L</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Cash Buffer</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 90%;"></div>
+              </div>
+              <span class="bar-val">₹48.5 L</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Alerts & Notifications Center -->
+      <div id="alerts" class="card">
+        <div class="card-header">
+          <span class="card-title">Alerts</span>
+          <span class="badge badge-danger">3 Issues</span>
+        </div>
+
+        <!-- Alert Item 1: Price Spike -->
+        <div class="alert-box alert-danger">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong>⚠ Price Spike &bull; Bharat Steel Corp</strong>
+            <span class="badge badge-danger">Margin Risk</span>
+          </div>
+          <p>Vendor <strong>Bharat Steel Corp</strong> submitted a quote of <strong>₹1,420/unit</strong> for Cold Rolled Steel Coil (SKU: IND-CRS-200). Baseline price is <strong>₹1,240/unit</strong> (+14.5% surge), which exceeds your 10% tolerance limit and threatens the target net margin of 18%.</p>
+          <div style="margin-top:10px;">
+            <a href="../finance/index.html" class="btn btn-danger">Simulate Margin &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Alert Item 2: Low Stock Reorder -->
+        <div class="alert-box alert-warn">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong>📦 Low Stock &bull; Noida Warehouse</strong>
+            <span class="badge badge-warn">Reorder Trigger</span>
+          </div>
+          <p>Available quantity for SKU <strong>IND-VALVE-90</strong> (90° Industrial Ball Valve) has reached <strong>38 units</strong>, falling below the reorder threshold of <strong>50 units</strong>. An automated draft for 200 units (₹38,000) is prepared for dispatch to procurement.</p>
+          <div style="margin-top:10px;">
+            <a href="../inventory/shortfall.html" class="btn btn-primary">Review Stock &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Alert Item 3: Approvals Escalation -->
+        <div class="alert-box alert-warn">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong>🛡 Approval Escalation &bull; PO #PO-405</strong>
+            <span class="badge badge-warn">Dual-Control Policy</span>
+          </div>
+          <p>Purchase Order <strong>#PO-405 (₹64,000)</strong> was generated by Senior Manager Arjun Mehta. Under segregation of duties policy, the creator cannot self-approve. Escalated to Business Owner for sign-off.</p>
+          <div style="margin-top:10px;">
+            <a href="../approvals/index.html" class="btn btn-primary">Review Approvals &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Services Directory -->
+      <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Services</span>
+        <span class="badge badge-muted">Select Service</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Service 1: Finance -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Finance</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 1 &amp; 2</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Monitor corporate working capital, simulate margins from raw material fluctuations, and configure per-warehouse approval limits.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-success">Margin: 18.4%</span>
+            <a href="../finance/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service 2: Inventory -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Inventory</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Oversee multi-warehouse inventory, evaluate Buy vs. Direct Transfer options, and track stock replenishment.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-warn">1 Low Stock Item</span>
+            <a href="../inventory/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service 3: Procurement -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Procurement</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Record bulk supplier quotations, attach physical invoice receipts, and track carrier inbound shipments.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-muted">4 Active Inbound</span>
+            <a href="../procurement/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service 4: Logistics -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Logistics</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Calculate tonnage and distance freight costs dynamically and track transportation dispatches with mandatory origin facilities.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-success">Dispatches Assigned</span>
+            <a href="../logistics/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service 5: Sales -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Sales</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Execute multi-step customer orders, validate quota discounts, request managerial sign-offs, and inspect warehouse stock.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-success">Discount Gating Active</span>
+            <a href="../sales/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service 6: Approvals -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Approvals</span>
+            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 0, 1 &amp; 2</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Process high-value purchase orders and commercial discounts under strict dual-control maker-checker rules.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-danger">2 Pending</span>
+            <a href="../approvals/index.html" class="btn btn-primary">Launch &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

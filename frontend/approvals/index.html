@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Approvals</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link active"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Approvals</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Senior Manager</span>
+            <span class="rbac-badge">Business Owner</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Pending Reviews</span>
+          <span class="kpi-value">3 Orders</span>
+          <span class="kpi-sub"><span class="badge badge-danger">2 Actionable</span></span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Escalated</span>
+          <span class="kpi-value">1 Order</span>
+          <span class="kpi-sub"><span class="badge badge-warn">Maker-Checker Rule</span></span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Value at Stake</span>
+          <span class="kpi-value">₹2,32,720</span>
+          <span class="kpi-sub">Total Pending Commitments</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Approved This Week</span>
+          <span class="kpi-value">8 Orders</span>
+          <span class="kpi-sub">₹9,45,000 Total Value</span>
+        </div>
+      </div>
+
+      <!-- Dual-Control Maker-Checker Approvals Queue Table (Task 10 Clickable Rows) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Approval Queue</span>
+          <span class="badge badge-danger">Click Row to Inspect</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          Enforcing strict corporate segregation of duties: An employee can never authorize an order or discount that they initiated themselves. Click any row to review full itemized details and authorize or reject.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference #</th>
+                <th>Type</th>
+                <th>Value / Terms</th>
+                <th>Policy Threshold</th>
+                <th>Initiated By</th>
+                <th>Assigned Reviewer</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable-row">
+                <td><strong>#PO-402</strong></td>
+                <td>Purchase Order</td>
+                <td><strong>₹85,000</strong></td>
+                <td>₹50,000 Limit (Noida)</td>
+                <td>Vikram Singh (Inventory Mgr)</td>
+                <td>Arjun Mehta (Senior Mgr)</td>
+                <td><span class="badge badge-success">Valid Sign-Off</span></td>
+                <td><a href="#modal-po-402" class="btn btn-secondary btn-sm">Inspect Details &darr;</a></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><strong>#PO-405</strong></td>
+                <td>Purchase Order</td>
+                <td><strong>₹64,000</strong></td>
+                <td>₹50,000 Limit (Noida)</td>
+                <td>Arjun Mehta (Senior Mgr)</td>
+                <td>Arjun Mehta (Senior Mgr)</td>
+                <td><span class="badge badge-danger">Self-Approval Prohibited</span></td>
+                <td><a href="#modal-po-405" class="btn btn-secondary btn-sm">Inspect Details &darr;</a></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><strong>#SQ-118</strong></td>
+                <td>Customer Quote</td>
+                <td><strong>8.0% Discount</strong></td>
+                <td>4.0% Quota (Meerut)</td>
+                <td>Priya Sharma (Sales Officer)</td>
+                <td>Arjun Mehta (Senior Mgr)</td>
+                <td><span class="badge badge-success">Valid Sign-Off</span></td>
+                <td><a href="#modal-sq-118" class="btn btn-secondary btn-sm">Inspect Details &darr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Task 10 Detailed Approval Cards with Approve/Reject Actions -->
+      <div class="card-header" style="margin-top:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Approval Details</span>
+        <span class="badge badge-muted">Detailed Inspection &bull; Maker-Checker Verification</span>
+      </div>
+
+      <!-- Detail Card 1: PO-402 -->
+      <div id="modal-po-402" class="card" style="border-left:5px solid var(--primary);">
+        <div class="card-header">
+          <div>
+            <span class="card-title">Purchase Order &bull; #PO-402</span>
+            <span class="badge badge-success" style="margin-left:8px;">Ready for Authorization</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);">Initiated: 14-Nov-2026, 10:15 AM</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:12px;">
+          Order value of <strong>₹85,000</strong> exceeds the designated warehouse threshold of <strong>₹50,000</strong> for Noida Facility.
+        </p>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Material</th>
+                <th>Supplier</th>
+                <th>Qty</th>
+                <th>Baseline</th>
+                <th>Quoted Unit Price</th>
+                <th>Subtotal (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IND-PIPE-100</strong></td>
+                <td>Seamless Steel Pipe 100mm</td>
+                <td>Bharat Steel Corp</td>
+                <td>150 units</td>
+                <td>₹560.00</td>
+                <td>₹565.00 (+0.9%)</td>
+                <td><strong>₹85,000.00</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="background:#f8fafc;padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Initiated by: <strong>Vikram Singh (Inventory Manager)</strong></span>
+            <span>Reviewing: <strong>Arjun Mehta (Senior Manager)</strong></span>
+            <span style="color:#059669;font-weight:700;">✓ Maker &ne; Checker Rule Satisfied</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-danger btn-toast-trigger" data-toast-msg="Purchase Order #PO-402 rejected." data-toast-type="error">Reject PO</button>
+          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="Purchase Order #PO-402 authorized and dispatched!">Authorize &amp; Issue PO #PO-402</button>
+        </div>
+      </div>
+
+      <!-- Detail Card 2: PO-405 (Maker-Checker Blocked) -->
+      <div id="modal-po-405" class="card" style="border-left:5px solid var(--danger-border);">
+        <div class="card-header">
+          <div>
+            <span class="card-title">Purchase Order &bull; #PO-405</span>
+            <span class="badge badge-danger" style="margin-left:8px;">Self-Approval Prohibited</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);">Initiated: 14-Nov-2026, 11:30 AM</span>
+        </div>
+        <div class="alert-box alert-danger" style="margin-bottom:14px;">
+          <strong>⚠ Segregation of Duties Violation Prevented</strong>
+          <p style="margin-top:4px;">
+            Order #PO-405 (₹64,000) was created by Arjun Mehta. An officer cannot authorize transactions they drafted themselves. This approval has been automatically escalated to <strong>Ramesh Gupta (Business Owner, Level 1)</strong>.
+          </p>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Material</th>
+                <th>Supplier</th>
+                <th>Qty</th>
+                <th>Quoted Unit Price</th>
+                <th>Subtotal (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IND-FLNG-50</strong></td>
+                <td>Flange Coupling 50mm</td>
+                <td>Ambuja Raw Materials</td>
+                <td>400 units</td>
+                <td>₹160.00</td>
+                <td><strong>₹64,000.00</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-disabled">Self-Approval Disabled</button>
+          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="Purchase Order #PO-405 signed off by Business Owner!">Sign-Off as Business Owner (Level 1)</button>
+        </div>
+      </div>
+
+      <!-- Detail Card 3: SQ-118 (Discount Exception) -->
+      <div id="modal-sq-118" class="card" style="border-left:5px solid var(--warn-border);">
+        <div class="card-header">
+          <div>
+            <span class="card-title">Customer Quotation &bull; #SQ-118</span>
+            <span class="badge badge-warn" style="margin-left:8px;">8.0% Discount Exception</span>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);">Customer: Rajesh Traders, Lucknow</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:12px;">
+          Sales Officer Priya Sharma requested an <strong>8.0% commercial discount</strong> (exceeding Meerut quota of 4.0%) to secure client agreement.
+        </p>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order Component</th>
+                <th>Value</th>
+                <th>Financial Analysis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gross Bill (Goods + Freight)</td>
+                <td>₹90,520.00</td>
+                <td>Materials ₹85,000 + Freight ₹5,520</td>
+              </tr>
+              <tr>
+                <td>Requested Discount (8.0%)</td>
+                <td>-₹6,800.00</td>
+                <td>Discount applied on material cost</td>
+              </tr>
+              <tr>
+                <td>Net Realized Bill</td>
+                <td><strong>₹83,720.00</strong></td>
+                <td>Final customer payable</td>
+              </tr>
+              <tr>
+                <td>Net Realized Margin</td>
+                <td><span class="badge badge-success">17.6% Margin</span></td>
+                <td>Safe: Exceeds corporate target of 15.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-danger btn-toast-trigger" data-toast-msg="8.0% discount request rejected." data-toast-type="error">Reject 8% Discount</button>
+          <button class="btn btn-primary btn-toast-trigger" data-toast-msg="8.0% Discount authorized for Rajesh Traders!">Authorize 8% Discount for Rajesh Traders</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

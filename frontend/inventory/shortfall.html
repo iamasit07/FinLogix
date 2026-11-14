@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Stock Shortfalls</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link active"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Back Navigation -->
+      <a href="index.html" class="back-link">&larr; Back to Inventory Services</a>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Stock Shortfalls</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Inventory Manager</span>
+            <span class="rbac-badge">Senior Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Under-Quantity Items Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Under-Quantity Items</span>
+          <span class="badge badge-danger">3 Critical Items</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          Items below reorder point or facing order deficit. Click an item to inspect the Buy vs. Transfer comparison options below.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product Description</th>
+                <th>Facility</th>
+                <th>Current Stock</th>
+                <th>Buffer Limit</th>
+                <th>Reorder Point</th>
+                <th>Deficit</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable-row">
+                <td><strong>IND-FLNG-50</strong></td>
+                <td>Flange Coupling 50mm (Order #SO-904)</td>
+                <td>WH-MRT-02 (Meerut)</td>
+                <td>600 units (Req: 1,000)</td>
+                <td>100</td>
+                <td>200</td>
+                <td><strong style="color:#be123c;">-400 units</strong></td>
+                <td><span class="badge badge-danger">Order Shortfall</span></td>
+                <td><span class="badge badge-success">Selected Below &darr;</span></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><strong>IND-VALVE-90</strong></td>
+                <td>90° Industrial Ball Valve</td>
+                <td>WH-NOI-03 (Noida)</td>
+                <td>38 units</td>
+                <td>20</td>
+                <td>50</td>
+                <td><strong style="color:#b45309;">-12 units</strong></td>
+                <td><span class="badge badge-warn">Below Reorder Point</span></td>
+                <td><button class="btn btn-secondary btn-sm">Compare Options</button></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><strong>IND-CRS-200</strong></td>
+                <td>Cold Rolled Steel Coil</td>
+                <td>WH-NOI-03 (Noida)</td>
+                <td>12 units</td>
+                <td>10</td>
+                <td>25</td>
+                <td><strong style="color:#b45309;">-13 units</strong></td>
+                <td><span class="badge badge-warn">Near Buffer</span></td>
+                <td><button class="btn btn-secondary btn-sm">Compare Options</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2: Buy vs Transfer Comparison with IDENTICAL Table Structure -->
+      <div class="card-header" style="margin-top:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Fulfillment Comparison &bull; Order #SO-904 (400 Units Shortfall)</span>
+        <span class="badge badge-muted">Requirement: 1,000 units at Meerut | Available: 600</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Option 1: Direct Inter-Warehouse Transfer -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Option 1: Direct Transfer</span>
+            <span class="badge badge-success">Fastest: 2 Days</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td><strong>Fulfillment Route</strong></td>
+                  <td>Inter-Warehouse Balance Transfer</td>
+                </tr>
+                <tr>
+                  <td><strong>Sourcing Origin</strong></td>
+                  <td>Gurugram Hub (WH-GGN-01) [550 Surplus]</td>
+                </tr>
+                <tr>
+                  <td><strong>Supplied Units</strong></td>
+                  <td>400 units</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Unit Price</strong></td>
+                  <td>₹120.00 / unit (Historical Cost)</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Material Cost</strong></td>
+                  <td>₹48,000.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Inbound Freight</strong></td>
+                  <td>₹0.00 (Existing Warehouse Inventory)</td>
+                </tr>
+                <tr>
+                  <td><strong>Direct / Outbound Freight</strong></td>
+                  <td>₹4,500.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Landed Cost</strong></td>
+                  <td><strong style="font-size:14px;color:#059669;">₹52,500.00</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Delivery Lead Time</strong></td>
+                  <td><span class="badge badge-success">2 Business Days</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cost Variance</strong></td>
+                  <td>+₹300 (+0.6% vs Supplier Procurement)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-primary btn-toast-trigger" data-toast-msg="Direct inter-warehouse transfer from Gurugram authorized!" style="width:100%;">Authorize Transfer from Gurugram</button>
+          </div>
+        </div>
+
+        <!-- Option 2: Fresh Vendor Procurement -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Option 2: Vendor Purchase</span>
+            <span class="badge badge-warn">Longer Lead: 6 Days</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td><strong>Fulfillment Route</strong></td>
+                  <td>Fresh Supplier Procurement Order</td>
+                </tr>
+                <tr>
+                  <td><strong>Sourcing Origin</strong></td>
+                  <td>Patel Industrial Supplies (External)</td>
+                </tr>
+                <tr>
+                  <td><strong>Supplied Units</strong></td>
+                  <td>400 units</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Unit Price</strong></td>
+                  <td>₹115.00 / unit (Commercial Quote)</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Material Cost</strong></td>
+                  <td>₹46,000.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Inbound Freight</strong></td>
+                  <td>₹3,800.00 (Vendor to Meerut)</td>
+                </tr>
+                <tr>
+                  <td><strong>Direct / Outbound Freight</strong></td>
+                  <td>₹2,400.00 (Meerut to Customer)</td>
+                </tr>
+                <tr>
+                  <td><strong>Total Landed Cost</strong></td>
+                  <td><strong style="font-size:14px;color:#059669;">₹52,200.00</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Delivery Lead Time</strong></td>
+                  <td><span class="badge badge-warn">6 Business Days</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cost Variance</strong></td>
+                  <td>-₹300 (-0.6% Savings vs Transfer)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-secondary btn-toast-trigger" data-toast-msg="Purchase order issued to Patel Industrial Supplies!" style="width:100%;">Issue Purchase Order to Supplier</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

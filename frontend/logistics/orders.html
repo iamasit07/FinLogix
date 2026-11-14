@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Transport Orders</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link active"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Back Navigation -->
+      <a href="index.html" class="back-link">&larr; Back to Logistics Services</a>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Transport Orders</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Logistics Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Transportation Orders (TO) & Shipping Orders (SO) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Live Dispatches</span>
+          <span class="badge badge-success">Mandatory Origin Enforced</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          All inter-warehouse transfers and customer deliveries require an explicit origin dispatch warehouse.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order Reference</th>
+                <th>Category</th>
+                <th>Origin Warehouse</th>
+                <th>Destination</th>
+                <th>SKU &amp; Consignment</th>
+                <th>Units</th>
+                <th>Freight Bill (₹)</th>
+                <th>Carrier</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#TO-210</strong></td>
+                <td><span class="badge badge-muted">Inter-Warehouse</span></td>
+                <td><strong>WH-GGN-01 (Gurugram)</strong></td>
+                <td>WH-MRT-02 (Meerut)</td>
+                <td>IND-VALVE-90</td>
+                <td>400</td>
+                <td>₹4,500</td>
+                <td>Delhivery Freight</td>
+                <td><span class="badge badge-warn">In Transit</span></td>
+              </tr>
+              <tr>
+                <td><strong>#SO-904</strong></td>
+                <td><span class="badge badge-success">Customer Consignment</span></td>
+                <td><strong>WH-MRT-02 (Meerut)</strong></td>
+                <td>Rajesh Traders, Lucknow</td>
+                <td>IND-FLNG-50</td>
+                <td>600</td>
+                <td>₹6,200</td>
+                <td>BlueDart Cargo</td>
+                <td><span class="badge badge-success">Dispatched</span></td>
+              </tr>
+              <tr>
+                <td><strong>#TO-215</strong></td>
+                <td><span class="badge badge-muted">Inter-Warehouse</span></td>
+                <td><strong>WH-NOI-03 (Noida)</strong></td>
+                <td>WH-GGN-01 (Gurugram)</td>
+                <td>IND-CRS-200</td>
+                <td>50</td>
+                <td>₹1,800</td>
+                <td>Rivigo Freight</td>
+                <td><span class="badge badge-warn">Pending Dispatch</span></td>
+              </tr>
+              <tr>
+                <td><strong>#SO-910</strong></td>
+                <td><span class="badge badge-success">Customer Consignment</span></td>
+                <td><strong>WH-GGN-01 (Gurugram)</strong></td>
+                <td>Sharma Engineering, Jaipur</td>
+                <td>IND-PIPE-100</td>
+                <td>120</td>
+                <td>₹8,375</td>
+                <td>Delhivery Freight</td>
+                <td><span class="badge badge-muted">Delivered</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

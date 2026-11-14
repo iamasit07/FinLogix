@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Sales</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link active"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header with Primary Action Button (Task 9) -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Sales</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Sales Officer</span>
+          </div>
+        </div>
+        <div>
+          <a href="customer.html" class="btn btn-primary" style="font-size:13px;padding:9px 18px;">+ Start New Sale</a>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Month Revenue</span>
+          <span class="kpi-value">₹24,80,000</span>
+          <span class="kpi-sub">↑ 4.8% vs Target</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Open Quotes</span>
+          <span class="kpi-value">6 Quotations</span>
+          <span class="kpi-sub">Total: ₹8,15,000</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Discount Cap</span>
+          <span class="kpi-value">5.0% Quota</span>
+          <span class="kpi-sub"><span class="badge badge-success">Auto-Approved</span></span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Pending Approval</span>
+          <span class="kpi-value">1 Quote</span>
+          <span class="kpi-sub"><span class="badge badge-warn">8.0% Requested</span></span>
+        </div>
+      </div>
+
+      <!-- Task 3: L3 Service Cards Menu -->
+      <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Services</span>
+        <span class="badge badge-muted">Select Sales Service</span>
+      </div>
+
+      <div class="service-grid">
+        <!-- Service Card 1: New Sale (Task 9 Multi-Step Flow) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">New Sale</span>
+            <span class="badge badge-success">Multi-Step Flow</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Select or register customers, choose warehouse items, generate freight-inclusive quotations, validate discount quotas, and transfer finalized orders to inventory.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-muted">3-Step Wizard</span>
+            <a href="customer.html" class="btn btn-primary">Start Sale &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service Card 2: Quotations History -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Quotations</span>
+            <span class="badge badge-muted">Records</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Review active and historical customer price quotes, monitor managerial discount approvals, and track order conversion status.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-warn">1 Awaiting Approval</span>
+            <a href="quotes.html" class="btn btn-primary">View Quotes &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service Card 3: Stock Lookup -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Stock Lookup</span>
+            <span class="badge badge-muted">Sales View</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Inspect multi-warehouse stock availability with confidential supplier procurement costs and profit margins protected under role privacy.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-success">3 Warehouses</span>
+            <a href="stock.html" class="btn btn-primary">Open Stock &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

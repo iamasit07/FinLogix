@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Inventory</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link active"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Inventory</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Inventory Manager</span>
+            <span class="rbac-badge">Senior Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory KPI Overview -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Total SKUs</span>
+          <span class="kpi-value">106 Active</span>
+          <span class="kpi-sub">3 Regional Facilities</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Stock Value</span>
+          <span class="kpi-value">₹19,20,000</span>
+          <span class="kpi-sub">Landed Cost Basis</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Low Stock</span>
+          <span class="kpi-value">2 Items</span>
+          <span class="kpi-sub"><span class="badge badge-warn">Below Reorder Point</span></span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Shortfalls</span>
+          <span class="kpi-value">1 Order</span>
+          <span class="kpi-sub"><span class="badge badge-danger">400 Unit Deficit</span></span>
+        </div>
+      </div>
+
+      <!-- Quick Alert -->
+      <div class="alert-box alert-warn">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+          <strong>📦 Reorder Alert &bull; Noida Facility</strong>
+          <span class="badge badge-warn">Draft Ready</span>
+        </div>
+        <p>SKU <strong>IND-VALVE-90</strong> has reached 38 units (reorder point: 50). Automated draft for 200 units (₹38,000) ready for dispatch.</p>
+        <div style="margin-top:10px;">
+          <a href="shortfall.html" class="btn btn-primary">Review Shortfalls &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Task 3: L3 Service Cards Menu -->
+      <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
+        <span class="card-title">Services</span>
+        <span class="badge badge-muted">Select Inventory Service</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Service Card 1: Warehouse Stock -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Warehouse Stock</span>
+            <span class="badge badge-success">3 Warehouses Active</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            View real-time inventory balances, facility-level totals, safety stock margins, and per-SKU breakdown across all storage hubs.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-muted">1,525 Units Tracked</span>
+            <a href="warehouse.html" class="btn btn-primary">Open Stock &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Service Card 2: Low Stock & Shortfalls -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Stock Shortfalls</span>
+            <span class="badge badge-danger">Action Required</span>
+          </div>
+          <p style="color:#64748b;margin-bottom:14px;font-size:12px;">
+            Examine depleted SKUs, evaluate the Buy vs. Direct Transfer cost calculator, and resolve customer order deficits.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-warn">SO-904 Deficit: 400</span>
+            <a href="shortfall.html" class="btn btn-primary">Open Shortfalls &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

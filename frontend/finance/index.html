@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Finance &amp; Accounting</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link active"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Finance &amp; Accounting</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Business Owner</span>
+            <span class="rbac-badge">Accountant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Resilience KPI Metrics -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">Available Capital</span>
+          <span class="kpi-value">₹48,50,000</span>
+          <span class="kpi-sub">↑ 3.2% vs Previous Quarter</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Locked Inventory</span>
+          <span class="kpi-value">₹19,20,000</span>
+          <span class="kpi-sub">Spread across 3 Warehouses</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Net Margin</span>
+          <span class="kpi-value">18.4%</span>
+          <span class="kpi-sub">Target: ≥ 15.0%</span>
+        </div>
+        <div class="card">
+          <span class="kpi-label">Price Alerts</span>
+          <span class="kpi-value">1 Critical</span>
+          <span class="kpi-sub"><span class="badge badge-danger">Immediate Review</span></span>
+        </div>
+      </div>
+
+      <!-- Margin Protection & Price Spike Simulation Engine -->
+      <div class="alert-box alert-danger">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <strong>⚠ Price Spike Alert &bull; Bharat Steel Corp</strong>
+          <span class="badge badge-danger">Threshold Exceeded</span>
+        </div>
+        <p style="margin-bottom:12px;">
+          Vendor <strong>Bharat Steel Corp</strong> submitted a quote of <strong>₹1,420/unit</strong> for Cold Rolled Steel Coil (SKU: IND-CRS-200). Baseline procurement cost is <strong>₹1,240/unit</strong>. This <strong>+14.5% cost increase</strong> breaches your tenant price-tolerance limit of 10.0%, depressing projected product margin from 18.0% to 8.9%.
+        </p>
+
+        <!-- Simulation Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Component</th>
+                <th>Baseline</th>
+                <th>Post-Spike</th>
+                <th>Target Margin (18%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Raw Material Unit Price</td>
+                <td>₹1,240.00</td>
+                <td>₹1,420.00</td>
+                <td>₹1,420.00</td>
+              </tr>
+              <tr>
+                <td>Processing &amp; Handling</td>
+                <td>₹380.00</td>
+                <td>₹380.00</td>
+                <td>₹380.00</td>
+              </tr>
+              <tr>
+                <td>Total Cost of Goods (COGS)</td>
+                <td>₹1,620.00</td>
+                <td>₹1,800.00</td>
+                <td>₹1,800.00</td>
+              </tr>
+              <tr>
+                <td>Current Selling Price</td>
+                <td>₹1,975.00</td>
+                <td>₹1,975.00</td>
+                <td><strong>₹2,195.00</strong></td>
+              </tr>
+              <tr>
+                <td>Net Realized Margin (%)</td>
+                <td><span class="badge badge-success">18.0%</span></td>
+                <td><span class="badge badge-danger">8.9% (Compressed)</span></td>
+                <td><span class="badge badge-success">18.0% (Protected)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-danger btn-toast-trigger" data-toast-msg="Selling price updated to ₹2,195. Target margin protected!">Update Selling Price to ₹2,195 to Safeguard Margin</button>
+        </div>
+      </div>
+
+      <!-- Task 8: Per-Warehouse Financial Policies & Limits -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Financial Policies</span>
+          <span class="badge badge-warn">Edit Access: Level 0 / 1 Only</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          Configured approval limits, price surge alert tolerances, and discretionary sales discount caps tailored by warehouse location.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Warehouse Facility</th>
+                <th>Code</th>
+                <th>PO Approval Limit (₹)</th>
+                <th>Spike Alert (%)</th>
+                <th>Max Discount (%)</th>
+                <th>Access Control</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gurugram Regional Hub</strong></td>
+                <td>WH-GGN-01</td>
+                <td><label for="thresh-po-ggn" class="visually-hidden">Gurugram PO Approval Limit</label><input id="thresh-po-ggn" class="form-control" type="text" value="₹75,000" style="width:110px;" /></td>
+                <td><label for="thresh-spike-ggn" class="visually-hidden">Gurugram Price Spike Alert %</label><input id="thresh-spike-ggn" class="form-control" type="text" value="8.0%" style="width:80px;" /></td>
+                <td><label for="thresh-disc-ggn" class="visually-hidden">Gurugram Max Discount %</label><input id="thresh-disc-ggn" class="form-control" type="text" value="6.0%" style="width:80px;" /></td>
+                <td><span class="badge badge-success">Editable (L1)</span></td>
+                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Gurugram financial limits!">Save</button></td>
+              </tr>
+              <tr>
+                <td><strong>Noida Facility</strong></td>
+                <td>WH-NOI-03</td>
+                <td><label for="thresh-po-noi" class="visually-hidden">Noida PO Approval Limit</label><input id="thresh-po-noi" class="form-control" type="text" value="₹50,000" style="width:110px;" /></td>
+                <td><label for="thresh-spike-noi" class="visually-hidden">Noida Price Spike Alert %</label><input id="thresh-spike-noi" class="form-control" type="text" value="10.0%" style="width:80px;" /></td>
+                <td><label for="thresh-disc-noi" class="visually-hidden">Noida Max Discount %</label><input id="thresh-disc-noi" class="form-control" type="text" value="5.0%" style="width:80px;" /></td>
+                <td><span class="badge badge-success">Editable (L1)</span></td>
+                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Noida financial limits!">Save</button></td>
+              </tr>
+              <tr>
+                <td><strong>Meerut Distribution Center</strong></td>
+                <td>WH-MRT-02</td>
+                <td><label for="thresh-po-mrt" class="visually-hidden">Meerut PO Approval Limit</label><input id="thresh-po-mrt" class="form-control" type="text" value="₹40,000" style="width:110px;" /></td>
+                <td><label for="thresh-spike-mrt" class="visually-hidden">Meerut Price Spike Alert %</label><input id="thresh-spike-mrt" class="form-control" type="text" value="12.0%" style="width:80px;" /></td>
+                <td><label for="thresh-disc-mrt" class="visually-hidden">Meerut Max Discount %</label><input id="thresh-disc-mrt" class="form-control" type="text" value="4.0%" style="width:80px;" /></td>
+                <td><span class="badge badge-success">Editable (L1)</span></td>
+                <td><button class="btn btn-primary btn-sm btn-toast-trigger" data-toast-msg="Saved Meerut financial limits!">Save</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinLogix — Step 1: Select Customer</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <span class="brand-title">FinLogix</span>
+      <span class="brand-tag">SGB Platform</span>
+    </div>
+    <div class="nav-section-label">Services</div>
+    <ul class="nav-list">
+      <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../sales/index.html" class="nav-link active"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;font-size:10px;">Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="main-wrapper">
+        <!-- Fixed Topbar -->
+    <header class="topbar">
+      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
+        <span>Ramesh Logistics Pvt Ltd</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Back Navigation -->
+      <a href="index.html" class="back-link">&larr; Back to Sales Services</a>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">New Sale</h1>
+          <div class="rbac-bar">
+            <span class="rbac-badge">Sales Officer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 9: Step Indicator -->
+      <div class="step-indicator">
+        <div class="step active">
+          <span class="step-num">1</span>
+          <span>Select Customer</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span>Choose Items</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span>Quotation &amp; Discount</span>
+        </div>
+      </div>
+
+      <!-- Existing Customer Directory -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Select Customer</span>
+          <span class="badge badge-success">3 Accounts Active</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;margin-bottom:14px;">
+          Select an established client account or register a new commercial customer below.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Company Name</th>
+                <th>Contact Person</th>
+                <th>Destination City</th>
+                <th>GSTIN</th>
+                <th>Credit Limit</th>
+                <th>Account Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable-row" style="background:#ecfdf5;">
+                <td><label for="cust-rajesh" class="visually-hidden">Select Rajesh Traders</label><input type="radio" id="cust-rajesh" name="customer" checked /></td>
+                <td><strong>Rajesh Traders</strong></td>
+                <td>Rajesh Kumar</td>
+                <td>Lucknow, UP</td>
+                <td>09AABCR1234F1Z5</td>
+                <td>₹5,00,000</td>
+                <td><span class="badge badge-success">Verified Active</span></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><label for="cust-sharma" class="visually-hidden">Select Sharma Engineering</label><input type="radio" id="cust-sharma" name="customer" /></td>
+                <td><strong>Sharma Engineering</strong></td>
+                <td>Praveen Sharma</td>
+                <td>Jaipur, RJ</td>
+                <td>08AABCS5678G2Z1</td>
+                <td>₹8,00,000</td>
+                <td><span class="badge badge-success">Verified Active</span></td>
+              </tr>
+              <tr class="clickable-row">
+                <td><label for="cust-gupta" class="visually-hidden">Select Gupta Fasteners Co</label><input type="radio" id="cust-gupta" name="customer" /></td>
+                <td><strong>Gupta Fasteners Co</strong></td>
+                <td>Anil Gupta</td>
+                <td>Kanpur, UP</td>
+                <td>09AABCG9012H3Z7</td>
+                <td>₹3,50,000</td>
+                <td><span class="badge badge-success">Verified Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Register New Customer Form -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Add Customer</span>
+          <span class="badge badge-muted">Optional</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cust-new-name">Enterprise / Company Name</label>
+            <input id="cust-new-name" class="form-control" type="text" placeholder="e.g. Verma Pipe Fittings" />
+          </div>
+          <div class="form-group">
+            <label for="cust-new-contact">Contact Person</label>
+            <input id="cust-new-contact" class="form-control" type="text" placeholder="e.g. S. K. Verma" />
+          </div>
+          <div class="form-group">
+            <label for="cust-new-gstin">GSTIN Number</label>
+            <input id="cust-new-gstin" class="form-control" type="text" placeholder="e.g. 09AABCU8892J1Z8" />
+          </div>
+          <div class="form-group">
+            <label for="cust-new-phone">Primary Phone</label>
+            <input id="cust-new-phone" class="form-control" type="text" placeholder="e.g. +91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="cust-new-city">Delivery Destination City</label>
+            <input id="cust-new-city" class="form-control" type="text" placeholder="e.g. Varanasi, UP" />
+          </div>
+          <div class="form-group">
+            <label for="cust-new-limit">Approved Credit Limit (₹)</label>
+            <input id="cust-new-limit" class="form-control" type="text" placeholder="e.g. 300000" />
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm btn-toast-trigger" data-toast-msg="Customer saved to enterprise directory!">+ Save Customer to Directory</button>
+        </div>
+      </div>
+
+      <!-- Bottom Step Navigation Action -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+        <span style="font-size:12px;color:var(--text-muted);">Selected: <strong>Rajesh Traders, Lucknow (UP)</strong></span>
+        <a href="items.html" class="btn btn-primary" style="padding:10px 20px;">Proceed to Select Items &rarr;</a>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/toast.js"></script>
+  <script src="../assets/js/validation.js"></script>
+</body>
+</html>
