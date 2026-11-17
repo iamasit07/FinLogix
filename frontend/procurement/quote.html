@@ -64,7 +64,7 @@
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
-          style="margin-top: 8px; width: 100%; font-size: 12px;"
+          style="margin-top: 8px; width: 100%; font-size: 12px"
         >
           Reset Demo Data
         </button>
@@ -104,7 +104,7 @@
             <a
               href="#new-vendor-modal"
               class="btn btn-primary"
-              style="font-size: 14px; padding: 9px 18px;"
+              style="font-size: 14px; padding: 9px 18px"
               >+ Register New Vendor</a
             >
           </div>
@@ -213,7 +213,15 @@
               >Products Supplied by Bharat Steel Corp</span
             >
           </div>
-          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+          <p
+            class="card-desc"
+            style="
+              color: #64748b;
+              font-size: 14px;
+              margin-bottom: 16px;
+              line-height: 1.5;
+            "
+          >
             Items registered to this vendor are pre-populated with established
             baseline costs. Enter newly quoted prices to run automated price
             spike verification.
@@ -222,7 +230,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>#</th>
+                  <th>Select</th>
                   <th>SKU Code</th>
                   <th>Material Description</th>
                   <th>Baseline (₹)</th>
@@ -367,7 +375,15 @@
             <span class="card-title">Invoice Attachment</span>
             <span class="badge badge-muted">Audit Compliance</span>
           </div>
-          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+          <p
+            class="card-desc"
+            style="
+              color: #64748b;
+              font-size: 14px;
+              margin-bottom: 16px;
+              line-height: 1.5;
+            "
+          >
             Upload a scanned PDF or photo of the physical vendor
             quotation/invoice stating line items and commercial terms.
           </p>
@@ -378,7 +394,7 @@
               >Click to Select or Drag &amp; Drop Invoice Document</strong
             >
             <p
-              style="color: var(--text-muted); font-size: 13px; margin-top: 4px;"
+              style="color: var(--text-muted); font-size: 13px; margin-top: 4px"
             >
               Supported Formats: PDF, JPG, PNG (Max 15MB)
             </p>
@@ -442,7 +458,15 @@
               </div>
               <a href="#" class="modal-close" title="Close Popup">&times;</a>
             </div>
-            <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
+            <p
+              class="card-desc"
+              style="
+                color: #64748b;
+                font-size: 14px;
+                margin-bottom: 16px;
+                line-height: 1.5;
+              "
+            >
               Fill in commercial credentials. Once saved, this vendor will be
               added to the vendor directory and you can select their catalog
               items.
@@ -641,6 +665,7 @@
     </div>
     <script src="../assets/js/db.js"></script>
     <script src="../assets/js/toast.js"></script>
-    <script src="../assets/js/validation.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="procurement.js"></script>
   </body>
 </html>

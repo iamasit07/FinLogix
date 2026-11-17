@@ -64,7 +64,7 @@
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
-          style="margin-top: 8px; width: 100%; font-size: 12px;"
+          style="margin-top: 8px; width: 100%; font-size: 12px"
         >
           Reset Demo Data
         </button>
@@ -87,10 +87,9 @@
       </header>
 
       <main class="workspace">
-        <!-- Back Navigation -->
         <a href="index.html" class="back-link">&larr; Back to Sales Services</a>
 
-        <!-- Page Header -->
+        <!-- Issue 6: + New Customer Button at the Top -->
         <div class="page-header">
           <div>
             <h1 class="page-title">New Sale</h1>
@@ -98,36 +97,32 @@
               <span class="rbac-badge">Sales Officer</span>
             </div>
           </div>
+          <div>
+            <a href="#new-customer-modal" class="btn btn-primary"
+              >+ New Customer</a
+            >
+          </div>
         </div>
 
-        <!-- Task 9: Step Indicator -->
         <div class="step-indicator">
           <div class="step active">
-            <span class="step-num">1</span>
-            <span>Select Customer</span>
+            <span class="step-num">1</span><span>Select Customer</span>
           </div>
           <div class="step-divider"></div>
           <div class="step">
-            <span class="step-num">2</span>
-            <span>Choose Items</span>
+            <span class="step-num">2</span><span>Choose Items</span>
           </div>
           <div class="step-divider"></div>
           <div class="step">
-            <span class="step-num">3</span>
-            <span>Quotation &amp; Discount</span>
+            <span class="step-num">3</span><span>Quotation &amp; Discount</span>
           </div>
         </div>
 
-        <!-- Existing Customer Directory -->
         <div class="card">
           <div class="card-header">
             <span class="card-title">Select Customer</span>
-            <span class="badge badge-success">3 Accounts Active</span>
+            <span class="badge badge-success">Active Directory</span>
           </div>
-          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Select an established client account or register a new commercial
-            customer below.
-          </p>
           <div class="table-wrap">
             <table id="customer-table">
               <thead>
@@ -141,136 +136,11 @@
                   <th>Account Status</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr class="clickable-row" style="background: #ecfdf5">
-                  <td>
-                    <label for="cust-rajesh" class="visually-hidden"
-                      >Select Rajesh Traders</label
-                    ><input
-                      type="radio"
-                      id="cust-rajesh"
-                      name="customer"
-                      checked
-                    />
-                  </td>
-                  <td><strong>Rajesh Traders</strong></td>
-                  <td>Rajesh Kumar</td>
-                  <td>Lucknow, UP</td>
-                  <td>09AABCR1234F1Z5</td>
-                  <td>₹5,00,000</td>
-                  <td>
-                    <span class="badge badge-success">Verified Active</span>
-                  </td>
-                </tr>
-                <tr class="clickable-row">
-                  <td>
-                    <label for="cust-sharma" class="visually-hidden"
-                      >Select Sharma Engineering</label
-                    ><input type="radio" id="cust-sharma" name="customer" />
-                  </td>
-                  <td><strong>Sharma Engineering</strong></td>
-                  <td>Praveen Sharma</td>
-                  <td>Jaipur, RJ</td>
-                  <td>08AABCS5678G2Z1</td>
-                  <td>₹8,00,000</td>
-                  <td>
-                    <span class="badge badge-success">Verified Active</span>
-                  </td>
-                </tr>
-                <tr class="clickable-row">
-                  <td>
-                    <label for="cust-gupta" class="visually-hidden"
-                      >Select Gupta Fasteners Co</label
-                    ><input type="radio" id="cust-gupta" name="customer" />
-                  </td>
-                  <td><strong>Gupta Fasteners Co</strong></td>
-                  <td>Anil Gupta</td>
-                  <td>Kanpur, UP</td>
-                  <td>09AABCG9012H3Z7</td>
-                  <td>₹3,50,000</td>
-                  <td>
-                    <span class="badge badge-success">Verified Active</span>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Register New Customer Form -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Add Customer</span>
-            <span class="badge badge-muted">Optional</span>
-          </div>
-          <form id="form-add-customer" novalidate>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="cust-new-name">Enterprise / Company Name</label>
-                <input
-                  id="cust-new-name"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. Verma Pipe Fittings"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="cust-new-contact">Contact Person</label>
-                <input
-                  id="cust-new-contact"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. S. K. Verma"
-                />
-              </div>
-              <div class="form-group">
-                <label for="cust-new-gstin">GSTIN Number</label>
-                <input
-                  id="cust-new-gstin"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. 09AABCU8892J1Z8"
-                />
-              </div>
-              <div class="form-group">
-                <label for="cust-new-phone">Primary Phone</label>
-                <input
-                  id="cust-new-phone"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. 98765 43210"
-                />
-              </div>
-              <div class="form-group">
-                <label for="cust-new-city">Delivery Destination City</label>
-                <input
-                  id="cust-new-city"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. Varanasi, UP"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="cust-new-limit">Approved Credit Limit (₹)</label>
-                <input
-                  id="cust-new-limit"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. 300000"
-                />
-              </div>
-            </div>
-            <div style="margin-top: 8px">
-              <button type="submit" class="btn btn-secondary btn-sm">
-                + Save Customer to Directory
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Bottom Step Navigation Action -->
         <div
           style="
             display: flex;
@@ -280,7 +150,7 @@
           "
         >
           <span
-            style="font-size: 13px; color: var(--text-muted);"
+            style="font-size: 13px; color: var(--text-muted)"
             id="selected-customer-summary"
             >Selected: <strong>Rajesh Traders, Lucknow (UP)</strong></span
           >
@@ -291,10 +161,95 @@
             >Proceed to Select Items &rarr;</a
           >
         </div>
+
+        <!-- Issue 6: New Customer Popup Modal -->
+        <div id="new-customer-modal" class="modal-overlay">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div>
+                <span class="card-title">Register New Commercial Customer</span>
+                <span class="badge badge-success" style="margin-left: 8px"
+                  >Client Onboarding</span
+                >
+              </div>
+              <a href="#" class="modal-close">&times;</a>
+            </div>
+            <form id="form-add-customer" novalidate>
+              <div
+                class="form-grid"
+                style="grid-template-columns: repeat(2, 1fr)"
+              >
+                <div class="form-group">
+                  <label for="cust-new-name">Enterprise / Company Name</label>
+                  <input
+                    id="cust-new-name"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Verma Pipe Fittings"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cust-new-contact">Contact Person</label>
+                  <input
+                    id="cust-new-contact"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. S. K. Verma"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cust-new-gstin">GSTIN Number</label>
+                  <input
+                    id="cust-new-gstin"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. 09AABCU8892J1Z8"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cust-new-phone">Primary Phone</label>
+                  <input
+                    id="cust-new-phone"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. 9876543210"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cust-new-city">Delivery Destination City</label>
+                  <input
+                    id="cust-new-city"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Varanasi, UP"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cust-new-limit">Approved Credit Limit (₹)</label>
+                  <input
+                    id="cust-new-limit"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. 300000"
+                  />
+                </div>
+              </div>
+              <div class="modal-actions">
+                <a href="#" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                  + Save &amp; Select Customer
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       </main>
     </div>
     <script src="../assets/js/db.js"></script>
     <script src="../assets/js/toast.js"></script>
-    <script src="../assets/js/validation.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="sales.js"></script>
   </body>
 </html>

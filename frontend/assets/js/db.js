@@ -791,6 +791,37 @@
       return data.users.length < initialLen;
     },
 
+    // --- FACILITIES / WAREHOUSES CRUD ---
+    getFacilities: function () {
+      return loadDB().facilities || [];
+    },
+    addFacility: function (facInput) {
+      const data = loadDB();
+      if (!data.facilities) data.facilities = [];
+      const code = (
+        facInput.code || nextSeqId(data.facilities, "WH-NEW-", 10)
+      ).toUpperCase();
+      const newFac = {
+        code: code,
+        name: facInput.name || "New Distribution Hub",
+        address: facInput.address || "Industrial Logistics Park",
+        supervisor: facInput.supervisor || "Unassigned",
+        storageSqFt: parseInt(facInput.storageSqFt, 10) || 5000,
+        utilisedPct: 0.0,
+        isDefault: false,
+      };
+      data.facilities.push(newFac);
+      data.thresholds.push({
+        facility: newFac.name,
+        code: newFac.code,
+        poLimit: 50000.0,
+        spikeAlertPct: 10.0,
+        maxDiscountPct: 5.0,
+      });
+      saveDB(data);
+      return newFac;
+    },
+
     // --- VENDORS CRUD ---
     getVendors: function () {
       return loadDB().vendors || [];
@@ -960,12 +991,14 @@
       saveDB(data);
       return newPO;
     },
-    receivePO: function (poId) {
+    receivePO: function (poId, receiptDocName, receiptNotes) {
       const data = loadDB();
       const po = (data.purchaseOrders || []).find((o) => o.id === poId);
       if (!po) return null;
       po.status = "Received";
       po.estArrival = "Delivered";
+      if (receiptDocName) po.invoice = receiptDocName;
+      if (receiptNotes) po.receiptNotes = receiptNotes;
 
       const item = (data.inventory || []).find(
         (i) => i.sku === po.material && i.facilityCode === po.facility,
@@ -991,6 +1024,17 @@
           status: "Healthy Stock",
         });
       }
+      saveDB(data);
+      return po;
+    },
+    cancelPO: function (poId, reason) {
+      const data = loadDB();
+      const po = (data.purchaseOrders || []).find((o) => o.id === poId);
+      if (!po) return null;
+      po.status = "Cancelled";
+      po.cancelReason = reason || "Cancelled by Procurement Officer";
+      po.estArrival = "Cancelled";
+      data.approvals = (data.approvals || []).filter((a) => a.id !== poId);
       saveDB(data);
       return po;
     },
@@ -1030,6 +1074,15 @@
       );
       saveDB(data);
       return data.transportOrders.length < initialLen;
+    },
+    updateTransportOrderStatus: function (orderRef, newStatus, carrier) {
+      const data = loadDB();
+      const order = (data.transportOrders || []).find((o) => o.id === orderRef);
+      if (!order) return null;
+      order.status = newStatus;
+      if (carrier) order.carrier = carrier;
+      saveDB(data);
+      return order;
     },
 
     // --- SALES QUOTATIONS & COMMERCIAL DISCOUNTS ---

@@ -20,3 +20,9 @@ Before generating database migrations, entities, services, or controllers, read 
 - Never use `Double` or `Float` for money, prices, margins, or freight charges in Java; always use `java.math.BigDecimal` mapped to `NUMERIC(12,2)` in PostgreSQL.
 - Every business table must be tenant-scoped via `business_id` (except Level 0 platform admin tables).
 - Enforce RBAC both at the Spring Security API layer (`@PreAuthorize`) and Angular route/UI visibility layer.
+
+# Project Instructions & Agent Rules
+Before making any code changes, read and strictly follow the rules and architecture docs located in this repository:
+
+* **Core Agent Rules:** Read all `.md` files inside `.agent/rules/` for coding standards, workflows, and constraints.
+* **Project Documentation:** Read `docs/architecture.md` and `docs/conventions.md` for system design and API guidelines.
