@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinLogix — Executive Analytics</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <span class="brand-title">FinLogix</span>
+        <span class="brand-tag">SGB Platform</span>
+      </div>
+      <div class="nav-section-label">Services</div>
+      <ul class="nav-list">
+        <li>
+          <a href="../dashboard/index.html" class="nav-link">
+            <span>Dashboard</span><span class="nav-level-pill">Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="../analytics/index.html" class="nav-link active">
+            <span>Analytics</span><span class="nav-level-pill">L1 / L2</span>
+          </a>
+        </li>
+        <li>
+          <a href="../finance/index.html" class="nav-link">
+            <span>Finance &amp; Accounting</span
+            ><span class="nav-level-pill">L1 / L2</span>
+          </a>
+        </li>
+        <li>
+          <a href="../inventory/index.html" class="nav-link">
+            <span>Inventory</span><span class="nav-level-pill">L3</span>
+          </a>
+        </li>
+        <li>
+          <a href="../procurement/index.html" class="nav-link">
+            <span>Procurement</span><span class="nav-level-pill">L3</span>
+          </a>
+        </li>
+        <li>
+          <a href="../logistics/index.html" class="nav-link">
+            <span>Logistics</span><span class="nav-level-pill">L3</span>
+          </a>
+        </li>
+        <li>
+          <a href="../sales/index.html" class="nav-link">
+            <span>Sales</span><span class="nav-level-pill">L3</span>
+          </a>
+        </li>
+        <li>
+          <a href="../approvals/index.html" class="nav-link">
+            <span>Approvals</span
+            ><span class="nav-level-pill">L0 / L1 / L2</span>
+          </a>
+        </li>
+        <li>
+          <a href="../access/index.html" class="nav-link">
+            <span>Access</span><span class="nav-level-pill">L0 / L1</span>
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <button
+          id="btn-reset-db"
+          class="btn btn-secondary btn-sm"
+          style="margin-top: 8px; width: 100%; font-size: 12px"
+        >
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="main-wrapper">
+      <!-- Fixed Topbar -->
+      <header class="topbar">
+        <div class="pov-indicator">
+          Active Perspective: Business Owner / Management
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <a
+            href="../dashboard/index.html#alerts"
+            style="text-decoration: none"
+          >
+            <span class="badge badge-danger">3 Active Alerts</span>
+          </a>
+          <a
+            href="../approvals/index.html"
+            id="topbar-approvals-link"
+            style="text-decoration: none"
+          >
+            <span class="badge badge-warn">3 Pending Approvals</span>
+          </a>
+          <span>Ramesh Logistics Pvt Ltd</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Analytics &amp; Intelligence</h1>
+            <div class="rbac-bar">
+              <span class="rbac-badge">Business Owner</span>
+              <span class="rbac-badge">Senior Manager</span>
+              <span class="rbac-badge">Accountant</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button
+              type="button"
+              id="btn-export-analytics"
+              class="btn btn-primary"
+            >
+              &darr; Export Executive CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Warehouse / Scope Filter Bar (Pre-Populated) -->
+        <div id="analytics-facility-bar" class="option-bar">
+          <button type="button" class="option-btn active" data-scope="ALL">
+            <span>All Facilities (Tenant-Wide)</span>
+            <span class="badge badge-success">8 SKUs</span>
+          </button>
+          <button type="button" class="option-btn" data-scope="WH-GGN-01">
+            <span>Gurugram Regional Hub</span>
+            <span class="badge badge-muted">WH-GGN-01 (5)</span>
+          </button>
+          <button type="button" class="option-btn" data-scope="WH-NOI-03">
+            <span>Noida Facility</span>
+            <span class="badge badge-muted">WH-NOI-03 (2)</span>
+          </button>
+          <button type="button" class="option-btn" data-scope="WH-MRT-02">
+            <span>Meerut Distribution Center</span>
+            <span class="badge badge-muted">WH-MRT-02 (1)</span>
+          </button>
+        </div>
+
+        <!-- 4 Live Cross-Module Resilience KPIs (Pre-Populated) -->
+        <div class="kpi-grid">
+          <div class="card">
+            <span class="kpi-label">Catalog Stock Value</span>
+            <span class="kpi-value" id="an-kpi-catalog-val">₹14,47,005</span>
+            <span class="kpi-sub" id="an-kpi-locked-sub"
+              >Landed Cost Basis: ₹6,02,130</span
+            >
+          </div>
+          <div class="card">
+            <span class="kpi-label">Portfolio Gross Margin</span>
+            <span class="kpi-value" id="an-kpi-portfolio-margin">58.4%</span>
+            <span class="kpi-sub" id="an-kpi-margin-sub"
+              >Embedded Gross Profit: ₹8,44,875</span
+            >
+          </div>
+          <div class="card">
+            <span class="kpi-label">Discount Leakage</span>
+            <span class="kpi-value" id="an-kpi-discount-leak">₹14,678</span>
+            <span class="kpi-sub" id="an-kpi-discount-sub"
+              >Across 3 Active Quotes</span
+            >
+          </div>
+          <div class="card">
+            <span class="kpi-label">Freight-to-Sales Ratio</span>
+            <span class="kpi-value" id="an-kpi-freight-ratio">6.3%</span>
+            <span class="kpi-sub" id="an-kpi-freight-sub"
+              >Total 3PL Bill: ₹20,875</span
+            >
+          </div>
+        </div>
+
+        <!-- Visual Bar Charts Row (Pre-Populated) -->
+        <div class="grid-2">
+          <!-- Chart 1: Working Capital & Margin by Facility -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Locked Capital by Warehouse</span>
+              <span class="badge badge-success">Live Valuation</span>
+            </div>
+            <p class="card-desc">
+              Distribution of inventory working capital (Landed Cost basis)
+              across active storage facilities.
+            </p>
+            <div id="chart-warehouse-capital" class="bar-chart">
+              <div class="bar-item">
+                <span class="bar-label">WH-GGN-01</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 100%"></div>
+                </div>
+                <span class="bar-val">₹4,83,650</span>
+              </div>
+              <div class="bar-item">
+                <span class="bar-label">WH-MRT-02</span>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill bar-fill-accent"
+                    style="width: 38%"
+                  ></div>
+                </div>
+                <span class="bar-val">₹96,000</span>
+              </div>
+              <div class="bar-item">
+                <span class="bar-label">WH-NOI-03</span>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-warn" style="width: 18%"></div>
+                </div>
+                <span class="bar-val">₹19,440</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: 3PL Carrier Spend & Logistics Breakdown -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">3PL Carrier Freight Distribution</span>
+              <span class="badge badge-muted">Logistics Spend</span>
+            </div>
+            <p class="card-desc">
+              Cumulative freight expenditure segmented by contracted 3PL
+              logistics carrier.
+            </p>
+            <div id="chart-carrier-spend" class="bar-chart">
+              <div class="bar-item">
+                <span class="bar-label">Delhivery</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 100%"></div>
+                </div>
+                <span class="bar-val">₹12,875</span>
+              </div>
+              <div class="bar-item">
+                <span class="bar-label">BlueDart</span>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill bar-fill-accent"
+                    style="width: 48%"
+                  ></div>
+                </div>
+                <span class="bar-val">₹6,200</span>
+              </div>
+              <div class="bar-item">
+                <span class="bar-label">Rivigo</span>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-warn" style="width: 14%"></div>
+                </div>
+                <span class="bar-val">₹1,800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clickable SKU Profitability & Cross-Module Traceability Table -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title"
+              >SKU Unit Economics &amp; Margin Matrix</span
+            >
+            <span class="badge badge-success"
+              >Click Any Row to Inspect Activity</span
+            >
+          </div>
+          <p class="card-desc">
+            Unit-level landed cost, commercial catalog price, and realized gross
+            margin. Click on any row below to inspect its linked Purchase
+            Orders, Sales Quotations, and Transport Dispatches.
+          </p>
+          <div class="table-wrap">
+            <table id="analytics-sku-table">
+              <thead>
+                <tr>
+                  <th>SKU Code</th>
+                  <th>Product Description</th>
+                  <th>Facility</th>
+                  <th>Available Units</th>
+                  <th>Landed Cost</th>
+                  <th>Catalog Price</th>
+                  <th>Unit Margin %</th>
+                  <th>Locked Capital</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="clickable-row" data-sku-id="inv-1">
+                  <td><strong>IND-VALVE-90</strong></td>
+                  <td>90° Industrial Ball Valve</td>
+                  <td><span class="badge badge-muted">WH-GGN-01</span></td>
+                  <td><strong>570 units</strong></td>
+                  <td>₹120.00</td>
+                  <td>₹240.00</td>
+                  <td><span class="badge badge-success">50.0%</span></td>
+                  <td><strong>₹68,400</strong></td>
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-sm">
+                      Inspect Trace
+                    </button>
+                  </td>
+                </tr>
+                <tr class="clickable-row" data-sku-id="inv-2">
+                  <td><strong>IND-PIPE-100</strong></td>
+                  <td>Seamless Steel Pipe 100mm</td>
+                  <td><span class="badge badge-muted">WH-GGN-01</span></td>
+                  <td><strong>305 units</strong></td>
+                  <td>₹560.00</td>
+                  <td>₹1,975.00</td>
+                  <td><span class="badge badge-success">71.6%</span></td>
+                  <td><strong>₹1,70,800</strong></td>
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-sm">
+                      Inspect Trace
+                    </button>
+                  </td>
+                </tr>
+                <tr class="clickable-row" data-sku-id="inv-8">
+                  <td><strong>IND-FLNG-50</strong></td>
+                  <td>Flange Coupling 50mm</td>
+                  <td><span class="badge badge-muted">WH-MRT-02</span></td>
+                  <td><strong>600 units</strong></td>
+                  <td>₹160.00</td>
+                  <td>₹340.00</td>
+                  <td><span class="badge badge-success">52.9%</span></td>
+                  <td><strong>₹96,000</strong></td>
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-sm">
+                      Inspect Trace
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dynamic Drill-Down Card (Hidden until a SKU row is clicked) -->
+        <div
+          id="analytics-sku-detail"
+          style="display: none; margin-bottom: 24px"
+        ></div>
+
+        <!-- Bottom 2-Column Audit: Procurement Vendor Spend vs. Customer Credit Exposure -->
+        <div class="grid-2">
+          <!-- Vendor Procurement Concentration -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Supplier Spend Concentration</span>
+              <span class="badge badge-muted">Procurement Ledger</span>
+            </div>
+            <p class="card-desc">
+              Total committed Purchase Order value and order volume per
+              registered supplier.
+            </p>
+            <div class="table-wrap">
+              <table id="analytics-vendor-table">
+                <thead>
+                  <tr>
+                    <th>Supplier Name</th>
+                    <th>PO Count</th>
+                    <th>Committed Value</th>
+                    <th>Share %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tata Steel Distribution</strong></td>
+                    <td>1 Order(s)</td>
+                    <td><strong>₹3,72,000</strong></td>
+                    <td><span class="badge badge-warn">52.8%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Jindal Stainless Ltd</strong></td>
+                    <td>1 Order(s)</td>
+                    <td><strong>₹1,45,000</strong></td>
+                    <td><span class="badge badge-success">20.6%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bharat Steel Corp</strong></td>
+                    <td>1 Order(s)</td>
+                    <td><strong>₹85,000</strong></td>
+                    <td><span class="badge badge-success">12.1%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ambuja Raw Materials</strong></td>
+                    <td>1 Order(s)</td>
+                    <td><strong>₹64,000</strong></td>
+                    <td><span class="badge badge-success">9.1%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Patel Industrial Supplies</strong></td>
+                    <td>1 Order(s)</td>
+                    <td><strong>₹38,000</strong></td>
+                    <td><span class="badge badge-success">5.4%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Customer Credit Exposure & Discount Audit -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"
+                >Customer Credit &amp; Discount Audit</span
+              >
+              <span class="badge badge-warn">Working Capital Risk</span>
+            </div>
+            <p class="card-desc">
+              Active quotation pipeline compared against approved customer
+              credit limits and average discount granted.
+            </p>
+            <div class="table-wrap">
+              <table id="analytics-customer-table">
+                <thead>
+                  <tr>
+                    <th>Customer Account</th>
+                    <th>Pipeline Exposure</th>
+                    <th>Credit Limit</th>
+                    <th>Utilization</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Sharma Engineering</strong>
+                      <div style="font-size: 11px; color: #64748b">
+                        Jaipur, RJ
+                      </div>
+                    </td>
+                    <td><strong>₹2,29,890</strong></td>
+                    <td>₹8,00,000</td>
+                    <td><span class="badge badge-success">28.7% Used</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Rajesh Traders</strong>
+                      <div style="font-size: 11px; color: #64748b">
+                        Lucknow, UP
+                      </div>
+                    </td>
+                    <td><strong>₹83,720</strong></td>
+                    <td>₹5,00,000</td>
+                    <td><span class="badge badge-success">16.7% Used</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Gupta Fasteners Co</strong>
+                      <div style="font-size: 11px; color: #64748b">
+                        Kanpur, UP
+                      </div>
+                    </td>
+                    <td><strong>₹18,432</strong></td>
+                    <td>₹3,50,000</td>
+                    <td><span class="badge badge-success">5.3% Used</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../assets/js/db.js"></script>
+    <script src="../assets/js/toast.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="analytics.js"></script>
+  </body>
+</html>

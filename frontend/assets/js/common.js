@@ -244,6 +244,22 @@
           "access/index.html": isExecutive || isSrMgr,
         };
 
+        // Auto-inject Analytics link into sidebar if not already present
+        const navList = document.querySelector(".sidebar .nav-list");
+        if (
+          navList &&
+          !navList.querySelector('a[href*="analytics/index.html"]')
+        ) {
+          const dashLi = navList.querySelector("li");
+          const analyticsLi = document.createElement("li");
+          analyticsLi.innerHTML = `<a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a>`;
+          if (dashLi && dashLi.nextSibling) {
+            navList.insertBefore(analyticsLi, dashLi.nextSibling);
+          } else {
+            navList.appendChild(analyticsLi);
+          }
+        }
+
         document.querySelectorAll(".sidebar .nav-list li").forEach((li) => {
           const link = li.querySelector("a.nav-link");
           if (!link) return;
