@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Sales</title>
+  <title>FinLogix — Sales Operations</title>
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,38 +16,39 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link active"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Sales Officer / Shop Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">Active Alerts</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
     <main class="workspace">
-      <!-- Page Header with Primary Action Button (Task 9) -->
+      <!-- Page Header -->
       <div class="page-header">
         <div>
-          <h1 class="page-title">Sales</h1>
+          <h1 class="page-title">Commercial Sales Operations</h1>
           <div class="rbac-bar">
             <span class="rbac-badge">Sales Officer</span>
+            <span class="rbac-badge">Shop Owner</span>
           </div>
         </div>
         <div>
@@ -58,75 +59,75 @@
       <!-- Quick Metrics -->
       <div class="kpi-grid">
         <div class="card">
-          <span class="kpi-label">Month Revenue</span>
-          <span class="kpi-value">₹24,80,000</span>
-          <span class="kpi-sub">↑ 4.8% vs Target</span>
+          <span class="kpi-label">Completed Sales</span>
+          <span class="kpi-value" id="kpi-sales-completed">₹0.00</span>
+          <span class="kpi-sub" id="kpi-sales-count">0 Orders Completed</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Open Quotes</span>
-          <span class="kpi-value">6 Quotations</span>
-          <span class="kpi-sub">Total: ₹8,15,000</span>
+          <span class="kpi-label">Active Orders / Quotes</span>
+          <span class="kpi-value" id="kpi-sales-pipeline">₹0.00</span>
+          <span class="kpi-sub" id="kpi-pipeline-count">Pipeline Exposure</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Discount Cap</span>
-          <span class="kpi-value">5.0% Quota</span>
-          <span class="kpi-sub"><span class="badge badge-success">Auto-Approved</span></span>
+          <span class="kpi-label">Store Policy Discount Cap</span>
+          <span class="kpi-value" id="kpi-sales-disc-cap">5.0% Max</span>
+          <span class="kpi-sub"><span class="badge badge-success">Auto-Approved Limit</span></span>
         </div>
         <div class="card">
           <span class="kpi-label">Pending Approval</span>
-          <span class="kpi-value">1 Quote</span>
-          <span class="kpi-sub"><span class="badge badge-warn">8.0% Requested</span></span>
+          <span class="kpi-value" id="kpi-sales-pending">0 Quotes</span>
+          <span class="kpi-sub"><span class="badge badge-warn">Exceeds Policy Cap</span></span>
         </div>
       </div>
 
-      <!-- Task 3: L3 Service Cards Menu -->
+      <!-- Services Menu -->
       <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
-        <span class="card-title">Services</span>
-        <span class="badge badge-muted">Select Sales Service</span>
+        <span class="card-title">Sales Services</span>
+        <span class="badge badge-muted">Select Action</span>
       </div>
 
-      <div class="service-grid">
-        <!-- Service Card 1: New Sale (Task 9 Multi-Step Flow) -->
+      <div class="grid-2">
+        <!-- Service Card 1: New Sale Flow -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">New Sale</span>
-            <span class="badge badge-success">Multi-Step Flow</span>
+            <span class="card-title">New Customer Sale</span>
+            <span class="badge badge-success">3-Step Flow</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Select or register customers, choose warehouse items, generate freight-inclusive quotations, validate discount quotas, and transfer finalized orders to inventory.
+            Select registered B2B accounts (schools, sports academies) or Walk-In cash buyers, select equipment from shop godown stock, configure delivery mode, and apply approved discounts.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-muted">3-Step Wizard</span>
+            <span class="badge badge-muted">B2B &amp; Walk-In Support</span>
             <a href="customer.html" class="btn btn-primary">Start Sale &rarr;</a>
           </div>
         </div>
 
-        <!-- Service Card 2: Quotations History -->
+        <!-- Service Card 2: Quotations & Orders History -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Quotations</span>
-            <span class="badge badge-muted">Records</span>
+            <span class="card-title">Sales Orders &amp; Proposals</span>
+            <span class="badge badge-muted">Registry</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Review active and historical customer price quotes, monitor managerial discount approvals, and track order conversion status.
+            Review active sales quotations, track discount approvals by the Shop Owner, and dispatch completed orders with direct godown stock deduction.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-warn">1 Awaiting Approval</span>
-            <a href="quotes.html" class="btn btn-primary">View Quotes &rarr;</a>
+            <span class="badge badge-warn" id="card-pending-badge">View Pipeline</span>
+            <a href="quotes.html" class="btn btn-primary">View Orders &rarr;</a>
           </div>
         </div>
 
         <!-- Service Card 3: Stock Lookup -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Stock Lookup</span>
-            <span class="badge badge-muted">Sales View</span>
+            <span class="card-title">Sports Stock Lookup</span>
+            <span class="badge badge-muted">Sales Catalog</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Inspect multi-warehouse stock availability with confidential supplier procurement costs and profit margins protected under role privacy.
+            Inspect current single-godown sports equipment availability. Landed procurement costs and unit margins remain masked for Sales Officers under confidentiality rules.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-success">3 Warehouses</span>
+            <span class="badge badge-success">Single Godown View</span>
             <a href="stock.html" class="btn btn-primary">Open Stock &rarr;</a>
           </div>
         </div>

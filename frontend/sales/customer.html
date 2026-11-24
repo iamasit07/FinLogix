@@ -22,6 +22,12 @@
           >
         </li>
         <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
+          >
+        </li>
+        <li>
           <a href="../finance/index.html" class="nav-link"
             ><span>Finance &amp; Accounting</span
             ><span class="nav-level-pill">L1 / L2</span></a
@@ -38,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link active"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -50,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -76,28 +77,29 @@
       <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Sales Officer / Shop Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
       <main class="workspace">
         <a href="index.html" class="back-link">&larr; Back to Sales Services</a>
 
-        <!-- Issue 6: + New Customer Button at the Top -->
+        <!-- Page Header with Top + New Customer Action -->
         <div class="page-header">
           <div>
             <h1 class="page-title">New Sale</h1>
             <div class="rbac-bar">
               <span class="rbac-badge">Sales Officer</span>
+              <span class="rbac-badge">Shop Owner</span>
             </div>
           </div>
-          <div>
+          <div style="display: flex; gap: 10px;">
             <a href="#new-customer-modal" class="btn btn-primary"
               >+ New Customer</a
             >
@@ -120,20 +122,25 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Select Customer</span>
-            <span class="badge badge-success">Active Directory</span>
+            <span class="card-title">Customer Directory</span>
+            <span class="badge badge-success">B2B Accounts &amp; Walk-In Cash</span>
           </div>
+          <p class="card-desc">
+            Select a registered institutional customer (school, gym, academy) or choose the <strong>Walk-In Cash Customer</strong> for over-the-counter shop retail transactions without credit checks.
+          </p>
           <div class="table-wrap">
             <table id="customer-table">
               <thead>
                 <tr>
-                  <th>Select</th>
-                  <th>Company Name</th>
-                  <th>Contact Person</th>
-                  <th>Destination City</th>
+                  <th style="width: 45px;">Select</th>
+                  <th>Customer Account</th>
+                  <th>Type</th>
+                  <th>Contact Details</th>
+                  <th>City</th>
                   <th>GSTIN</th>
                   <th>Credit Limit</th>
-                  <th>Account Status</th>
+                  <th>Open Exposure</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -152,40 +159,51 @@
           <span
             style="font-size: 13px; color: var(--text-muted)"
             id="selected-customer-summary"
-            >Selected: <strong>Rajesh Traders, Lucknow (UP)</strong></span
+            >Selected: <em>None</em></span
           >
           <a
             href="items.html"
+            id="btn-proceed-items"
             class="btn btn-primary"
             style="padding: 10px 20px"
             >Proceed to Select Items &rarr;</a
           >
         </div>
 
-        <!-- Issue 6: New Customer Popup Modal -->
+        <!-- New Customer Popup Modal -->
         <div id="new-customer-modal" class="modal-overlay">
-          <div class="modal-card">
+          <div class="modal-card" style="max-width: 680px;">
             <div class="modal-header">
               <div>
-                <span class="card-title">Register New Commercial Customer</span>
+                <span class="card-title">Register New Customer</span>
                 <span class="badge badge-success" style="margin-left: 8px"
-                  >Client Onboarding</span
+                  >Customer Onboarding</span
                 >
               </div>
               <a href="#" class="modal-close">&times;</a>
             </div>
+            <p class="card-desc">
+              Onboard a sports academy, school, gym, or register a custom walk-in counter profile.
+            </p>
             <form id="form-add-customer" novalidate>
               <div
                 class="form-grid"
                 style="grid-template-columns: repeat(2, 1fr)"
               >
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="cust-new-type">Customer Classification</label>
+                  <select id="cust-new-type" class="form-control">
+                    <option value="B2B">B2B Registered Account (School, Academy, Gym, Club)</option>
+                    <option value="WALK_IN">Walk-In / Retail Cash Customer (No GSTIN / Credit)</option>
+                  </select>
+                </div>
                 <div class="form-group">
-                  <label for="cust-new-name">Enterprise / Company Name</label>
+                  <label for="cust-new-name">Customer / Enterprise Name</label>
                   <input
                     id="cust-new-name"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Verma Pipe Fittings"
+                    placeholder="e.g. Royal Cricket Academy"
                     required
                   />
                 </div>
@@ -195,48 +213,49 @@
                     id="cust-new-contact"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. S. K. Verma"
+                    placeholder="e.g. Coach Sandeep"
                   />
                 </div>
                 <div class="form-group">
-                  <label for="cust-new-gstin">GSTIN Number</label>
-                  <input
-                    id="cust-new-gstin"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. 09AABCU8892J1Z8"
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="cust-new-phone">Primary Phone</label>
+                  <label for="cust-new-phone">Primary Mobile Phone (10 digits)</label>
                   <input
                     id="cust-new-phone"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. 9876543210"
+                    placeholder="e.g. 9811223344"
                   />
                 </div>
                 <div class="form-group">
-                  <label for="cust-new-city">Delivery Destination City</label>
+                  <label for="cust-new-city">City / Location</label>
                   <input
                     id="cust-new-city"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Varanasi, UP"
+                    placeholder="e.g. Meerut, UP"
                     required
                   />
                 </div>
-                <div class="form-group">
+                <div class="form-group" id="group-cust-gstin">
+                  <label for="cust-new-gstin">GSTIN (B2B Tax ID)</label>
+                  <input
+                    id="cust-new-gstin"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. 09AABCS8821C1Z4"
+                  />
+                </div>
+                <div class="form-group" id="group-cust-limit">
                   <label for="cust-new-limit">Approved Credit Limit (₹)</label>
                   <input
                     id="cust-new-limit"
                     class="form-control"
-                    type="text"
-                    placeholder="e.g. 300000"
+                    type="number"
+                    placeholder="e.g. 150000"
+                    value="100000"
                   />
                 </div>
               </div>
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 18px;">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
                   + Save &amp; Select Customer

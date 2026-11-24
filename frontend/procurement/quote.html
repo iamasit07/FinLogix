@@ -22,6 +22,12 @@
           >
         </li>
         <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
+          >
+        </li>
+        <li>
           <a href="../finance/index.html" class="nav-link"
             ><span>Finance &amp; Accounting</span
             ><span class="nav-level-pill">L1 / L2</span></a
@@ -38,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -50,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -76,13 +77,13 @@
       <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Procurement Clerk / Shop Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
@@ -92,12 +93,13 @@
           >&larr; Back to Procurement Services</a
         >
 
-        <!-- Page Header with Top Right + New Vendor Action Button -->
+        <!-- Page Header with Top Right Action Button -->
         <div class="page-header">
           <div>
-            <h1 class="page-title">Vendor Quotes</h1>
+            <h1 class="page-title">Vendor Quotes &amp; Price Spike Shield</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Procurement Officer</span>
+              <span class="rbac-badge">Procurement Clerk</span>
+              <span class="rbac-badge">Shop Owner</span>
             </div>
           </div>
           <div>
@@ -110,108 +112,63 @@
           </div>
         </div>
 
-        <!-- Task 2: Registered Vendor Option Bar -->
-        <div class="option-bar vendor-option-bar">
-          <a href="quote.html" class="option-btn active">
-            <span>Bharat Steel Corp</span>
-            <span class="badge badge-success">Selected</span>
-          </a>
-          <a href="#new-vendor-modal" class="option-btn">
-            <span>Tata Steel Distribution</span>
-          </a>
-          <a href="#new-vendor-modal" class="option-btn">
-            <span>Patel Industrial Supplies</span>
-          </a>
-          <a href="#new-vendor-modal" class="option-btn">
-            <span>Ambuja Raw Materials</span>
-          </a>
-          <a href="#new-vendor-modal" class="option-btn">
-            <span>Jindal Stainless Ltd</span>
-          </a>
-        </div>
+        <!-- Registered Vendor Option Bar -->
+        <div class="option-bar vendor-option-bar" style="margin-bottom: 16px;"></div>
 
         <!-- Selected Vendor Profile Information Card -->
-        <div class="card">
+        <div class="card" id="vendor-profile-card">
           <div class="card-header">
             <div>
-              <span class="card-title"
-                >Vendor Profile &bull; Bharat Steel Corp</span
-              >
-              <span class="badge badge-success" style="margin-left: 8px"
-                >Verified Supplier</span
-              >
+              <span class="card-title" id="vp-title">Vendor Profile</span>
+              <span class="badge badge-success" id="vp-reliability-badge" style="margin-left: 8px">Reliability</span>
             </div>
-            <span class="badge badge-warn">Price check threshold: +10%</span>
+            <span class="badge badge-warn" id="vp-spike-policy-badge">Price check threshold: +10%</span>
           </div>
+
+          <!-- Dynamic Prominent Red Warning Banner for HIGH_RISK Vendors -->
+          <div class="alert-box alert-danger" id="vendor-risk-banner" style="display: none; margin: 12px 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <strong style="font-size: 14px;">⚠️ HIGH-RISK VENDOR &bull; SHOP OWNER APPROVAL MANDATORY</strong>
+              <span class="badge badge-danger">Gate Trigger: RISKY_VENDOR</span>
+            </div>
+            <p id="vendor-risk-msg" style="margin: 0; line-height: 1.5; font-size: 13px;">
+              This vendor exceeds acceptable defect rates or fails minimum on-time standards. Any Purchase Order generated for this vendor will be blocked from direct approval and automatically routed to the Shop Owner's Approvals Queue.
+            </p>
+          </div>
+
           <div class="form-grid">
             <div class="form-group">
               <label for="vp-gstin">GSTIN / Tax Registration</label>
-              <input
-                id="vp-gstin"
-                class="form-control"
-                type="text"
-                value="07AAACB2041D1ZM"
-                readonly
-              />
+              <input id="vp-gstin" class="form-control" type="text" readonly />
             </div>
             <div class="form-group">
-              <label for="vp-cat">Material Categories</label>
-              <input
-                id="vp-cat"
-                class="form-control"
-                type="text"
-                value="Cold Rolled Coils, Heavy Pipes, Flanges"
-                readonly
-              />
+              <label for="vp-cat">Material / Sport Category</label>
+              <input id="vp-cat" class="form-control" type="text" readonly />
             </div>
             <div class="form-group">
-              <label for="vp-contact">Key Contact Person</label>
-              <input
-                id="vp-contact"
-                class="form-control"
-                type="text"
-                value="Sanjeev Verma (98234 11223)"
-                readonly
-              />
+              <label for="vp-contact">Key Contact Person &amp; Phone</label>
+              <input id="vp-contact" class="form-control" type="text" readonly />
             </div>
             <div class="form-group">
               <label for="vp-email">Corporate Email</label>
-              <input
-                id="vp-email"
-                class="form-control"
-                type="text"
-                value="quotes@bharatsteel.in"
-                readonly
-              />
+              <input id="vp-email" class="form-control" type="text" readonly />
             </div>
             <div class="form-group">
-              <label for="vp-terms">Default Payment Terms</label>
-              <input
-                id="vp-terms"
-                class="form-control"
-                type="text"
-                value="Net 30 Days (Direct Bank Transfer)"
-                readonly
-              />
+              <label for="vp-terms">Agreed Payment Terms</label>
+              <input id="vp-terms" class="form-control" type="text" readonly />
             </div>
             <div class="form-group">
-              <label for="vp-wh">Target Delivery Warehouse</label>
-              <select id="vp-wh" class="form-control">
-                <option>WH-NOI-03 (Noida Facility)</option>
-                <option>WH-GGN-01 (Gurugram Regional Hub)</option>
-                <option>WH-MRT-02 (Meerut Distribution Center)</option>
-              </select>
+              <label for="vp-scorecard">Vendor Reliability Scorecard</label>
+              <input id="vp-scorecard" class="form-control" type="text" readonly style="font-weight:700;" />
             </div>
           </div>
         </div>
 
-        <!-- Task 2: Items Sold by Bharat Steel Corp + Quote Entry Form -->
-        <div class="card">
+        <!-- Vendor Catalog & Quoted Items Form -->
+        <div class="card" style="margin-top: 18px;">
           <div class="card-header">
-            <span class="card-title">Vendor Catalog &amp; Quoted Items</span>
-            <span class="badge badge-muted"
-              >Products Supplied by Bharat Steel Corp</span
-            >
+            <span class="card-title" id="catalog-title">Vendor Catalog &amp; Quoted Items</span>
+            <span class="badge badge-muted" id="catalog-badge">Products Supplied</span>
           </div>
           <p
             class="card-desc"
@@ -222,18 +179,16 @@
               line-height: 1.5;
             "
           >
-            Items registered to this vendor are pre-populated with established
-            baseline costs. Enter newly quoted prices to run automated price
-            spike verification.
+            Registered catalog items for this vendor are pre-populated with baseline landed costs. Adjust quoted unit prices and quantities; any price exceeding <strong>+10.0% baseline spike</strong> automatically triggers an audit alert and approval gate.
           </p>
           <div class="table-wrap">
-            <table>
+            <table id="quote-items-table">
               <thead>
                 <tr>
-                  <th>Select</th>
+                  <th style="width: 45px;">Select</th>
                   <th>SKU Code</th>
-                  <th>Material Description</th>
-                  <th>Baseline (₹)</th>
+                  <th>Product Description</th>
+                  <th>Baseline Cost (₹)</th>
                   <th>Quoted Unit Price (₹)</th>
                   <th>Offered Qty</th>
                   <th>Lead Time</th>
@@ -241,138 +196,18 @@
                   <th>Price Check</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr style="background: #fff1f2">
-                  <td>1</td>
-                  <td><strong>IND-CRS-200</strong></td>
-                  <td>Cold Rolled Steel Coil</td>
-                  <td>₹1,240.00</td>
-                  <td>
-                    <label for="quote-crs-price" class="visually-hidden"
-                      >Quoted Unit Price IND-CRS-200</label
-                    ><input
-                      id="quote-crs-price"
-                      class="form-control"
-                      type="text"
-                      value="1420.00"
-                      style="width: 95px; font-weight: 700; color: #be123c"
-                    />
-                  </td>
-                  <td>
-                    <label for="quote-crs-qty" class="visually-hidden"
-                      >Offered Quantity IND-CRS-200</label
-                    ><input
-                      id="quote-crs-qty"
-                      class="form-control"
-                      type="text"
-                      value="500"
-                      style="width: 75px"
-                    />
-                  </td>
-                  <td>5 Days</td>
-                  <td><strong>₹7,10,000.00</strong></td>
-                  <td>
-                    <span class="badge badge-danger">+14.5% (Spike Alert)</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td><strong>IND-PIPE-100</strong></td>
-                  <td>Seamless Steel Pipe 100mm</td>
-                  <td>₹560.00</td>
-                  <td>
-                    <label for="quote-pipe-price" class="visually-hidden"
-                      >Quoted Unit Price IND-PIPE-100</label
-                    ><input
-                      id="quote-pipe-price"
-                      class="form-control"
-                      type="text"
-                      value="565.00"
-                      style="width: 95px"
-                    />
-                  </td>
-                  <td>
-                    <label for="quote-pipe-qty" class="visually-hidden"
-                      >Offered Quantity IND-PIPE-100</label
-                    ><input
-                      id="quote-pipe-qty"
-                      class="form-control"
-                      type="text"
-                      value="150"
-                      style="width: 75px"
-                    />
-                  </td>
-                  <td>4 Days</td>
-                  <td><strong>₹84,750.00</strong></td>
-                  <td>
-                    <span class="badge badge-success">+0.9% (Normal)</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td><strong>IND-FLNG-50</strong></td>
-                  <td>Flange Coupling 50mm</td>
-                  <td>₹160.00</td>
-                  <td>
-                    <label for="quote-flng-price" class="visually-hidden"
-                      >Quoted Unit Price IND-FLNG-50</label
-                    ><input
-                      id="quote-flng-price"
-                      class="form-control"
-                      type="text"
-                      value="160.00"
-                      style="width: 95px"
-                    />
-                  </td>
-                  <td>
-                    <label for="quote-flng-qty" class="visually-hidden"
-                      >Offered Quantity IND-FLNG-50</label
-                    ><input
-                      id="quote-flng-qty"
-                      class="form-control"
-                      type="text"
-                      value="400"
-                      style="width: 75px"
-                    />
-                  </td>
-                  <td>3 Days</td>
-                  <td><strong>₹64,000.00</strong></td>
-                  <td>
-                    <span class="badge badge-success">0.0% (Normal)</span>
-                  </td>
-                </tr>
-                <!-- Summary Row -->
-                <tr style="background: #f0fdf4; font-weight: 700">
-                  <td colspan="4">
-                    <strong>Quotation Total for Bharat Steel Corp</strong>
-                  </td>
-                  <td>—</td>
-                  <td><strong>1,050 units</strong></td>
-                  <td>—</td>
-                  <td>
-                    <strong style="color: #059669; font-size: 16px"
-                      >₹8,58,750.00</strong
-                    >
-                    >
-                  </td>
-                  <td>
-                    <span class="badge badge-danger">1 Spike Detected</span>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
           <div style="margin-top: 12px; display: flex; gap: 10px">
-            <a href="#add-item-modal" class="btn btn-secondary btn-sm"
-              >+ Add Item</a
-            >
+            <a href="#add-item-modal" class="btn btn-secondary btn-sm">+ Add Item to Catalog</a>
           </div>
         </div>
 
         <!-- Physical Invoice / Quote Upload Dropzone -->
-        <div class="card">
+        <div class="card" style="margin-top: 18px;">
           <div class="card-header">
-            <span class="card-title">Invoice Attachment</span>
+            <span class="card-title">Commercial Quotation Attachment &amp; Audit Reference</span>
             <span class="badge badge-muted">Audit Compliance</span>
           </div>
           <p
@@ -384,69 +219,69 @@
               line-height: 1.5;
             "
           >
-            Upload a scanned PDF or photo of the physical vendor
-            quotation/invoice stating line items and commercial terms.
+            Upload a scanned copy or electronic quotation issued by the vendor. Single delivery destination is the Victory Sports Emporium Godown.
           </p>
 
           <div class="file-upload">
             <div style="font-size: 24px; margin-bottom: 6px">📄</div>
             <strong style="color: var(--text-main)"
-              >Click to Select or Drag &amp; Drop Invoice Document</strong
+              >Click to Select or Drag &amp; Drop Vendor Quotation Document</strong
             >
             <p
               style="color: var(--text-muted); font-size: 13px; margin-top: 4px"
             >
               Supported Formats: PDF, JPG, PNG (Max 15MB)
             </p>
-            <span class="badge badge-success" style="margin-top: 8px"
-              >Selected: Bharat_Steel_Quote_BSC881.pdf (2.4 MB)</span
+            <span class="badge badge-success" id="inv-file-status" style="margin-top: 8px"
+              >Standard Quote Attached: Vendor_Quotation_2026.pdf (1.8 MB)</span
             >
           </div>
 
-          <div class="form-grid">
+          <div class="form-grid" style="margin-top: 16px;">
             <div class="form-group">
-              <label for="inv-ref-num">Vendor Quotation / Invoice #</label>
+              <label for="inv-ref-num">Vendor Quotation / Proforma Ref #</label>
               <input
                 id="inv-ref-num"
                 class="form-control"
                 type="text"
-                value="BSC-Q-2026-881"
+                value="VSE-Q-2026-088"
               />
             </div>
             <div class="form-group">
-              <label for="inv-gross-val">Quoted Gross Amount (₹)</label>
+              <label for="inv-gross-val">Quoted Total Value (₹)</label>
               <input
                 id="inv-gross-val"
                 class="form-control"
                 type="text"
-                value="₹8,58,750.00"
+                value="₹0.00"
+                readonly
+                style="font-weight: 700; color: #059669;"
               />
             </div>
             <div class="form-group">
-              <label for="inv-issue-date">Document Issue Date</label>
+              <label for="inv-issue-date">Quotation Issue Date</label>
               <input
                 id="inv-issue-date"
                 class="form-control"
                 type="date"
-                value="2026-11-14"
+                value="2026-11-22"
               />
             </div>
           </div>
 
           <div
-            style="margin-top: 14px; display: flex; justify-content: flex-end"
+            style="margin-top: 18px; display: flex; justify-content: flex-end; align-items: center; gap: 12px;"
           >
             <button
               type="button"
-              class="btn btn-primary btn-toast-trigger btn-submit-vendor-quote"
-              data-toast-msg="Vendor quotation submitted and margin check queued!"
+              class="btn btn-primary btn-submit-vendor-quote"
             >
-              Submit Vendor Quotation &amp; Notify Finance
+              Generate Purchase Order &rarr;
             </button>
           </div>
         </div>
 
-        <!-- Task 2: Interactive Modal Popup to Register New Vendor (CSS :target powered) -->
+        <!-- Interactive Modal to Register New Vendor -->
         <div id="new-vendor-modal" class="modal-overlay">
           <div class="modal-card">
             <div class="modal-header">
@@ -467,9 +302,7 @@
                 line-height: 1.5;
               "
             >
-              Fill in commercial credentials. Once saved, this vendor will be
-              added to the vendor directory and you can select their catalog
-              items.
+              Onboard a new sports equipment vendor into Victory Sports Emporium's supplier directory.
             </p>
 
             <form id="form-register-vendor">
@@ -485,19 +318,19 @@
                     id="vendor-legal-name"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Apex Industrial Tubing Pvt Ltd"
+                    placeholder="e.g. Cosco Sports Equipments Ltd"
                     required
                   />
                 </div>
                 <div class="form-group">
                   <label for="vendor-trade-name"
-                    >Trade Name / Commercial Alias</label
+                    >Trade Name / Commercial Brand</label
                   >
                   <input
                     id="vendor-trade-name"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Apex Tubes"
+                    placeholder="e.g. Cosco Sports"
                   />
                 </div>
                 <div class="form-group">
@@ -506,16 +339,18 @@
                     id="vendor-gstin"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. 09AAACA9921B1Z3"
+                    placeholder="e.g. 09AAACB2041D1ZM"
+                    required
                   />
                 </div>
                 <div class="form-group">
-                  <label for="vendor-category">Primary Material Category</label>
+                  <label for="vendor-category">Primary Category</label>
                   <select id="vendor-category" class="form-control">
-                    <option>High-Pressure Piping &amp; Tubing</option>
-                    <option>Valves &amp; Actuators</option>
-                    <option>Cold Rolled / Stainless Steel Coils</option>
-                    <option>Gaskets, Seals &amp; Fasteners</option>
+                    <option value="Cricket Equipment">Cricket Equipment</option>
+                    <option value="Football Gear">Football Gear</option>
+                    <option value="Badminton Equipment">Badminton Equipment</option>
+                    <option value="Fitness &amp; Strength">Fitness &amp; Strength</option>
+                    <option value="Sports Apparel &amp; Accessories">Sports Apparel &amp; Accessories</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -524,16 +359,18 @@
                     id="vendor-contact-person"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Rakesh Agarwal"
+                    placeholder="e.g. Rakesh Sharma"
+                    required
                   />
                 </div>
                 <div class="form-group">
-                  <label for="vendor-phone">Contact Phone Number</label>
+                  <label for="vendor-phone">Contact Phone Number (10 Digits)</label>
                   <input
                     id="vendor-phone"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. 98334 55667"
+                    placeholder="e.g. 9811223344"
+                    required
                   />
                 </div>
                 <div class="form-group" style="grid-column: span 2">
@@ -544,28 +381,21 @@
                     id="vendor-address"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. Shed 14, Phase 2, Okhla Industrial Area, New Delhi"
+                    placeholder="e.g. Industrial Area Phase 1, Meerut, UP"
+                    required
                   />
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="grid-column: span 2">
                   <label for="vendor-terms">Agreed Payment Terms</label>
                   <select id="vendor-terms" class="form-control">
-                    <option>Net 30 Days</option>
-                    <option>Net 15 Days</option>
-                    <option>100% Advance on PO</option>
-                    <option>50% Advance &bull; 50% on Delivery</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="vendor-hub">Default Origin Hub</label>
-                  <select id="vendor-hub" class="form-control">
-                    <option>Noida Facility (WH-NOI-03)</option>
-                    <option>Gurugram Regional Hub (WH-GGN-01)</option>
-                    <option>Meerut Distribution Center (WH-MRT-02)</option>
+                    <option value="Net 30 Days">Net 30 Days (Direct Bank Transfer)</option>
+                    <option value="Net 15 Days">Net 15 Days</option>
+                    <option value="100% Advance">100% Advance on PO</option>
+                    <option value="50% Advance, 50% on Delivery">50% Advance &bull; 50% on Delivery</option>
                   </select>
                 </div>
               </div>
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 18px;">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
                   + Save &amp; Select Vendor
@@ -574,14 +404,15 @@
             </form>
           </div>
         </div>
-        <!-- Modal Popup to Add Item to Selected Vendor -->
+
+        <!-- Modal to Add Item to Selected Vendor Quotation -->
         <div id="add-item-modal" class="modal-overlay">
           <div class="modal-card">
             <div class="modal-header">
               <div>
-                <span class="card-title">Add Item to Vendor Quotation</span>
+                <span class="card-title">Add Item to Vendor Catalog</span>
                 <span class="badge badge-success" style="margin-left: 8px"
-                  >Manual Entry</span
+                  >Product Association</span
                 >
               </div>
               <a href="#" class="modal-close" title="Close Popup">&times;</a>
@@ -591,34 +422,19 @@
                 class="form-grid"
                 style="grid-template-columns: repeat(2, 1fr)"
               >
-                <div class="form-group">
-                  <label for="vi-sku">SKU Code</label>
-                  <input
-                    id="vi-sku"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. IND-BOLT-40"
-                    required
-                  />
+                <div class="form-group" style="grid-column: span 2">
+                  <label for="vi-product-select">Select Inventory Product</label>
+                  <select id="vi-product-select" class="form-control" required>
+                    <option value="">-- Choose Existing Sports SKU --</option>
+                  </select>
                 </div>
                 <div class="form-group">
-                  <label for="vi-desc">Material Description</label>
-                  <input
-                    id="vi-desc"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. High-Tensile Hex Bolt 40mm"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="vi-baseline">Baseline Unit Price (₹)</label>
+                  <label for="vi-baseline">Baseline Landed Cost (₹)</label>
                   <input
                     id="vi-baseline"
                     class="form-control"
                     type="text"
-                    placeholder="e.g. 200"
-                    required
+                    readonly
                   />
                 </div>
                 <div class="form-group">
@@ -626,8 +442,9 @@
                   <input
                     id="vi-quoted"
                     class="form-control"
-                    type="text"
-                    placeholder="e.g. 210"
+                    type="number"
+                    step="0.01"
+                    placeholder="e.g. 1450"
                     required
                   />
                 </div>
@@ -636,8 +453,8 @@
                   <input
                     id="vi-qty"
                     class="form-control"
-                    type="text"
-                    placeholder="e.g. 300"
+                    type="number"
+                    placeholder="e.g. 50"
                     required
                   />
                 </div>
@@ -646,16 +463,17 @@
                   <input
                     id="vi-lead"
                     class="form-control"
-                    type="text"
-                    placeholder="e.g. 4"
+                    type="number"
+                    placeholder="e.g. 3"
+                    value="3"
                     required
                   />
                 </div>
               </div>
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 18px;">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
-                  + Add Item to List
+                  + Add Item to Catalog
                 </button>
               </div>
             </form>
@@ -663,6 +481,7 @@
         </div>
       </main>
     </div>
+
     <script src="../assets/js/db.js"></script>
     <script src="../assets/js/toast.js"></script>
     <script src="../assets/js/common.js"></script>

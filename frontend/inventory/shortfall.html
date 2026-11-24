@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinLogix — Stock Shortfalls</title>
+    <title>FinLogix — Stock Shortfalls &amp; Vendor Comparison</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
   </head>
   <body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
     <aside class="sidebar">
       <div class="brand-box">
         <span class="brand-title">FinLogix</span>
@@ -18,6 +19,12 @@
           <a href="../dashboard/index.html" class="nav-link"
             ><span>Dashboard</span
             ><span class="nav-level-pill">Overview</span></a
+          >
+        </li>
+        <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
@@ -37,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -49,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -71,15 +73,16 @@
     </aside>
 
     <div class="main-wrapper">
+      <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Storekeeper / Shop Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
@@ -90,24 +93,28 @@
 
         <div class="page-header">
           <div>
-            <h1 class="page-title">Stock Shortfalls</h1>
+            <h1 class="page-title">Stock Shortfalls &amp; Vendor Comparison</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Inventory Manager</span>
-              <span class="rbac-badge">Senior Manager</span>
+              <span class="rbac-badge">Storekeeper</span>
+              <span class="rbac-badge">Shop Owner</span>
             </div>
+          </div>
+          <div>
+            <a href="warehouse.html" class="btn btn-secondary"
+              >&larr; Back to Stock Ledger</a
+            >
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Under-Quantity Items</span>
-            <span class="badge badge-danger"
-              >Click Any Row to Inspect Options</span
+            <span class="card-title">Low-Stock Sports Equipment</span>
+            <span class="badge badge-danger" id="shortfall-count-badge"
+              >Click Any Row to Compare Vendors</span
             >
           </div>
           <p class="card-desc">
-            Items below reorder point or facing an order deficit. Click on any
-            row below to display its Buy vs. Direct Transfer comparison details.
+            The items below are currently below their reorder points in the shop godown. Click on any row to open the quality-adjusted <strong>Vendor Comparison Scorecard</strong> and calculate effective cost per usable unit before raising a Purchase Order.
           </p>
           <div class="table-wrap">
             <table id="shortfall-table">
@@ -115,7 +122,7 @@
                 <tr>
                   <th>SKU</th>
                   <th>Product Description</th>
-                  <th>Facility</th>
+                  <th>Brand &amp; Category</th>
                   <th>Current Stock</th>
                   <th>Buffer Limit</th>
                   <th>Reorder Point</th>
@@ -130,7 +137,7 @@
         </div>
 
         <!-- Dynamic Detail Container (Hidden until a row is clicked) -->
-        <div id="shortfall-detail-container" style="display: none"></div>
+        <div id="shortfall-detail-container" style="display: none; margin-top: 20px;"></div>
       </main>
     </div>
 

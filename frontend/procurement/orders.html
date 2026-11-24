@@ -22,6 +22,12 @@
           >
         </li>
         <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
+          >
+        </li>
+        <li>
           <a href="../finance/index.html" class="nav-link"
             ><span>Finance &amp; Accounting</span
             ><span class="nav-level-pill">L1 / L2</span></a
@@ -38,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -50,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -76,13 +77,13 @@
       <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Procurement Clerk / Shop Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
@@ -95,18 +96,22 @@
         <!-- Page Header -->
         <div class="page-header">
           <div>
-            <h1 class="page-title">Purchase Orders</h1>
+            <h1 class="page-title">Purchase Orders &amp; Receipts</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Procurement Officer</span>
+              <span class="rbac-badge">Procurement Clerk</span>
+              <span class="rbac-badge">Shop Owner</span>
             </div>
+          </div>
+          <div>
+            <a href="quote.html" class="btn btn-primary">+ Create New Purchase Order</a>
           </div>
         </div>
 
-        <!-- Purchase Orders & 3PL Inbound Shipments Table -->
+        <!-- Purchase Orders Table -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Active Orders</span>
-            <span class="badge badge-muted">Supplier Dispatches</span>
+            <span class="card-title">Purchase Order Register</span>
+            <span class="badge badge-muted" id="orders-count-badge">Supplier Commitments</span>
           </div>
           <p
             class="card-desc"
@@ -117,88 +122,29 @@
               line-height: 1.5;
             "
           >
-            Track live procurement commitments, authorization status, invoice
-            attachments, and 3PL cargo transit milestones.
+            Track purchase orders for Victory Sports Emporium. Orders exceeding policy limits or placed with high-risk vendors are held in <strong>Pending Approval</strong> until reviewed by the Shop Owner. Receiving an approved order isolates damaged goods and increments godown inventory only by usable units.
           </p>
           <div class="table-wrap">
             <table id="orders-table">
               <thead>
                 <tr>
                   <th>PO Number</th>
-                  <th>Supplier</th>
-                  <th>Material</th>
+                  <th>Supplier / Vendor</th>
+                  <th>Equipment &amp; Items</th>
                   <th>Units</th>
                   <th>Order Value (₹)</th>
                   <th>Status</th>
-                  <th>Vendor Invoice</th>
-                  <th>3PL Carrier &amp; Tracking</th>
-                  <th>Est. Arrival</th>
+                  <th>Expected Date</th>
+                  <th>Risk Gate</th>
                   <th>Action</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#PO-398</strong></td>
-                  <td>Tata Steel Distribution</td>
-                  <td>IND-CRS-200</td>
-                  <td>300</td>
-                  <td>₹3,72,000</td>
-                  <td><span class="badge badge-success">Approved</span></td>
-                  <td>INV-TST-20261108</td>
-                  <td>DL-2609847321 (Delhivery Freight)</td>
-                  <td>15-Nov-2026</td>
-                </tr>
-                <tr>
-                  <td><strong>#PO-401</strong></td>
-                  <td>Patel Industrial Supplies</td>
-                  <td>IND-VALVE-90</td>
-                  <td>200</td>
-                  <td>₹38,000</td>
-                  <td><span class="badge badge-success">Approved</span></td>
-                  <td>INV-PIS-4410</td>
-                  <td>BB-CRG-77021 (BlueDart Cargo)</td>
-                  <td>18-Nov-2026</td>
-                </tr>
-                <tr>
-                  <td><strong>#PO-402</strong></td>
-                  <td>Bharat Steel Corp</td>
-                  <td>IND-PIPE-100</td>
-                  <td>150</td>
-                  <td>₹85,000</td>
-                  <td>
-                    <span class="badge badge-warn">Awaiting Approval</span>
-                  </td>
-                  <td>Pending Approval</td>
-                  <td>Awaiting Dispatch</td>
-                  <td>TBD</td>
-                </tr>
-                <tr>
-                  <td><strong>#PO-405</strong></td>
-                  <td>Ambuja Raw Materials</td>
-                  <td>IND-FLNG-50</td>
-                  <td>400</td>
-                  <td>₹64,000</td>
-                  <td><span class="badge badge-danger">Escalated</span></td>
-                  <td>Pending Approval</td>
-                  <td>Awaiting Dispatch</td>
-                  <td>TBD</td>
-                </tr>
-                <tr>
-                  <td><strong>#PO-390</strong></td>
-                  <td>Jindal Stainless Ltd</td>
-                  <td>IND-SS-SHEET</td>
-                  <td>100</td>
-                  <td>₹1,45,000</td>
-                  <td><span class="badge badge-muted">Received</span></td>
-                  <td>INV-JSL-88012</td>
-                  <td>DL-2601239087 (Delhivery Freight)</td>
-                  <td>Delivered</td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
         </div>
-        <!-- Issue 4: Cancel Purchase Order Reason Modal -->
+
+        <!-- Cancel Purchase Order Reason Modal (Preserved) -->
         <div id="modal-cancel-po" class="modal-overlay">
           <div class="modal-card">
             <div class="modal-header">
@@ -214,8 +160,7 @@
               <a href="#" class="modal-close" id="close-cancel-po">&times;</a>
             </div>
             <p class="card-desc">
-              Please specify the mandatory audit reason for cancelling this
-              Purchase Order.
+              Please specify the mandatory audit reason for cancelling this Purchase Order.
             </p>
             <form id="form-cancel-po">
               <input type="hidden" id="cancel-po-id" />
@@ -227,11 +172,14 @@
                   <option value="Vendor Price Spike / Unacceptable Terms">
                     Vendor Price Spike / Unacceptable Terms
                   </option>
-                  <option value="Lead Time Delay / Fulfilled via Transfer">
-                    Lead Time Delay / Fulfilled via Transfer
+                  <option value="Lead Time Delay / Fulfilled via Alternate Vendor">
+                    Lead Time Delay / Fulfilled via Alternate Vendor
                   </option>
                   <option value="Duplicate Purchase Order">
                     Duplicate Purchase Order
+                  </option>
+                  <option value="Customer Order Cancelled">
+                    Customer Order Cancelled
                   </option>
                   <option value="Other">Other (Specify Below)</option>
                 </select>
@@ -244,11 +192,11 @@
                   id="cancel-po-reason-text"
                   class="form-control"
                   type="text"
-                  placeholder="Enter specific reason for cancellation..."
+                  placeholder="Enter specific audit remarks..."
                   required
                 />
               </div>
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 18px;">
                 <a href="#" class="btn btn-secondary">Back</a>
                 <button type="submit" class="btn btn-danger">
                   Confirm Cancellation
@@ -258,14 +206,12 @@
           </div>
         </div>
 
-        <!-- Issue 4: Receive Goods Document Upload Modal -->
+        <!-- UPGRADED Receive Goods Modal: Damage Isolation & Usable Stock Math -->
         <div id="modal-receive-po" class="modal-overlay">
-          <div class="modal-card">
+          <div class="modal-card" style="max-width: 780px;">
             <div class="modal-header">
               <div>
-                <span class="card-title"
-                  >Goods Receipt &amp; Document Verification</span
-                >
+                <span class="card-title">Receive Goods &amp; Log Damages (GRN)</span>
                 <span
                   class="badge badge-success"
                   id="receive-po-badge"
@@ -275,40 +221,95 @@
               </div>
               <a href="#" class="modal-close" id="close-receive-po">&times;</a>
             </div>
-            <p class="card-desc">
-              Upload the signed Goods Receipt Note (GRN) / Delivery Challan to
-              verify physical arrival and increment warehouse inventory.
+            <p class="card-desc" style="margin-bottom: 14px;">
+              Verify delivered items against invoice documents. <strong>Only usable units (Received &minus; Damaged) will increment godown stock.</strong> Damaged units will be flagged for credit note settlement and quality tracking.
             </p>
+
             <form id="form-receive-po">
               <input type="hidden" id="receive-po-id" />
-              <div class="form-group" style="margin-bottom: 14px">
-                <label for="receive-po-doc"
-                  >Attach Signed Receipt Document (PDF / JPG / PNG)</label
-                >
-                <input
-                  id="receive-po-doc"
-                  class="form-control"
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                  required
-                />
+
+              <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
+                <div class="form-group">
+                  <label for="receive-po-ref">GRN / Delivery Challan Ref #</label>
+                  <input
+                    id="receive-po-ref"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. GRN-2026-042"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="receive-po-date">Actual Received Date</label>
+                  <input
+                    id="receive-po-date"
+                    class="form-control"
+                    type="date"
+                    required
+                  />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="receive-po-doc">Attach Signed Receipt Document / Delivery Challan</label>
+                  <input
+                    id="receive-po-doc"
+                    class="form-control"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                  />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="receive-po-remarks">Inspection Notes &amp; Remarks</label>
+                  <input
+                    id="receive-po-remarks"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Package inspected at godown loading dock by Vikram"
+                  />
+                </div>
               </div>
-              <div class="form-group">
-                <label for="receive-po-ref"
-                  >GRN / Delivery Challan Reference Number</label
-                >
-                <input
-                  id="receive-po-ref"
-                  class="form-control"
-                  type="text"
-                  placeholder="e.g. GRN-2026-1194"
-                  required
-                />
+
+              <!-- Item-by-item Damage Logging Table -->
+              <div style="margin-bottom: 14px;">
+                <label style="font-weight: 700; font-size: 13px; color: var(--text-main); display: block; margin-bottom: 6px;">
+                  Itemized Physical Inspection &amp; Usable Stock Calculation:
+                </label>
+                <div class="table-wrap">
+                  <table id="receive-items-table" style="font-size: 13px;">
+                    <thead>
+                      <tr>
+                        <th>Equipment SKU</th>
+                        <th style="width: 80px;">Ordered</th>
+                        <th style="width: 90px;">Received</th>
+                        <th style="width: 90px;">Damaged</th>
+                        <th>Issue Tag</th>
+                        <th style="width: 90px;">Usable Added</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
               </div>
+
+              <!-- Live Calculation Banner -->
+              <div class="alert-box alert-warn" id="receive-live-summary" style="margin-bottom: 16px; background: #f0fdf4; border: 1px solid #bbf7d0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <strong style="color: #166534; font-size: 14px;">📦 Real-Time Receipt Summary</strong>
+                  <span class="badge badge-success" id="receive-delay-badge">On-Time Delivery</span>
+                </div>
+                <div style="display: flex; gap: 24px; font-size: 13.5px; margin-top: 6px; flex-wrap: wrap;">
+                  <div>Total Received: <strong id="receive-sum-received">0</strong> units</div>
+                  <div>Damaged / Defective: <strong id="receive-sum-damaged" style="color: #be123c;">0</strong> units</div>
+                  <div>Godown Stock Ingested: <strong id="receive-sum-usable" style="color: #059669; font-size: 15px;">+0</strong> units</div>
+                </div>
+                <div id="receive-damage-alert" style="display: none; margin-top: 8px; color: #be123c; font-size: 12px; font-weight: 600;">
+                  ⚠️ Damaged goods detected: A VENDOR_QUALITY_ALERT will be raised and vendor scorecard defect rate updated.
+                </div>
+              </div>
+
               <div class="modal-actions">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
-                  Verify Receipt &amp; Add to Stock
+                  Verify Receipt &amp; Add Usable Stock
                 </button>
               </div>
             </form>
@@ -316,6 +317,7 @@
         </div>
       </main>
     </div>
+
     <script src="../assets/js/db.js"></script>
     <script src="../assets/js/toast.js"></script>
     <script src="../assets/js/common.js"></script>

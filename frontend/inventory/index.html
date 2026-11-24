@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Inventory</title>
+  <title>FinLogix — Inventory Services</title>
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,28 +16,28 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link active"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Storekeeper / Shop Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">Active Alerts</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
@@ -45,10 +45,10 @@
       <!-- Page Header -->
       <div class="page-header">
         <div>
-          <h1 class="page-title">Inventory</h1>
+          <h1 class="page-title">Inventory Operations</h1>
           <div class="rbac-bar">
-            <span class="rbac-badge">Inventory Manager</span>
-            <span class="rbac-badge">Senior Manager</span>
+            <span class="rbac-badge">Storekeeper</span>
+            <span class="rbac-badge">Shop Owner</span>
           </div>
         </div>
       </div>
@@ -56,78 +56,79 @@
       <!-- Inventory KPI Overview -->
       <div class="kpi-grid">
         <div class="card">
-          <span class="kpi-label">Total SKUs</span>
-          <span class="kpi-value">106 Active</span>
-          <span class="kpi-sub">3 Regional Facilities</span>
+          <span class="kpi-label">Active Sports SKUs</span>
+          <span class="kpi-value" id="kpi-total-skus">8 SKUs</span>
+          <span class="kpi-sub">Victory Godown (Single Shop)</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Stock Value</span>
-          <span class="kpi-value">₹19,20,000</span>
+          <span class="kpi-label">Godown Stock Valuation</span>
+          <span class="kpi-value" id="kpi-stock-value">₹2,84,300</span>
           <span class="kpi-sub">Landed Cost Basis</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Low Stock</span>
-          <span class="kpi-value">2 Items</span>
+          <span class="kpi-label">Low Stock Warnings</span>
+          <span class="kpi-value" id="kpi-low-stock">3 Items</span>
           <span class="kpi-sub"><span class="badge badge-warn">Below Reorder Point</span></span>
         </div>
         <div class="card">
-          <span class="kpi-label">Shortfalls</span>
-          <span class="kpi-value">1 Order</span>
-          <span class="kpi-sub"><span class="badge badge-danger">400 Unit Deficit</span></span>
+          <span class="kpi-label">Critical Shortfalls</span>
+          <span class="kpi-value" id="kpi-shortfalls">1 Item</span>
+          <span class="kpi-sub"><span class="badge badge-danger">Below Safety Buffer</span></span>
         </div>
       </div>
 
       <!-- Quick Alert -->
       <div class="alert-box alert-warn">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-          <strong>📦 Reorder Alert &bull; Noida Facility</strong>
-          <span class="badge badge-warn">Draft Ready</span>
+          <strong>📦 Reorder Alert &bull; Victory Sports Godown</strong>
+          <span class="badge badge-danger">Buffer Breach</span>
         </div>
-        <p>SKU <strong>IND-VALVE-90</strong> has reached 38 units (reorder point: 50). Automated draft for 200 units (₹38,000) ready for dispatch.</p>
+        <p>SKU <strong>SPT-BAT-KW01</strong> (Grade-A Kashmir Willow Cricket Bat) is down to <strong>12 units</strong> (Safety Buffer: 15, Reorder Point: 30). Deficit of <strong>18 units</strong> requires immediate procurement replenishment.</p>
         <div style="margin-top:10px;">
-          <a href="shortfall.html" class="btn btn-primary">Review Shortfalls &rarr;</a>
+          <a href="shortfall.html?sku=SPT-BAT-KW01" class="btn btn-primary">Compare Vendors &amp; Raise PO &rarr;</a>
         </div>
       </div>
 
-      <!-- Task 3: L3 Service Cards Menu -->
+      <!-- Inventory Services Menu -->
       <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
-        <span class="card-title">Services</span>
-        <span class="badge badge-muted">Select Inventory Service</span>
+        <span class="card-title">Inventory Services</span>
+        <span class="badge badge-muted">Select Service</span>
       </div>
 
       <div class="grid-2">
-        <!-- Service Card 1: Warehouse Stock -->
+        <!-- Service Card 1: Shop Stock Ledger -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Warehouse Stock</span>
-            <span class="badge badge-success">3 Warehouses Active</span>
+            <span class="card-title">Shop Stock Ledger</span>
+            <span class="badge badge-success">Single Godown Active</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            View real-time inventory balances, facility-level totals, safety stock margins, and per-SKU breakdown across all storage hubs.
+            View real-time itemized sports equipment balances, godown safety buffers, landed costs, selling prices, and stock health indicators.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-muted">1,525 Units Tracked</span>
-            <a href="warehouse.html" class="btn btn-primary">Open Stock &rarr;</a>
+            <span class="badge badge-muted">Itemized Godown Tracking</span>
+            <a href="warehouse.html" class="btn btn-primary">Open Stock Ledger &rarr;</a>
           </div>
         </div>
 
-        <!-- Service Card 2: Low Stock & Shortfalls -->
+        <!-- Service Card 2: Stock Shortfalls & Vendor Comparison -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Stock Shortfalls</span>
+            <span class="card-title">Stock Shortfalls &amp; Vendor Comparison</span>
             <span class="badge badge-danger">Action Required</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Examine depleted SKUs, evaluate the Buy vs. Direct Transfer cost calculator, and resolve customer order deficits.
+            Examine depleted SKUs, compare registered vendors side-by-side on quality-adjusted effective unit cost, and issue 1-click Purchase Orders.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-warn">SO-904 Deficit: 400</span>
-            <a href="shortfall.html" class="btn btn-primary">Open Shortfalls &rarr;</a>
+            <span class="badge badge-warn">3 SKUs Need Replenishment</span>
+            <a href="shortfall.html" class="btn btn-primary">Review Shortfalls &rarr;</a>
           </div>
         </div>
       </div>
     </main>
   </div>
+
   <script src="../assets/js/db.js"></script>
   <script src="../assets/js/toast.js"></script>
   <script src="../assets/js/common.js"></script>

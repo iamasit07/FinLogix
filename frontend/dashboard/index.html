@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Dashboard</title>
+  <title>FinLogix — Single-Store Dashboard</title>
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,28 +16,29 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link active"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Tenant: Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Shop Owner / Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
         <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../approvals/index.html" id="topbar-approvals-link" style="text-decoration:none;"><span class="badge badge-warn">3 Pending Approvals</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
@@ -45,10 +46,9 @@
       <!-- Page Header -->
       <div class="page-header">
         <div>
-          <h1 class="page-title">Dashboard</h1>
+          <h1 class="page-title">Executive Operations Dashboard</h1>
           <div class="rbac-bar">
-            <span class="rbac-badge">Business Owner</span>
-            <span class="rbac-badge">Senior Manager</span>
+            <span class="rbac-badge">Shop Owner</span>
             <span class="rbac-badge">Accountant</span>
           </div>
         </div>
@@ -57,99 +57,101 @@
       <!-- High-Level Financial & Operational KPIs -->
       <div class="kpi-grid">
         <div class="card">
-          <span class="kpi-label">Available Capital</span>
-          <span class="kpi-value">₹48,50,000</span>
-          <span class="kpi-sub">↑ 3.2% vs Previous Quarter</span>
+          <span class="kpi-label">Available Liquid Capital</span>
+          <span class="kpi-value" id="dash-kpi-capital">₹48,50,000</span>
+          <span class="kpi-sub">Operating Reserve</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Locked Inventory</span>
-          <span class="kpi-value">₹19,20,000</span>
-          <span class="kpi-sub">Spread across 3 Warehouses</span>
+          <span class="kpi-label">Locked Godown Inventory</span>
+          <span class="kpi-value" id="dash-kpi-locked">₹1,95,300</span>
+          <span class="kpi-sub" id="dash-kpi-units-sub">Across 8 Sports SKUs</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Net Profit Margin</span>
-          <span class="kpi-value">18.4%</span>
-          <span class="kpi-sub">Target: ≥ 15.0%</span>
+          <span class="kpi-label">Portfolio Gross Margin</span>
+          <span class="kpi-value" id="dash-kpi-margin">47.8%</span>
+          <span class="kpi-sub" id="dash-kpi-margin-sub">Target: ≥ 30.0%</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Active Alerts</span>
-          <span class="kpi-value">3 Pending</span>
-          <span class="kpi-sub"><span class="badge badge-danger">Action Required</span></span>
+          <span class="kpi-label">High-Risk Suppliers</span>
+          <span class="kpi-value" id="dash-kpi-risk-vendors">1 Vendor</span>
+          <span class="kpi-sub"><span class="badge badge-danger">Defect &gt; 5% Cap</span></span>
         </div>
       </div>
 
-      <!-- Task 1: Projection Charts -->
+      <!-- Financial & Stock Breakdown Charts -->
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Revenue Projections</span>
-            <span class="badge badge-success">FY 2026-27 Target</span>
+            <span class="card-title">Godown Inventory by Category</span>
+            <span class="badge badge-success">Live Stock Valuation</span>
           </div>
+          <p class="card-desc">Working capital allocated across sports equipment categories.</p>
+          <div id="dash-chart-categories" class="bar-chart">
+            <div class="bar-item">
+              <span class="bar-label">Cricket</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 82%;"></div>
+              </div>
+              <span class="bar-val">₹68,500</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Football</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-accent" style="width: 54%;"></div>
+              </div>
+              <span class="bar-val">₹42,000</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Fitness Gear</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-warn" style="width: 68%;"></div>
+              </div>
+              <span class="bar-val">₹53,760</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-label">Badminton</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 40%;"></div>
+              </div>
+              <span class="bar-val">₹31,040</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Quarterly Revenue Projections</span>
+            <span class="badge badge-muted">FY 2026-27 Target</span>
+          </div>
+          <p class="card-desc">Commercial sales trajectory and institutional contracts pipeline.</p>
           <div class="bar-chart">
             <div class="bar-item">
               <span class="bar-label">Q1 Actual</span>
               <div class="bar-track">
                 <div class="bar-fill" style="width: 65%;"></div>
               </div>
-              <span class="bar-val">₹1.42 Cr</span>
+              <span class="bar-val">₹8.40 L</span>
             </div>
             <div class="bar-item">
               <span class="bar-label">Q2 Projected</span>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 76%;"></div>
+                <div class="bar-fill" style="width: 78%;"></div>
               </div>
-              <span class="bar-val">₹1.68 Cr</span>
+              <span class="bar-val">₹10.50 L</span>
             </div>
             <div class="bar-item">
               <span class="bar-label">Q3 Projected</span>
               <div class="bar-track">
-                <div class="bar-fill bar-fill-accent" style="width: 88%;"></div>
+                <div class="bar-fill bar-fill-accent" style="width: 89%;"></div>
               </div>
-              <span class="bar-val">₹1.95 Cr</span>
+              <span class="bar-val">₹12.20 L</span>
             </div>
             <div class="bar-item">
               <span class="bar-label">Q4 Projected</span>
               <div class="bar-track">
                 <div class="bar-fill bar-fill-accent" style="width: 100%;"></div>
               </div>
-              <span class="bar-val">₹2.20 Cr</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Capital Utilisation</span>
-            <span class="badge badge-muted">Monthly Reserve</span>
-          </div>
-          <div class="bar-chart">
-            <div class="bar-item">
-              <span class="bar-label">Gurugram Hub</span>
-              <div class="bar-track">
-                <div class="bar-fill bar-fill-accent" style="width: 72%;"></div>
-              </div>
-              <span class="bar-val">₹24.5 L</span>
-            </div>
-            <div class="bar-item">
-              <span class="bar-label">Noida Warehouse</span>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: 58%;"></div>
-              </div>
-              <span class="bar-val">₹14.2 L</span>
-            </div>
-            <div class="bar-item">
-              <span class="bar-label">Meerut Center</span>
-              <div class="bar-track">
-                <div class="bar-fill bar-fill-warn" style="width: 42%;"></div>
-              </div>
-              <span class="bar-val">₹9.8 L</span>
-            </div>
-            <div class="bar-item">
-              <span class="bar-label">Cash Buffer</span>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: 90%;"></div>
-              </div>
-              <span class="bar-val">₹48.5 L</span>
+              <span class="bar-val">₹14.00 L</span>
             </div>
           </div>
         </div>
@@ -158,65 +160,32 @@
       <!-- Dedicated Alerts & Notifications Center -->
       <div id="alerts" class="card">
         <div class="card-header">
-          <span class="card-title">Alerts</span>
-          <span class="badge badge-danger">3 Issues</span>
+          <span class="card-title">Financial &amp; Operational Alerts</span>
+          <span class="badge badge-danger" id="dash-alerts-count">3 Active Issues</span>
         </div>
-
-        <!-- Alert Item 1: Price Spike -->
-        <div class="alert-box alert-danger">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-            <strong>⚠ Price Spike &bull; Bharat Steel Corp</strong>
-            <span class="badge badge-danger">Margin Risk</span>
-          </div>
-          <p>Vendor <strong>Bharat Steel Corp</strong> submitted a quote of <strong>₹1,420/unit</strong> for Cold Rolled Steel Coil (SKU: IND-CRS-200). Baseline price is <strong>₹1,240/unit</strong> (+14.5% surge), which exceeds your 10% tolerance limit and threatens the target net margin of 18%.</p>
-          <div style="margin-top:10px;">
-            <a href="../finance/index.html" class="btn btn-danger">Simulate Margin &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Alert Item 2: Low Stock Reorder -->
-        <div class="alert-box alert-warn">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-            <strong>📦 Low Stock &bull; Noida Warehouse</strong>
-            <span class="badge badge-warn">Reorder Trigger</span>
-          </div>
-          <p>Available quantity for SKU <strong>IND-VALVE-90</strong> (90° Industrial Ball Valve) has reached <strong>38 units</strong>, falling below the reorder threshold of <strong>50 units</strong>. An automated draft for 200 units (₹38,000) is prepared for dispatch to procurement.</p>
-          <div style="margin-top:10px;">
-            <a href="../inventory/shortfall.html" class="btn btn-primary">Review Stock &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Alert Item 3: Approvals Escalation -->
-        <div class="alert-box alert-warn">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-            <strong>🛡 Approval Escalation &bull; PO #PO-405</strong>
-            <span class="badge badge-warn">Dual-Control Policy</span>
-          </div>
-          <p>Purchase Order <strong>#PO-405 (₹64,000)</strong> was generated by Senior Manager Arjun Mehta. Under segregation of duties policy, the creator cannot self-approve. Escalated to Business Owner for sign-off.</p>
-          <div style="margin-top:10px;">
-            <a href="../approvals/index.html" class="btn btn-primary">Review Approvals &rarr;</a>
-          </div>
+        <div id="dash-alerts-list">
+          <p class="card-desc" style="margin-top:8px;">Loading store alerts...</p>
         </div>
       </div>
 
       <!-- Business Services Directory -->
       <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
-        <span class="card-title">Services</span>
-        <span class="badge badge-muted">Select Service</span>
+        <span class="card-title">Shop Management Services</span>
+        <span class="badge badge-muted">Direct Access</span>
       </div>
 
       <div class="grid-2">
         <!-- Service 1: Finance -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Finance</span>
+            <span class="card-title">Finance &amp; Policy Guardrails</span>
             <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 1 &amp; 2</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Monitor corporate working capital, simulate margins from raw material fluctuations, and configure per-warehouse approval limits.
+            Configure shop-wide policy thresholds (PO limit, max discount %, price-spike tolerance, vendor defect caps) and simulate inflation shocks.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-success">Margin: 18.4%</span>
+            <span class="badge badge-success" id="dash-srv-margin-target">Target Margin: ≥ 30%</span>
             <a href="../finance/index.html" class="btn btn-primary">Launch &rarr;</a>
           </div>
         </div>
@@ -224,14 +193,14 @@
         <!-- Service 2: Inventory -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Inventory</span>
+            <span class="card-title">Godown Inventory &amp; Shortfalls</span>
             <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Oversee multi-warehouse inventory, evaluate Buy vs. Direct Transfer options, and track stock replenishment.
+            Manage shop stock ledger, monitor reorder points, and evaluate low-stock items against reliable vs high-risk vendor quotes.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-warn">1 Low Stock Item</span>
+            <span class="badge badge-warn" id="dash-srv-lowstock-count">3 Low Stock Items</span>
             <a href="../inventory/index.html" class="btn btn-primary">Launch &rarr;</a>
           </div>
         </div>
@@ -239,60 +208,30 @@
         <!-- Service 3: Procurement -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Procurement</span>
+            <span class="card-title">Procurement &amp; Goods Receipts</span>
             <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Record bulk supplier quotations, attach physical invoice receipts, and track carrier inbound shipments.
+            Generate vendor purchase orders, enforce vendor risk gates, and log Goods Receipts (GRN) with transit breakage deduction.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-muted">4 Active Inbound</span>
+            <span class="badge badge-muted">GRN Damage Deductions</span>
             <a href="../procurement/index.html" class="btn btn-primary">Launch &rarr;</a>
           </div>
         </div>
 
-        <!-- Service 4: Logistics -->
+        <!-- Service 4: Sales -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Logistics</span>
+            <span class="card-title">Sales Quotations &amp; Delivery</span>
             <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Calculate tonnage and distance freight costs dynamically and track transportation dispatches with mandatory origin facilities.
+            Create customer quotations for B2B institutional clients and walk-in cash buyers, configure delivery modes, and prevent negative stock.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-success">Dispatches Assigned</span>
-            <a href="../logistics/index.html" class="btn btn-primary">Launch &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Service 5: Sales -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Sales</span>
-            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 3</span>
-          </div>
-          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Execute multi-step customer orders, validate quota discounts, request managerial sign-offs, and inspect warehouse stock.
-          </p>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-success">Discount Gating Active</span>
+            <span class="badge badge-success">B2B + Walk-In Cash</span>
             <a href="../sales/index.html" class="btn btn-primary">Launch &rarr;</a>
-          </div>
-        </div>
-
-        <!-- Service 6: Approvals -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Approvals</span>
-            <span class="nav-level-pill" style="background:#059669;color:#fff;">Level 0, 1 &amp; 2</span>
-          </div>
-          <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Process high-value purchase orders and commercial discounts under strict dual-control maker-checker rules.
-          </p>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-danger">2 Pending</span>
-            <a href="../approvals/index.html" class="btn btn-primary">Launch &rarr;</a>
           </div>
         </div>
       </div>
@@ -301,5 +240,125 @@
   <script src="../assets/js/db.js"></script>
   <script src="../assets/js/toast.js"></script>
   <script src="../assets/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var db = window.FinLogixDB;
+      if (!db) return;
+
+      var policy = db.getShopPolicy();
+      var products = db.getProducts();
+      var totalLocked = products.reduce(function (sum, p) {
+        return sum + (Number(p.availableQty || 0) * Number(p.landedCost || 0));
+      }, 0);
+      var totalRetail = products.reduce(function (sum, p) {
+        return sum + (Number(p.availableQty || 0) * Number(p.sellingPrice || 0));
+      }, 0);
+      var avgMargin = totalRetail > 0 ? (((totalRetail - totalLocked) / totalRetail) * 100).toFixed(1) : "45.0";
+
+      var elLocked = document.getElementById("dash-kpi-locked");
+      var elMargin = document.getElementById("dash-kpi-margin");
+      var elMarginSub = document.getElementById("dash-kpi-margin-sub");
+      var elUnitsSub = document.getElementById("dash-kpi-units-sub");
+
+      if (elLocked) elLocked.textContent = db.formatINR(totalLocked, false);
+      if (elMargin) elMargin.textContent = avgMargin + "%";
+      if (elMarginSub && policy) {
+        elMarginSub.textContent = "Target: ≥ " + (Number(policy.minAcceptableMarginPct) || 30.0).toFixed(1) + "%";
+      }
+      if (elUnitsSub) elUnitsSub.textContent = "Across " + products.length + " Sports SKUs";
+
+      // Count flagged vendors
+      var vendors = db.getVendors();
+      var riskyCount = vendors.filter(function (v) {
+        var sc = db.getVendorScorecard(v.vendorId);
+        return sc && sc.reliabilityStatus === "HIGH_RISK";
+      }).length;
+      var elRisk = document.getElementById("dash-kpi-risk-vendors");
+      if (elRisk) elRisk.textContent = riskyCount + " Vendor" + (riskyCount === 1 ? "" : "s");
+
+      // Dynamic category chart
+      var catMap = {};
+      products.forEach(function (p) {
+        var cat = p.sportCategory || p.category || "General";
+        catMap[cat] = (catMap[cat] || 0) + (Number(p.availableQty || 0) * Number(p.landedCost || 0));
+      });
+      var catChart = document.getElementById("dash-chart-categories");
+      if (catChart && Object.keys(catMap).length > 0) {
+        var maxVal = Math.max.apply(null, Object.values(catMap)) || 1;
+        var colors = ["bar-fill", "bar-fill-accent", "bar-fill-warn", "bar-fill"];
+        catChart.innerHTML = Object.entries(catMap).map(function (entry, i) {
+          var widthPct = Math.max(10, Math.round((entry[1] / maxVal) * 100));
+          return '<div class="bar-item">' +
+            '<span class="bar-label">' + window.escapeHTML(entry[0]) + '</span>' +
+            '<div class="bar-track">' +
+              '<div class="' + (colors[i % colors.length]) + '" style="width: ' + widthPct + '%;"></div>' +
+            '</div>' +
+            '<span class="bar-val">' + db.formatINR(entry[1], false) + '</span>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Dynamic Shop Management Services badges
+      var elSrvMargin = document.getElementById("dash-srv-margin-target");
+      if (elSrvMargin && policy) {
+        elSrvMargin.textContent = "Target Margin: ≥ " + (Number(policy.minAcceptableMarginPct) || 30.0).toFixed(0) + "%";
+      }
+      var shortfalls = db.getShortfalls();
+      var elSrvLowStock = document.getElementById("dash-srv-lowstock-count");
+      if (elSrvLowStock) {
+        elSrvLowStock.textContent = shortfalls.length + " Low Stock Item" + (shortfalls.length === 1 ? "" : "s");
+      }
+
+      // Dynamic Dedicated Alerts & Notifications Center
+      var alerts = db.getActiveAlerts();
+      var elAlertsCount = document.getElementById("dash-alerts-count");
+      if (elAlertsCount) {
+        elAlertsCount.textContent = alerts.length + (alerts.length === 1 ? " Active Issue" : " Active Issues");
+        elAlertsCount.className = "badge " + (alerts.length > 0 ? "badge-danger" : "badge-success");
+      }
+
+      var alertsList = document.getElementById("dash-alerts-list");
+      if (alertsList) {
+        if (alerts.length === 0) {
+          alertsList.innerHTML = '<div class="alert-box alert-success" style="margin-top:10px;"><p>All store operations, vendor quality ratings, and pricing thresholds are currently optimal. Zero active alerts.</p></div>';
+        } else {
+          alertsList.innerHTML = alerts.map(function (a) {
+            var boxClass = "alert-danger";
+            var badgeText = "Action Required";
+            var linkUrl = "../dashboard/index.html";
+            var linkBtn = "Review &rarr;";
+
+            if (a.alertType === "PRICE_SPIKE_ALERT") {
+              boxClass = "alert-danger";
+              badgeText = "Margin Risk";
+              linkUrl = "../finance/index.html";
+              linkBtn = "Simulate Margin Impact &rarr;";
+            } else if (a.alertType === "LOW_STOCK_ALERT") {
+              boxClass = "alert-warn";
+              badgeText = "Reorder Trigger";
+              linkUrl = "../inventory/shortfall.html";
+              linkBtn = "Review Shortfall &rarr;";
+            } else if (a.alertType === "VENDOR_QUALITY_ALERT") {
+              boxClass = "alert-danger";
+              badgeText = "Quality Risk";
+              linkUrl = "../approvals/index.html";
+              linkBtn = "Review Approvals Queue &rarr;";
+            }
+
+            return '<div class="alert-box ' + boxClass + '" style="margin-top:10px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">' +
+                '<strong>' + window.escapeHTML(a.title || a.alertType) + '</strong>' +
+                '<span class="badge ' + (boxClass === "alert-warn" ? "badge-warn" : "badge-danger") + '">' + window.escapeHTML(badgeText) + '</span>' +
+              '</div>' +
+              '<p>' + window.escapeHTML(a.message || "") + '</p>' +
+              '<div style="margin-top:10px;">' +
+                '<a href="' + linkUrl + '" class="btn ' + (boxClass === "alert-warn" ? "btn-primary" : "btn-danger") + '">' + linkBtn + '</a>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+    });
+  </script>
 </body>
 </html>

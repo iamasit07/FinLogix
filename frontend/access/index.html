@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinLogix — Access</title>
+    <title>FinLogix — Employee Access &amp; Roles</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
   </head>
   <body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
     <aside class="sidebar">
       <div class="brand-box">
         <span class="brand-title">FinLogix</span>
@@ -15,51 +16,50 @@
       <div class="nav-section-label">Services</div>
       <ul class="nav-list">
         <li>
-          <a href="../dashboard/index.html" class="nav-link"
-            ><span>Dashboard</span
-            ><span class="nav-level-pill">Overview</span></a
-          >
+          <a href="../dashboard/index.html" class="nav-link">
+            <span>Dashboard</span><span class="nav-level-pill">Overview</span>
+          </a>
         </li>
         <li>
-          <a href="../finance/index.html" class="nav-link"
-            ><span>Finance &amp; Accounting</span
-            ><span class="nav-level-pill">L1 / L2</span></a
-          >
+          <a href="../analytics/index.html" class="nav-link">
+            <span>Analytics</span><span class="nav-level-pill">L1 / L2</span>
+          </a>
         </li>
         <li>
-          <a href="../inventory/index.html" class="nav-link"
-            ><span>Inventory</span><span class="nav-level-pill">L3</span></a
-          >
+          <a href="../finance/index.html" class="nav-link">
+            <span>Finance &amp; Accounting</span
+            ><span class="nav-level-pill">L1 / L2</span>
+          </a>
         </li>
         <li>
-          <a href="../procurement/index.html" class="nav-link"
-            ><span>Procurement</span><span class="nav-level-pill">L3</span></a
-          >
+          <a href="../inventory/index.html" class="nav-link">
+            <span>Inventory</span><span class="nav-level-pill">L3</span>
+          </a>
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
+          <a href="../procurement/index.html" class="nav-link">
+            <span>Procurement</span><span class="nav-level-pill">L3</span>
+          </a>
         </li>
         <li>
-          <a href="../sales/index.html" class="nav-link"
-            ><span>Sales</span><span class="nav-level-pill">L3</span></a
-          >
+          <a href="../sales/index.html" class="nav-link">
+            <span>Sales</span><span class="nav-level-pill">L3</span>
+          </a>
         </li>
         <li>
-          <a href="../approvals/index.html" class="nav-link"
-            ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
-          >
+          <a href="../approvals/index.html" class="nav-link">
+            <span>Approvals</span
+            ><span class="nav-level-pill">L1 / L2</span>
+          </a>
         </li>
         <li>
-          <a href="../access/index.html" class="nav-link active"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
-          >
+          <a href="../access/index.html" class="nav-link active">
+            <span>Access</span><span class="nav-level-pill">L1</span>
+          </a>
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Tenant: Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -70,10 +70,12 @@
       </div>
     </aside>
 
+    <!-- Main Content Shell -->
     <div class="main-wrapper">
+      <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Shop Owner / Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a
@@ -89,18 +91,17 @@
           >
             <span class="badge badge-warn">3 Pending Approvals</span>
           </a>
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
       <main class="workspace">
-        <!-- Issue 9: Top Header with Manage Access Popup Triggers -->
+        <!-- Top Header with Manage Access Popup Triggers -->
         <div class="page-header">
           <div>
-            <h1 class="page-title">Access</h1>
+            <h1 class="page-title">Access &amp; Role Management</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Business Owner</span>
-              <span class="rbac-badge">Platform Administrator</span>
+              <span class="rbac-badge">Shop Owner (Level 1)</span>
             </div>
           </div>
           <div style="display: flex; gap: 10px">
@@ -117,37 +118,34 @@
         <div class="kpi-grid">
           <div class="card">
             <span class="kpi-label">Total Accounts</span>
-            <span class="kpi-value">12 Users</span>
-            <span class="kpi-sub">All Active</span>
+            <span class="kpi-value" id="kpi-total-users">5 Staff</span>
+            <span class="kpi-sub">Victory Sports Emporium</span>
           </div>
           <div class="card">
             <span class="kpi-label">Executive &bull; L1</span>
-            <span class="kpi-value">1 Owner</span>
+            <span class="kpi-value" id="kpi-l1-users">1 Owner</span>
             <span class="kpi-sub">Unrestricted Authority</span>
           </div>
           <div class="card">
             <span class="kpi-label">Managerial &bull; L2</span>
-            <span class="kpi-value">2 Managers</span>
-            <span class="kpi-sub">Senior Mgr &bull; Accountant</span>
+            <span class="kpi-value" id="kpi-l2-users">1 Accountant</span>
+            <span class="kpi-sub">Financial Sign-Off</span>
           </div>
           <div class="card">
             <span class="kpi-label">Operational &bull; L3</span>
-            <span class="kpi-value">9 Officers</span>
-            <span class="kpi-sub"
-              >Inventory &bull; Procurement &bull; Sales</span
-            >
+            <span class="kpi-value" id="kpi-l3-users">3 Staff</span>
+            <span class="kpi-sub">Storekeeper &bull; Procurement &bull; Sales</span>
           </div>
         </div>
 
         <!-- Employee Access Matrix Table -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Employee Access</span>
-            <span class="badge badge-success">Configured Accounts</span>
+            <span class="card-title">Shop Staff Directory &amp; RBAC Clearance</span>
+            <span class="badge badge-success">Single-Shop Roster</span>
           </div>
           <p class="card-desc">
-            Active employee credentials and assigned authority tiers. Click
-            "Edit" on any row to modify role delegations in a popup modal.
+            Active employee credentials and assigned authority tiers for Victory Sports Emporium. Click "Edit" on any staff row to adjust role delegations or permissions in a popup modal.
           </p>
           <div class="table-wrap">
             <table id="employee-table">
@@ -156,9 +154,8 @@
                   <th>Employee Name</th>
                   <th>Corporate Email</th>
                   <th>Department</th>
-                  <th>Assigned Roles</th>
-                  <th>Authority Level</th>
-                  <th>Assigned Facilities</th>
+                  <th>Assigned Role</th>
+                  <th>Authority Tier</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
@@ -168,41 +165,12 @@
           </div>
         </div>
 
-        <!-- Platform Administrator Section (L0 View) -->
-        <div class="card" style="margin-top: 24px">
-          <div class="card-header">
-            <span class="card-title">Platform Admin</span>
-            <span class="rbac-badge">Platform Administrator (Level 0)</span>
-          </div>
-          <p class="card-desc">
-            Multi-tenant platform oversight. Platform administrators can inspect
-            enterprise tenant health, account limits, and compliance status.
-          </p>
-          <div class="table-wrap">
-            <table id="tenants-table">
-              <thead>
-                <tr>
-                  <th>Tenant ID</th>
-                  <th>Enterprise Business</th>
-                  <th>Primary Owner</th>
-                  <th>Active Users</th>
-                  <th>Warehouses</th>
-                  <th>System Status</th>
-                  <th>Compliance</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Issue 9 Popup 1: Create New User Modal -->
+        <!-- Popup 1: Create New User Modal -->
         <div id="create-user-modal" class="modal-overlay">
-          <div class="modal-card" style="max-width: 760px">
+          <div class="modal-card" style="max-width: 680px">
             <div class="modal-header">
               <div>
-                <span class="card-title">Create User</span>
+                <span class="card-title">Create Shop Staff Account</span>
                 <span class="badge badge-success" style="margin-left: 8px"
                   >Step 1: Profile &bull; Step 2: Roles</span
                 >
@@ -210,9 +178,7 @@
               <a href="#" class="modal-close">&times;</a>
             </div>
             <p class="card-desc">
-              Onboard a new employee to the FinLogix tenant workspace. Senior
-              Manager and Accountant roles require Business Owner (Level 1)
-              sign-off.
+              Onboard a new employee to the Victory Sports Emporium team. Per Rule 7, creating or assigning Level 2 Accountant roles requires Shop Owner (Level 1) sign-off.
             </p>
             <form id="form-create-user">
               <div class="form-grid">
@@ -232,7 +198,7 @@
                     id="new-user-email"
                     class="form-control"
                     type="email"
-                    placeholder="e.g. neha@rameshlogistics.in"
+                    placeholder="e.g. neha@victorysports.in"
                     required
                   />
                 </div>
@@ -248,20 +214,10 @@
                 <div class="form-group">
                   <label for="new-user-dept">Department</label>
                   <select id="new-user-dept" class="form-control">
-                    <option>Supply Chain &amp; Warehousing</option>
-                    <option>Procurement &amp; Vendor Relations</option>
-                    <option>Logistics &amp; Transport</option>
-                    <option>Commercial Sales</option>
-                    <option>Finance &amp; Accounts</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="new-user-facility">Assigned Facility Scope</label>
-                  <select id="new-user-facility" class="form-control">
-                    <option>All Facilities (Tenant Wide)</option>
-                    <option>Gurugram Regional Hub (WH-GGN-01)</option>
-                    <option>Noida Facility (WH-NOI-03)</option>
-                    <option>Meerut Distribution Center (WH-MRT-02)</option>
+                    <option value="Godown & Stock Handling">Godown &amp; Stock Handling</option>
+                    <option value="Procurement & Vendor Desk">Procurement &amp; Vendor Desk</option>
+                    <option value="Retail & Institutional Sales">Retail &amp; Institutional Sales</option>
+                    <option value="Finance & Accounts">Finance &amp; Accounts</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -281,8 +237,7 @@
                       >&bull; Contains letters and numbers</span
                     >
                     <span class="checklist-item checklist-special"
-                      >&bull; Contains at least 1 special character
-                      (!@#$...)</span
+                      >&bull; Contains at least 1 special character (!@#$...)</span
                     >
                   </div>
                 </div>
@@ -300,56 +255,37 @@
                 </div>
               </div>
 
-              <div class="card" style="margin-top: 10px; background: #f8fafc">
+              <div class="card" style="margin-top: 14px; background: #f8fafc">
                 <div class="card-header">
-                  <span class="card-title">Assign Roles</span>
-                  <span class="badge badge-muted"
-                    >Multi-Role Selection Supported</span
-                  >
+                  <span class="card-title">Assign Operational Role</span>
+                  <span class="badge badge-muted">Select Primary Function</span>
                 </div>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="cb-new-proc"
-                      ><input id="cb-new-proc" type="checkbox" /> Procurement
-                      Officer (Level 3)</label
-                    >
-                  </div>
-                  <div class="form-group">
                     <label for="cb-new-inv"
-                      ><input id="cb-new-inv" type="checkbox" checked />
-                      Inventory Manager (Level 3)</label
+                      ><input id="cb-new-inv" type="checkbox" checked /> Storekeeper (Level 3 - Stock &amp; GRN)</label
                     >
                   </div>
                   <div class="form-group">
-                    <label for="cb-new-log"
-                      ><input id="cb-new-log" type="checkbox" /> Logistics
-                      Manager (Level 3)</label
+                    <label for="cb-new-proc"
+                      ><input id="cb-new-proc" type="checkbox" /> Procurement Clerk (Level 3 - PO Creation)</label
                     >
                   </div>
                   <div class="form-group">
                     <label for="cb-new-sales"
-                      ><input id="cb-new-sales" type="checkbox" /> Sales Officer
-                      (Level 3)</label
-                    >
-                  </div>
-                  <div class="form-group">
-                    <label for="cb-new-sen"
-                      ><input id="cb-new-sen" type="checkbox" disabled /> Senior
-                      Manager (Level 2)
-                      <span class="badge badge-danger">Owner Only</span></label
+                      ><input id="cb-new-sales" type="checkbox" /> Sales Officer (Level 3 - Counter &amp; Quotes)</label
                     >
                   </div>
                   <div class="form-group">
                     <label for="cb-new-acc"
-                      ><input id="cb-new-acc" type="checkbox" disabled />
-                      Accountant (Level 2)
+                      ><input id="cb-new-acc" type="checkbox" /> Accountant (Level 2)
                       <span class="badge badge-danger">Owner Only</span></label
                     >
                   </div>
                 </div>
               </div>
 
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 16px;">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
                   Create User Account &amp; Grant Access
@@ -359,27 +295,26 @@
           </div>
         </div>
 
-        <!-- Issue 9 Popup 2: Update Existing User Access Modal -->
+        <!-- Popup 2: Update Existing User Access Modal -->
         <div id="update-user-modal" class="modal-overlay">
-          <div id="update-mode" class="modal-card" style="max-width: 760px">
+          <div id="update-mode" class="modal-card" style="max-width: 680px">
             <div class="modal-header">
               <div>
-                <span class="card-title">Update User Access</span>
-                <span class="badge badge-success" style="margin-left: 8px"
-                  >User Selected: Arjun Mehta</span
+                <span class="card-title">Update Staff Permissions</span>
+                <span class="badge badge-success" style="margin-left: 8px" id="update-selected-badge"
+                  >Selected User</span
                 >
               </div>
               <a href="#" class="modal-close">&times;</a>
             </div>
             <p class="card-desc">
-              Choose any active employee to adjust their assigned operational
-              roles, facility clearances, or account status.
+              Choose any active employee to adjust their assigned operational roles or account status.
             </p>
             <form id="form-update-user">
               <div class="form-grid">
                 <div class="form-group">
                   <label for="update-user-select"
-                    >Select Employee to Update</label
+                    >Select Employee</label
                   >
                   <select
                     id="update-user-select"
@@ -398,7 +333,7 @@
                 </div>
                 <div class="form-group">
                   <label for="update-user-authority"
-                    >Current Authority Level</label
+                    >Current Authority Tier</label
                   >
                   <input
                     id="update-user-authority"
@@ -408,22 +343,11 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label for="update-user-facilities"
-                    >Assigned Facilities</label
-                  >
-                  <select id="update-user-facilities" class="form-control">
-                    <option>Noida Facility &amp; Gurugram Hub</option>
-                    <option>All Facilities (Tenant Wide)</option>
-                    <option>Gurugram Regional Hub Only</option>
-                    <option>Meerut Distribution Center Only</option>
-                  </select>
-                </div>
-                <div class="form-group">
                   <label for="update-user-status">Account Status</label>
                   <select id="update-user-status" class="form-control">
-                    <option>Active (Unrestricted)</option>
-                    <option>Suspended (Access Paused)</option>
-                    <option>Revoked (Departed Personnel)</option>
+                    <option value="ACTIVE">Active (Unrestricted)</option>
+                    <option value="SUSPENDED">Suspended (Access Paused)</option>
+                    <option value="REVOKED">Revoked (Departed Personnel)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -444,61 +368,42 @@
                       >&bull; Contains letters and numbers</span
                     >
                     <span class="checklist-item checklist-special"
-                      >&bull; Contains at least 1 special character
-                      (!@#$...)</span
+                      >&bull; Contains at least 1 special character (!@#$...)</span
                     >
                   </div>
                 </div>
               </div>
 
-              <div class="card" style="margin-top: 10px; background: #f8fafc">
+              <div class="card" style="margin-top: 14px; background: #f8fafc">
                 <div class="card-header">
                   <span class="card-title">Modify Assigned Roles</span>
-                  <span class="badge badge-success"
-                    >Effective Permissions = Union of All Roles</span
-                  >
+                  <span class="badge badge-success">Single-Shop RBAC</span>
                 </div>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="cb-up-proc"
-                      ><input id="cb-up-proc" type="checkbox" /> Procurement
-                      Officer (Level 3)</label
-                    >
-                  </div>
-                  <div class="form-group">
                     <label for="cb-up-inv"
-                      ><input id="cb-up-inv" type="checkbox" /> Inventory
-                      Manager (Level 3)</label
+                      ><input id="cb-up-inv" type="checkbox" /> Storekeeper (Level 3 - Stock &amp; GRN)</label
                     >
                   </div>
                   <div class="form-group">
-                    <label for="cb-up-log"
-                      ><input id="cb-up-log" type="checkbox" /> Logistics
-                      Manager (Level 3)</label
+                    <label for="cb-up-proc"
+                      ><input id="cb-up-proc" type="checkbox" /> Procurement Clerk (Level 3 - PO Creation)</label
                     >
                   </div>
                   <div class="form-group">
                     <label for="cb-up-sales"
-                      ><input id="cb-up-sales" type="checkbox" /> Sales Officer
-                      (Level 3)</label
-                    >
-                  </div>
-                  <div class="form-group">
-                    <label for="cb-up-sen"
-                      ><input id="cb-up-sen" type="checkbox" /> Senior Manager
-                      (Level 2)</label
+                      ><input id="cb-up-sales" type="checkbox" /> Sales Officer (Level 3 - Counter &amp; Quotes)</label
                     >
                   </div>
                   <div class="form-group">
                     <label for="cb-up-acc"
-                      ><input id="cb-up-acc" type="checkbox" /> Accountant
-                      (Level 2)</label
+                      ><input id="cb-up-acc" type="checkbox" /> Accountant (Level 2)</label
                     >
                   </div>
                 </div>
               </div>
 
-              <div class="modal-actions">
+              <div class="modal-actions" style="margin-top: 16px;">
                 <a href="#" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">
                   Save Updated Permissions

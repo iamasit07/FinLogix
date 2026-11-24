@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinLogix — Warehouse Stock</title>
+    <title>FinLogix — Shop Stock Ledger</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
   </head>
   <body>
+    <!-- Fixed Left Sidebar: Universal Navigation -->
     <aside class="sidebar">
       <div class="brand-box">
         <span class="brand-title">FinLogix</span>
@@ -18,6 +19,12 @@
           <a href="../dashboard/index.html" class="nav-link"
             ><span>Dashboard</span
             ><span class="nav-level-pill">Overview</span></a
+          >
+        </li>
+        <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
@@ -37,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -49,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -71,15 +73,16 @@
     </aside>
 
     <div class="main-wrapper">
+      <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Storekeeper / Shop Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
@@ -90,33 +93,56 @@
 
         <div class="page-header">
           <div>
-            <h1 class="page-title">Warehouse Stock</h1>
+            <h1 class="page-title">Shop Stock Ledger</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Inventory Manager</span>
-              <span class="rbac-badge">Senior Manager</span>
+              <span class="rbac-badge">Storekeeper</span>
+              <span class="rbac-badge">Shop Owner</span>
             </div>
           </div>
           <div>
-            <a href="#new-warehouse-modal" class="btn btn-primary"
-              >+ Add New Warehouse</a
+            <a href="shortfall.html" class="btn btn-primary"
+              >View Low Stock &amp; Shortfalls &rarr;</a
             >
           </div>
         </div>
 
-        <!-- Dynamic Warehouse Option Bar -->
-        <div id="warehouse-option-bar" class="option-bar"></div>
+        <!-- Single Godown Facility Info Card -->
+        <div id="active-godown-info" class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-title">Godown Master Ledger &bull; Victory Sports Emporium</span>
+              <span class="badge badge-success" style="margin-left: 8px">VSE-GODOWN-01</span>
+            </div>
+            <span class="badge badge-muted" id="godown-status-badge">Operational &bull; Single Facility</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Godown Location</label>
+              <input class="form-control" type="text" value="Shop 14-16, Stadium Complex, Sector 4, Sports City, UP" readonly />
+            </div>
+            <div class="form-group">
+              <label>Storekeeper in Charge</label>
+              <input class="form-control" type="text" value="Vikram Malhotra (Storekeeper &bull; Store Incharge)" readonly />
+            </div>
+            <div class="form-group">
+              <label>Total Inventory Units</label>
+              <input id="info-total-units" class="form-control" type="text" value="365 Units across 8 Sports SKUs" readonly />
+            </div>
+            <div class="form-group">
+              <label>Safety Buffer Compliance</label>
+              <input id="info-buffer-compliance" class="form-control" type="text" value="3 SKUs Below Reorder Point" readonly style="font-weight:700; color:#d97706;" />
+            </div>
+          </div>
+        </div>
 
-        <!-- Single Dynamic Warehouse Info Section -->
-        <div id="active-warehouse-info" class="card"></div>
-
-        <!-- Single Dynamic Warehouse Stock Table -->
+        <!-- Dynamic Stock Ledger Table -->
         <div class="card">
           <div class="card-header">
             <span class="card-title" id="active-wh-table-title"
-              >Itemized Stock</span
+              >Itemized Sports Equipment Ledger</span
             >
             <span class="badge badge-muted" id="active-wh-table-badge"
-              >Inventory Ledger</span
+              >Real-Time Inventory</span
             >
           </div>
           <div class="table-wrap">
@@ -125,95 +151,20 @@
                 <tr>
                   <th>SKU</th>
                   <th>Product Description</th>
+                  <th>Brand</th>
                   <th>Category</th>
+                  <th>Size / Spec</th>
                   <th>Available Qty</th>
-                  <th>Safety Buffer</th>
-                  <th>Reorder Trigger</th>
+                  <th>Buffer</th>
+                  <th>Reorder Point</th>
                   <th>Landed Cost (₹)</th>
+                  <th>Selling Price (₹)</th>
                   <th>Stock Health</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody></tbody>
             </table>
-          </div>
-        </div>
-
-        <!-- Modal to Create a New Warehouse -->
-        <div id="new-warehouse-modal" class="modal-overlay">
-          <div class="modal-card">
-            <div class="modal-header">
-              <div>
-                <span class="card-title">Register New Warehouse Facility</span>
-                <span class="badge badge-success" style="margin-left: 8px"
-                  >Empty Ledger Init</span
-                >
-              </div>
-              <a href="#" class="modal-close">&times;</a>
-            </div>
-            <form id="form-create-warehouse">
-              <div
-                class="form-grid"
-                style="grid-template-columns: repeat(2, 1fr)"
-              >
-                <div class="form-group">
-                  <label for="new-wh-code">Warehouse Code</label>
-                  <input
-                    id="new-wh-code"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. WH-LKO-04"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="new-wh-name">Facility Name</label>
-                  <input
-                    id="new-wh-name"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. Lucknow Central Hub"
-                    required
-                  />
-                </div>
-                <div class="form-group" style="grid-column: span 2">
-                  <label for="new-wh-addr">Facility Address</label>
-                  <input
-                    id="new-wh-addr"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. Plot 88, Transport Nagar, Lucknow, UP"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="new-wh-sup">Facility Supervisor</label>
-                  <input
-                    id="new-wh-sup"
-                    class="form-control"
-                    type="text"
-                    placeholder="e.g. Vikram Singh"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label for="new-wh-sqft">Storage Capacity (sq ft)</label>
-                  <input
-                    id="new-wh-sqft"
-                    class="form-control"
-                    type="number"
-                    placeholder="e.g. 10000"
-                    required
-                  />
-                </div>
-              </div>
-              <div class="modal-actions">
-                <a href="#" class="btn btn-secondary">Cancel</a>
-                <button type="submit" class="btn btn-primary">
-                  + Create Warehouse
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       </main>

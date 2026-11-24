@@ -1,85 +1,149 @@
-# Order State Machines & REST API Contracts
+# FinLogix — Order State Machines & REST API Contracts (Single-Warehouse Sports Shop)
 
-## 1. Core State Machines
+## 1. Role-Based Access Control Matrix (Single Shop)
 
-### A. Purchase Order (PO) Lifecycle
-1. `DRAFT_AUTO` (System creates when `quantity_available <= reorder_point`)
-2. Inventory Manager clicks **Issue PO** (`issued_by = currentUser.id`):
-   - If `total_amount <= po_approval_threshold` -> `ISSUED_TO_PROCUREMENT`
-   - If `total_amount > po_approval_threshold` -> `PENDING_APPROVAL` (or `ESCALATED_TO_OWNER` if no peer Level 2 user exists)
-3. Senior Manager / Owner approves (`approved_by != issued_by`) -> `ISSUED_TO_PROCUREMENT`
-4. Procurement Officer selects vendor & logs vendor invoice -> `ORDERED_FROM_VENDOR`
-5. Procurement Officer enters 3PL tracking details -> `IN_TRANSIT_3PL`
-6. Inventory Manager confirms arrival -> `RECEIVED` (atomically increments `warehouse_inventory.quantity_available`)
+| Role (`role_code`)       | Level | Permitted Sidebar Modules                                                       | Key Permissions                                                                                          |
+| :----------------------- | :---: | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------- |
+| `ROLE_SHOP_OWNER`        |  L1   | Dashboard, Analytics, Finance, Inventory, Procurement, Sales, Approvals, Access | Full authority: edits `shop_policies`, approves POs/Discounts/Risky Vendors, manages staff               |
+| `ROLE_ACCOUNTANT`        |  L2   | Dashboard, Analytics, Finance, Approvals                                        | Reviews margins, stress-test simulator, discount leakage, vendor losses, approves within Maker ≠ Checker |
+| `ROLE_STOREKEEPER`       |  L3   | Inventory, Procurement (GRN Receipt Only)                                       | Tracks stock shortfalls, compares vendors, logs Goods Receipts & damaged units                           |
+| `ROLE_PROCUREMENT_CLERK` |  L3   | Procurement, Inventory (Read-Only)                                              | Manages vendor catalog quotes, raises/cancels POs                                                        |
+| `ROLE_SALES_OFFICER`     |  L3   | Sales, Inventory (Stock Qty Only)                                               | Registers B2B/Walk-In customers, sets delivery charges, creates quotes & completes sales                 |
 
-### B. Sales Order & Shortfall Fulfillment Lifecycle
-1. Sales Officer submits quote -> `QUOTE_CREATED`
-2. Discount Check:
-   - If `discount_pct > max_sales_discount_pct` -> `PENDING_DISCOUNT_APPROVAL` (requires Level 2/1 approval where `approved_by != created_by`)
-   - Once approved (or if within limit) -> `CONFIRMED`
-3. Stock Availability Check at `primary_warehouse_id`:
-   - **Full Stock Available:** Reserves stock (`quantity_available -= Q`, `quantity_reserved += Q`), transitions to `READY_FOR_DISPATCH`, and generates a `CUSTOMER_SHIPPING` Transportation Order.
-   - **Stock Shortfall (`available < Q`):** Transitions to `AWAITING_SHORTFALL_DECISION` and unlocks the **Buy vs. Direct Split Transfer Calculator** for the Inventory Manager.
+_Confidentiality Rule:_ `ROLE_SALES_OFFICER` receives `landed_cost: null` and `unit_margin_pct: null` from inventory endpoints.
 
 ---
 
-## 2. REST API Endpoints by Role
+## 2. Core State Machines
 
-### Level 0 & Level 1: Platform & Tenant Administration
-- `POST /api/v1/admin/tenants` (`ROLE_SOFTWARE_ADMIN`) — Onboard new business tenant + Level 1 Owner.
-- `PATCH /api/v1/admin/tenants/{id}/status` (`ROLE_SOFTWARE_ADMIN`) — Suspend or revoke tenant access.
-- `POST /api/v1/users` (`ROLE_BUSINESS_OWNER`, `ROLE_SENIOR_MANAGER`) — Enforces Rule 7: throws `403 Forbidden` if `ROLE_SENIOR_MANAGER` attempts to assign `ROLE_SENIOR_MANAGER` or `ROLE_ACCOUNTANT`.
-- `PUT /api/v1/settings/thresholds` (`ROLE_BUSINESS_OWNER`, `ROLE_ACCOUNTANT`) — Update approval thresholds, discount bands, and price spike limits.
+### A. Purchase Order (PO) & Goods Receipt Lifecycle
 
-### Procurement & Price Spike Loop
-- `POST /api/v1/procurement/quotations` (`ROLE_PROCUREMENT_OFFICER`) — Logs vendor quote; auto-creates `PRICE_SPIKE_ALERT` if price jump exceeds `raw_material_spike_threshold_pct`.
-- `PATCH /api/v1/procurement/purchase-orders/{id}/vendor-dispatch` (`ROLE_PROCUREMENT_OFFICER`) — Attaches vendor invoice and 3rd-party tracking code.
+```text
+[Select Vendor Catalog Items / Click Shortfall Vendor -> Raise PO]
+   ├── Passes ALL checks:
+   │      total_amount <= shop_policies.po_approval_limit
+   │      AND price variance <= shop_policies.price_spike_alert_pct
+   │      AND vendor.reliability_status != 'HIGH_RISK'
+   │      └──> APPROVED
+   └── Triggers ANY guardrail (PO_LIMIT_EXCEEDED | PRICE_SPIKE | RISKY_VENDOR)
+          └──> PENDING_APPROVAL (creates approval_requests row)
+                 ├── Owner/Accountant Approves (reviewer != creator) ──> APPROVED
+                 └── Owner/Accountant Rejects  ────────────────────────> REJECTED
 
-### Inventory & Shortfall Decision Engine
-- `GET /api/v1/inventory/stock` (`ROLE_INVENTORY_MANAGER`, `ROLE_SALES_OFFICER`, `ROLE_SENIOR_MANAGER`, `ROLE_BUSINESS_OWNER`) — Shared stock view (sanitizes cost fields if caller is only `ROLE_SALES_OFFICER`).
-- `POST /api/v1/inventory/purchase-orders/{id}/issue` (`ROLE_INVENTORY_MANAGER`) — Converts `DRAFT_AUTO` or manual draft into an issued or pending-approval PO.
-- `GET /api/v1/inventory/sales-orders/{id}/fulfillment-options` (`ROLE_INVENTORY_MANAGER`) — Executes the **Spring JDBC Shortfall Calculator** and returns:
+APPROVED ──(Cancel Modal + Mandatory cancel_reason)──> CANCELLED
+APPROVED ──(Receive Goods Modal + GRN Doc + Damage/Date Audit)──> RECEIVED
+             ├─> Calculates delay_days = actual_received_date - expected_delivery_date
+             ├─> Increments products.available_qty strictly by usable_qty (received_qty - damaged_qty)
+             ├─> Refreshes v_vendor_reliability scorecard automatically
+             └─> Raises VENDOR_QUALITY_ALERT if damaged_qty > 0 or vendor drops to HIGH_RISK
+```
+
+### B. Sales Order Lifecycle (With Sales-Entered Delivery Charges)
+
+```text
+[Select Customer (B2B or Walk-In) -> Choose Sports Items -> Enter Discount % + Delivery Mode/Charge]
+   ├── B2B Credit Check (customer_type == 'B2B'):
+   │      If existing_open_exposure + net_payable > credit_limit ──> BLOCKED (HTTP 422)
+   ├── Discount Policy Check (reads shop_policies.max_discount_pct):
+   │      If discount_pct <= max_discount_pct ──> AUTO_APPROVED
+   │      If discount_pct >  max_discount_pct ──> PENDING_APPROVAL (DISCOUNT_CAP_EXCEEDED)
+   │             ├── Owner/Accountant Approves (reviewer != creator) ──> APPROVED
+   │             └── Owner/Accountant Rejects  ────────────────────────> REJECTED
+   └── Finalization:
+          AUTO_APPROVED / APPROVED ──(Complete Sale / Handover)──> COMPLETED
+             └─> Atomically deducts ordered quantity from products.available_qty (pessimistic lock)
+```
+
+---
+
+## 3. REST API Contracts (UUID Route Parameters)
+
+### Finance & Shop-Wide Policy
+
+- `GET /api/v1/policy` (`L1`, `L2`, `L3` read-only for UI caps) — Returns singleton `shop_policies`.
+- `PUT /api/v1/policy` (`ROLE_SHOP_OWNER`) — Updates `poApprovalLimit`, `maxDiscountPct`, `priceSpikeAlertPct`, `maxVendorDefectPct`, `minVendorOntimePct`.
+- `GET /api/v1/finance/alerts` (`ROLE_SHOP_OWNER`, `ROLE_ACCOUNTANT`) — Lists active `PRICE_SPIKE_ALERT`, `LOW_STOCK_ALERT`, `VENDOR_QUALITY_ALERT`, `MARGIN_EROSION_ALERT`.
+- `POST /api/v1/finance/alerts/{alertId}/resolve` (`ROLE_SHOP_OWNER`, `ROLE_ACCOUNTANT`) — Reprices product or acknowledges alert.
+
+### Inventory & Shortfall Vendor Comparison
+
+- `GET /api/v1/products` (`All Authenticated`) — Returns shop stock ledger (masks `landedCost` for `ROLE_SALES_OFFICER`).
+- `GET /api/v1/products/shortfalls` (`ROLE_SHOP_OWNER`, `ROLE_STOREKEEPER`, `ROLE_PROCUREMENT_CLERK`) — Returns SKUs where `available_qty < reorder_point`.
+- `GET /api/v1/products/{productId}/vendor-comparison` (`ROLE_SHOP_OWNER`, `ROLE_STOREKEEPER`, `ROLE_PROCUREMENT_CLERK`) — Returns ranked vendors with **Effective Unit Cost**:
+
 ```json
 {
-  "salesOrderId": "uuid",
-  "totalRequested": 1000,
-  "primaryWarehouseAvailable": 600,
-  "shortfallQuantity": 400,
-  "directSplitTransferOptions": [
+  "productId": "8f14e45f-ea2a-4b11-9c01-100000000001",
+  "skuCode": "SPT-BAT-KW01",
+  "productName": "Grade-A Kashmir Willow Cricket Bat",
+  "availableQty": 12,
+  "reorderPoint": 30,
+  "recommendedReorderQty": 40,
+  "vendorOptions": [
     {
-      "sourceWarehouseId": "uuid-wh-b",
-      "sourceWarehouseName": "Warehouse B",
-      "surplusAvailable": 550,
-      "historicalUnitCost": 120.00,
-      "estimatedDirectFreight": 4500.00,
-      "totalShortfallCost": 52500.00,
-      "estimatedDeliveryDays": 2,
-      "projectedOrderMarginPct": 18.40,
-      "requiresMarginApproval": false
+      "vendorId": "a1b2c3d4-0001-4000-8000-000000000001",
+      "legalName": "Apex Sporting Goods Co.",
+      "quotedUnitPrice": 1450.0,
+      "leadTimeDays": 3,
+      "onTimeRatePct": 96.0,
+      "defectRatePct": 1.0,
+      "effectiveUnitCost": 1464.65,
+      "reliabilityStatus": "RELIABLE",
+      "requiresOwnerApproval": false,
+      "isRecommended": true
+    },
+    {
+      "vendorId": "a1b2c3d4-0001-4000-8000-000000000002",
+      "legalName": "Metro Cheap Sports Traders",
+      "quotedUnitPrice": 1320.0,
+      "leadTimeDays": 5,
+      "onTimeRatePct": 60.0,
+      "defectRatePct": 14.0,
+      "effectiveUnitCost": 1534.88,
+      "reliabilityStatus": "HIGH_RISK",
+      "requiresOwnerApproval": true,
+      "isRecommended": false
     }
-  ],
-  "freshProcurementOption": {
-    "vendorId": "uuid-vendor-1",
-    "vendorName": "Apex Raw Materials",
-    "latestQuotedUnitPrice": 115.00,
-    "estimatedInboundPlusOutboundFreight": 6200.00,
-    "totalShortfallCost": 52200.00,
-    "estimatedLeadTimeDays": 6,
-    "projectedOrderMarginPct": 18.65,
-    "requiresMarginApproval": false
-  }
+  ]
 }
 ```
 
-- `POST /api/v1/inventory/sales-orders/{id}/resolve-shortfall` (`ROLE_INVENTORY_MANAGER`) — Executes either the Direct Split Transfer (`creates two transportation_orders with explicit source_warehouse_ids`) or Fresh Procurement (`creates a linked purchase_order`).
+### Vendors & Procurement
 
-### Logistics & Freight Quoting
+- `GET /api/v1/vendors` — Returns active vendors joined with `v_vendor_reliability` metrics.
+- `POST /api/v1/vendors` (`ROLE_SHOP_OWNER`, `ROLE_PROCUREMENT_CLERK`) — Registers a new supplier (15-char GSTIN & 10-digit Indian phone validation).
+- `GET /api/v1/purchase-orders` — Lists POs with status, `isRiskyVendorOrder`, `cancelReason`, and GRN receipt reference.
+- `POST /api/v1/purchase-orders` (`ROLE_SHOP_OWNER`, `ROLE_PROCUREMENT_CLERK`, `ROLE_STOREKEEPER`) — Creates PO(s) from selected catalog items; automatically logs `approval_requests` if `PO_LIMIT_EXCEEDED`, `PRICE_SPIKE`, or `RISKY_VENDOR`.
+- `POST /api/v1/purchase-orders/{poId}/cancel` — Payload: `{ "cancelReason": "..." }`.
+- `POST /api/v1/purchase-orders/{poId}/receive` — Payload:
 
-- `PATCH /api/v1/logistics/transportation-orders/{id}/quote-freight` (`ROLE_LOGISTICS_MANAGER`) — Calculates and locks freight cost based on distance and weight factors.
-- `PATCH /api/v1/logistics/transportation-orders/{id}/status` (`ROLE_LOGISTICS_MANAGER`) — Marks IN_TRANSIT or DELIVERED.
+```json
+{
+  "receiptRefNumber": "GRN-2026-1042",
+  "documentUrl": "uploads/grn/GRN-2026-1042.pdf",
+  "actualReceivedDate": "2026-11-22",
+  "remarks": "4 bats arrived with cracked toes",
+  "items": [
+    {
+      "poItemId": "c2d3e4f5-0001-4000-8000-000000000011",
+      "receivedQty": 40,
+      "damagedQty": 4,
+      "issueTag": "BROKEN_IN_TRANSIT"
+    }
+  ]
+}
+```
 
-### Finance & Approvals
+### Sales & Customers
 
-- `GET /api/v1/finance/alerts` (`ROLE_ACCOUNTANT`, `ROLE_BUSINESS_OWNER`) — Lists active `PRICE_SPIKE_ALERT` and `MARGIN_EROSION_ALERT` records.
-- `POST /api/v1/finance/alerts/{id}/revise-price` (`ROLE_ACCOUNTANT`) — Updates product `base_selling_price` and closes the alert.
-- `POST /api/v1/approvals/{type}/{id}/approve` (`ROLE_SENIOR_MANAGER`, `ROLE_ACCOUNTANT`, `ROLE_BUSINESS_OWNER`) — Enforces Maker-Checker (`created_by != current_user`).
+- `GET /api/v1/customers` / `POST /api/v1/customers` (`ROLE_SHOP_OWNER`, `ROLE_SALES_OFFICER`) — Manages B2B accounts and Walk-In cash buyer profile.
+- `GET /api/v1/sales-orders` — Lists quotations and completed sales orders.
+- `POST /api/v1/sales-orders` (`ROLE_SHOP_OWNER`, `ROLE_SALES_OFFICER`) — Accepts line items, `discountPct`, `deliveryMode` (`SHOP_PICKUP` | `LOCAL_DELIVERY`), and `deliveryCharge`; validates B2B credit limit and `shop_policies.max_discount_pct`.
+- `POST /api/v1/sales-orders/{orderId}/complete` — Deducts stock and marks order `COMPLETED`.
+
+### Approvals, Staff Access & Analytics
+
+- `GET /api/v1/approvals?status=PENDING` (`ROLE_SHOP_OWNER`, `ROLE_ACCOUNTANT`) — Feeds Approvals table and topbar badge counter.
+- `POST /api/v1/approvals/{approvalId}/decision` — `{ "decision": "APPROVED" | "REJECTED", "remarks": "..." }`; returns `403 Forbidden` if `currentUser.id == requestedBy`.
+- `GET /api/v1/users` / `POST /api/v1/users` / `PUT /api/v1/users/{userId}` (`ROLE_SHOP_OWNER`) — Single-shop staff onboarding and role edits.
+- `GET /api/v1/analytics/summary` (`ROLE_SHOP_OWNER`, `ROLE_ACCOUNTANT`) — Returns portfolio stock valuation, gross margin %, discount leakage, SKU cross-module traces, customer credit utilization, and Vendor Reliability & Damage Loss leaderboard.

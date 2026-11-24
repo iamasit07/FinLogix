@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Procurement</title>
+  <title>FinLogix — Procurement Services</title>
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,28 +16,28 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link active"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Procurement Clerk / Shop Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">Active Alerts</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
@@ -45,9 +45,10 @@
       <!-- Page Header -->
       <div class="page-header">
         <div>
-          <h1 class="page-title">Procurement</h1>
+          <h1 class="page-title">Procurement Operations</h1>
           <div class="rbac-bar">
-            <span class="rbac-badge">Procurement Officer</span>
+            <span class="rbac-badge">Procurement Clerk</span>
+            <span class="rbac-badge">Shop Owner</span>
           </div>
         </div>
       </div>
@@ -55,66 +56,67 @@
       <!-- Quick Metrics -->
       <div class="kpi-grid">
         <div class="card">
-          <span class="kpi-label">Active POs</span>
-          <span class="kpi-value">5 Orders</span>
-          <span class="kpi-sub">Total: ₹7,04,000</span>
+          <span class="kpi-label">Active Purchase Orders</span>
+          <span class="kpi-value" id="kpi-active-pos">3 Orders</span>
+          <span class="kpi-sub" id="kpi-active-pos-sub">Total: ₹1,25,700</span>
         </div>
         <div class="card">
           <span class="kpi-label">Awaiting Sign-Off</span>
-          <span class="kpi-value">2 Orders</span>
-          <span class="kpi-sub"><span class="badge badge-warn">&gt; Threshold Limit</span></span>
+          <span class="kpi-value" id="kpi-awaiting-approval">2 Orders</span>
+          <span class="kpi-sub"><span class="badge badge-warn">&gt; Threshold / High Risk</span></span>
         </div>
         <div class="card">
-          <span class="kpi-label">Inbound Shipments</span>
-          <span class="kpi-value">4 Active</span>
-          <span class="kpi-sub">Delhivery &amp; BlueDart</span>
+          <span class="kpi-label">Approved &bull; Inbound</span>
+          <span class="kpi-value" id="kpi-inbound-pos">1 Order</span>
+          <span class="kpi-sub">Ready for Receipt</span>
         </div>
         <div class="card">
-          <span class="kpi-label">Price Alerts</span>
-          <span class="kpi-value">1 Surge</span>
-          <span class="kpi-sub"><span class="badge badge-danger">+14.5% Steel Coil</span></span>
+          <span class="kpi-label">Active Price Alerts</span>
+          <span class="kpi-value" id="kpi-price-alerts">2 Alerts</span>
+          <span class="kpi-sub"><span class="badge badge-danger">&gt; 10.0% Spike Detected</span></span>
         </div>
       </div>
 
-      <!-- Task 3: L3 Service Cards Menu -->
+      <!-- Procurement Services Menu -->
       <div class="card-header" style="margin-top:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #bbf7d0;">
-        <span class="card-title">Services</span>
-        <span class="badge badge-muted">Select Procurement Service</span>
+        <span class="card-title">Procurement Services</span>
+        <span class="badge badge-muted">Select Service</span>
       </div>
 
       <div class="grid-2">
-        <!-- Service Card 1: Log Vendor Quotes (Bulk + Upload) -->
+        <!-- Service Card 1: Log Vendor Quotes -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Vendor Quotes</span>
+            <span class="card-title">Vendor Quotes &amp; Price Spike Shield</span>
             <span class="badge badge-warn">Price Check Active</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Enter multi-item commercial supplier quotes (10-20+ items at once), attach vendor invoice scans/PDFs, and trigger automated price spike checks.
+            Enter multi-item commercial supplier quotes, detect price spikes against established baseline costs (>10%), review vendor reliability, and issue Purchase Orders.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-muted">Supports Bulk Entry</span>
+            <span class="badge badge-muted">Quality &bull; Price Verification</span>
             <a href="quote.html" class="btn btn-primary">Log Quotes &rarr;</a>
           </div>
         </div>
 
-        <!-- Service Card 2: Purchase Orders & Shipments -->
+        <!-- Service Card 2: Purchase Orders & Damage Receipt -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Purchase Orders</span>
-            <span class="badge badge-success">4 In Transit</span>
+            <span class="card-title">Purchase Orders &amp; Damage Tracking</span>
+            <span class="badge badge-success">GRN Inspection Active</span>
           </div>
           <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-            Track issued purchase orders, vendor invoices, dual-control approval progress, and 3PL freight tracking numbers (Delhivery, BlueDart, Rivigo).
+            Track issued purchase orders, dual-control approval queues, cancel orders with mandatory audit trail, and verify physical delivery with damaged stock isolation.
           </p>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-muted">Live 3PL Tracking</span>
+            <span class="badge badge-muted">Usable Qty Stock Ingestion</span>
             <a href="orders.html" class="btn btn-primary">View Orders &rarr;</a>
           </div>
         </div>
       </div>
     </main>
   </div>
+
   <script src="../assets/js/db.js"></script>
   <script src="../assets/js/toast.js"></script>
   <script src="../assets/js/common.js"></script>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinLogix — Stock Lookup</title>
+  <title>FinLogix — Sports Stock Lookup</title>
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,28 +16,28 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link active"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Sales Officer / Shop Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">Active Alerts</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
@@ -48,9 +48,10 @@
       <!-- Page Header -->
       <div class="page-header">
         <div>
-          <h1 class="page-title">Stock Lookup</h1>
+          <h1 class="page-title">Sports Stock Lookup</h1>
           <div class="rbac-bar">
             <span class="rbac-badge">Sales Officer</span>
+            <span class="rbac-badge">Shop Owner</span>
           </div>
         </div>
       </div>
@@ -58,11 +59,11 @@
       <!-- Shared Stock Availability Table -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Warehouse Stock</span>
-          <span class="badge badge-muted">Sales Catalog View</span>
+          <span class="card-title">Godown Inventory Availability</span>
+          <span class="badge badge-muted">Victory Godown Sales View</span>
         </div>
         <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-          View live stock availability across all regional facilities to quote lead times to customers. Confidential supplier procurement prices and net profit margins are masked under governance policies.
+          View real-time sports stock availability to quote delivery times to customers. Confidential supplier procurement costs and unit margins remain masked for Sales Officers under governance policies.
         </p>
         <div class="table-wrap">
           <table id="sales-stock-table">
@@ -70,54 +71,14 @@
               <tr>
                 <th>SKU</th>
                 <th>Product Description</th>
-                <th>Warehouse Facility</th>
-                <th>Units In Stock</th>
-                <th>Supplier Cost</th>
-                <th>Corporate Net Margin</th>
+                <th>Brand &amp; Sport Category</th>
+                <th>Available Units</th>
+                <th>Catalog Selling Price</th>
+                <th>Supplier Landed Cost</th>
+                <th>Unit Gross Margin</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>IND-VALVE-90</strong></td>
-                <td>90° Industrial Ball Valve</td>
-                <td>WH-GGN-01 (Gurugram)</td>
-                <td><strong>570 units</strong></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-              </tr>
-              <tr>
-                <td><strong>IND-FLNG-50</strong></td>
-                <td>Flange Coupling 50mm</td>
-                <td>WH-MRT-02 (Meerut)</td>
-                <td><strong>600 units</strong></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-              </tr>
-              <tr>
-                <td><strong>IND-CRS-200</strong></td>
-                <td>Cold Rolled Steel Coil</td>
-                <td>WH-NOI-03 (Noida)</td>
-                <td><strong>12 units</strong></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-              </tr>
-              <tr>
-                <td><strong>IND-PIPE-100</strong></td>
-                <td>Seamless Steel Pipe 100mm</td>
-                <td>WH-GGN-01 (Gurugram)</td>
-                <td><strong>305 units</strong></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-              </tr>
-              <tr>
-                <td><strong>IND-VALVE-90</strong></td>
-                <td>90° Industrial Ball Valve</td>
-                <td>WH-NOI-03 (Noida)</td>
-                <td><strong>38 units</strong></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-                <td><span class="badge badge-muted">Confidential (Finance Only)</span></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </div>

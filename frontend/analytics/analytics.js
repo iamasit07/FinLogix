@@ -1,304 +1,19 @@
 /**
  * FinLogix — Executive Analytics & Cross-Module Intelligence Controller
  * Module: analytics.js
- * Includes built-in dummy data fallback & guaranteed SKU drill-down records.
+ *
+ * Single-warehouse sports shop architecture for Victory Sports Emporium.
+ * Computes live metrics from db.js matching seed_data.json v2.0.0 schema truth.
  */
-
 (function () {
   "use strict";
 
   if (window.FinLogixAnalyticsLoaded) return;
   window.FinLogixAnalyticsLoaded = true;
 
-  const DUMMY_ANALYTICS_DATA = {
-    facilities: [
-      {
-        code: "WH-GGN-01",
-        name: "Gurugram Regional Hub",
-        storageSqFt: 12500,
-        utilisedPct: 72.0,
-      },
-      {
-        code: "WH-NOI-03",
-        name: "Noida Facility",
-        storageSqFt: 8200,
-        utilisedPct: 58.0,
-      },
-      {
-        code: "WH-MRT-02",
-        name: "Meerut Distribution Center",
-        storageSqFt: 6000,
-        utilisedPct: 42.0,
-      },
-    ],
-    inventory: [
-      {
-        id: "inv-1",
-        facilityCode: "WH-GGN-01",
-        facility: "Gurugram Regional Hub",
-        sku: "IND-VALVE-90",
-        description: "90° Industrial Ball Valve",
-        available: 570,
-        landedCost: 120.0,
-        catalogPrice: 240.0,
-      },
-      {
-        id: "inv-2",
-        facilityCode: "WH-GGN-01",
-        facility: "Gurugram Regional Hub",
-        sku: "IND-PIPE-100",
-        description: "Seamless Steel Pipe 100mm",
-        available: 305,
-        landedCost: 560.0,
-        catalogPrice: 1975.0,
-      },
-      {
-        id: "inv-3",
-        facilityCode: "WH-GGN-01",
-        facility: "Gurugram Regional Hub",
-        sku: "IND-FLNG-50",
-        description: "Flange Coupling 50mm",
-        available: 420,
-        landedCost: 160.0,
-        catalogPrice: 340.0,
-      },
-      {
-        id: "inv-4",
-        facilityCode: "WH-GGN-01",
-        facility: "Gurugram Regional Hub",
-        sku: "IND-GSK-30",
-        description: "Industrial Gasket 30mm",
-        available: 1200,
-        landedCost: 45.0,
-        catalogPrice: 95.0,
-      },
-      {
-        id: "inv-5",
-        facilityCode: "WH-GGN-01",
-        facility: "Gurugram Regional Hub",
-        sku: "IND-SS-SHEET",
-        description: "Stainless Steel Sheet 2mm",
-        available: 85,
-        landedCost: 1450.0,
-        catalogPrice: 2600.0,
-      },
-      {
-        id: "inv-6",
-        facilityCode: "WH-NOI-03",
-        facility: "Noida Facility",
-        sku: "IND-VALVE-90",
-        description: "90° Industrial Ball Valve",
-        available: 38,
-        landedCost: 120.0,
-        catalogPrice: 240.0,
-      },
-      {
-        id: "inv-7",
-        facilityCode: "WH-NOI-03",
-        facility: "Noida Facility",
-        sku: "IND-CRS-200",
-        description: "Cold Rolled Steel Coil",
-        available: 12,
-        landedCost: 1240.0,
-        catalogPrice: 1975.0,
-      },
-      {
-        id: "inv-8",
-        facilityCode: "WH-MRT-02",
-        facility: "Meerut Distribution Center",
-        sku: "IND-FLNG-50",
-        description: "Flange Coupling 50mm",
-        available: 600,
-        landedCost: 160.0,
-        catalogPrice: 340.0,
-      },
-    ],
-    purchaseOrders: [
-      {
-        id: "#PO-398",
-        vendor: "Tata Steel Distribution",
-        material: "IND-CRS-200",
-        units: 300,
-        unitPrice: 1240.0,
-        total: 372000.0,
-        facility: "WH-NOI-03",
-        status: "Approved",
-      },
-      {
-        id: "#PO-401",
-        vendor: "Patel Industrial Supplies",
-        material: "IND-VALVE-90",
-        units: 200,
-        unitPrice: 190.0,
-        total: 38000.0,
-        facility: "WH-NOI-03",
-        status: "Approved",
-      },
-      {
-        id: "#PO-402",
-        vendor: "Bharat Steel Corp",
-        material: "IND-PIPE-100",
-        units: 150,
-        unitPrice: 565.0,
-        total: 85000.0,
-        facility: "WH-NOI-03",
-        status: "Awaiting Approval",
-      },
-      {
-        id: "#PO-405",
-        vendor: "Ambuja Raw Materials",
-        material: "IND-FLNG-50",
-        units: 400,
-        unitPrice: 160.0,
-        total: 64000.0,
-        facility: "WH-NOI-03",
-        status: "Escalated",
-      },
-      {
-        id: "#PO-390",
-        vendor: "Jindal Stainless Ltd",
-        material: "IND-SS-SHEET",
-        units: 100,
-        unitPrice: 1450.0,
-        total: 145000.0,
-        facility: "WH-GGN-01",
-        status: "Received",
-      },
-      {
-        id: "#PO-384",
-        vendor: "Patel Industrial Supplies",
-        material: "IND-GSK-30",
-        units: 800,
-        unitPrice: 45.0,
-        total: 36000.0,
-        facility: "WH-GGN-01",
-        status: "Received",
-      },
-    ],
-    quotations: [
-      {
-        id: "#SQ-118",
-        customer: "Rajesh Traders, Lucknow",
-        sku: "IND-FLNG-50",
-        units: 250,
-        grossValue: 90520.0,
-        discountPct: 8.0,
-        discountAmount: 6800.0,
-        netValue: 83720.0,
-        originCode: "WH-MRT-02",
-        status: "Awaiting Manager Sign-Off",
-      },
-      {
-        id: "#SQ-114",
-        customer: "Sharma Engineering, Jaipur",
-        sku: "IND-PIPE-100",
-        units: 120,
-        grossValue: 237000.0,
-        discountPct: 3.0,
-        discountAmount: 7110.0,
-        netValue: 229890.0,
-        originCode: "WH-GGN-01",
-        status: "Auto-Approved (In Stock)",
-      },
-      {
-        id: "#SQ-109",
-        customer: "Gupta Fasteners, Kanpur",
-        sku: "IND-VALVE-90",
-        units: 80,
-        grossValue: 19200.0,
-        discountPct: 4.0,
-        discountAmount: 768.0,
-        netValue: 18432.0,
-        originCode: "WH-NOI-03",
-        status: "Order Dispatched (#SO-901)",
-      },
-      {
-        id: "#SQ-105",
-        customer: "Sharma Engineering, Jaipur",
-        sku: "IND-SS-SHEET",
-        units: 40,
-        grossValue: 104000.0,
-        discountPct: 2.5,
-        discountAmount: 2600.0,
-        netValue: 101400.0,
-        originCode: "WH-GGN-01",
-        status: "Order Dispatched (#SO-898)",
-      },
-    ],
-    transportOrders: [
-      {
-        id: "#TO-210",
-        category: "Inter-Warehouse",
-        originCode: "WH-GGN-01",
-        destination: "WH-MRT-02 (Meerut)",
-        destinationCode: "WH-MRT-02",
-        sku: "IND-VALVE-90",
-        units: 400,
-        freight: 4500.0,
-        carrier: "Delhivery Freight",
-        status: "In Transit",
-      },
-      {
-        id: "#SO-904",
-        category: "Customer Consignment",
-        originCode: "WH-MRT-02",
-        destination: "Rajesh Traders, Lucknow",
-        destinationCode: "LUCKNOW-CUST",
-        sku: "IND-FLNG-50",
-        units: 600,
-        freight: 6200.0,
-        carrier: "BlueDart Cargo",
-        status: "Dispatched",
-      },
-      {
-        id: "#TO-215",
-        category: "Inter-Warehouse",
-        originCode: "WH-NOI-03",
-        destination: "WH-GGN-01 (Gurugram)",
-        destinationCode: "WH-GGN-01",
-        sku: "IND-CRS-200",
-        units: 50,
-        freight: 1800.0,
-        carrier: "Rivigo Freight",
-        status: "Pending Dispatch",
-      },
-      {
-        id: "#SO-910",
-        category: "Customer Consignment",
-        originCode: "WH-GGN-01",
-        destination: "Sharma Engineering, Jaipur",
-        destinationCode: "JAIPUR-CUST",
-        sku: "IND-PIPE-100",
-        units: 120,
-        freight: 8375.0,
-        carrier: "Delhivery Freight",
-        status: "Delivered",
-      },
-    ],
-    customers: [
-      {
-        id: "cust-1",
-        name: "Rajesh Traders",
-        city: "Lucknow, UP",
-        creditLimit: 500000.0,
-      },
-      {
-        id: "cust-2",
-        name: "Sharma Engineering",
-        city: "Jaipur, RJ",
-        creditLimit: 800000.0,
-      },
-      {
-        id: "cust-3",
-        name: "Gupta Fasteners Co",
-        city: "Kanpur, UP",
-        creditLimit: 350000.0,
-      },
-    ],
-  };
-
   document.addEventListener("DOMContentLoaded", () => {
     const db = window.FinLogixDB;
+    if (!db) return;
 
     const escapeHTML =
       window.escapeHTML ||
@@ -325,122 +40,31 @@
             );
           };
 
-    const facilityBar = document.getElementById("analytics-facility-bar");
     const skuTableBody = document.querySelector("#analytics-sku-table tbody");
     const skuDetailContainer = document.getElementById("analytics-sku-detail");
-    const vendorTableBody = document.querySelector(
+    const vendorRelTableBody = document.querySelector(
+      "#analytics-vendor-reliability-table tbody",
+    );
+    const vendorSpendTableBody = document.querySelector(
       "#analytics-vendor-table tbody",
     );
     const customerTableBody = document.querySelector(
       "#analytics-customer-table tbody",
     );
-    const whChartEl = document.getElementById("chart-warehouse-capital");
-    const carrierChartEl = document.getElementById("chart-carrier-spend");
+    const vendorChartEl = document.getElementById("chart-vendor-reliability");
+    const catChartEl = document.getElementById("chart-category-capital");
     const btnExportCsv = document.getElementById("btn-export-analytics");
 
-    if (!skuTableBody && !facilityBar) return;
+    let selectedProductId = null;
 
-    let selectedScope = "ALL";
-    let selectedSkuId = null;
-
-    function getScopedData() {
-      const dbFac = db && db.getFacilities ? db.getFacilities() : [];
-      const dbInv = db && db.getInventory ? db.getInventory() : [];
-      const dbPOs = db && db.getOrders ? db.getOrders() : [];
-      const dbQuotes = db && db.getQuotations ? db.getQuotations() : [];
-      const dbTOs = db && db.getTransportOrders ? db.getTransportOrders() : [];
-      const dbCust = db && db.getCustomers ? db.getCustomers() : [];
-
-      const facilities =
-        dbFac.length > 0 ? dbFac : DUMMY_ANALYTICS_DATA.facilities;
-      const allInv = dbInv.length > 0 ? dbInv : DUMMY_ANALYTICS_DATA.inventory;
-      const allPOs =
-        dbPOs.length > 0 ? dbPOs : DUMMY_ANALYTICS_DATA.purchaseOrders;
-      const allQuotes =
-        dbQuotes.length > 0 ? dbQuotes : DUMMY_ANALYTICS_DATA.quotations;
-      const allTOs =
-        dbTOs.length > 0 ? dbTOs : DUMMY_ANALYTICS_DATA.transportOrders;
-      const customers =
-        dbCust.length > 0 ? dbCust : DUMMY_ANALYTICS_DATA.customers;
-
-      const inv =
-        selectedScope === "ALL"
-          ? allInv
-          : allInv.filter((i) => i.facilityCode === selectedScope);
-      const pos =
-        selectedScope === "ALL"
-          ? allPOs
-          : allPOs.filter((p) => p.facility === selectedScope);
-      const quotes =
-        selectedScope === "ALL"
-          ? allQuotes
-          : allQuotes.filter((q) => q.originCode === selectedScope);
-      const tos =
-        selectedScope === "ALL"
-          ? allTOs
-          : allTOs.filter(
-              (t) =>
-                t.originCode === selectedScope ||
-                t.destinationCode === selectedScope,
-            );
-
-      return {
-        facilities,
-        allInv,
-        inv,
-        pos,
-        quotes,
-        tos,
-        customers,
-        allPOs,
-        allQuotes,
-        allTOs,
-      };
-    }
-
-    // --- 1. RENDER FACILITY FILTER BAR ---
-    function renderFacilityBar(facilities, allInv) {
-      if (!facilityBar) return;
-      const allBtn = `
-        <button type="button" class="option-btn ${selectedScope === "ALL" ? "active" : ""}" data-scope="ALL">
-          <span>All Facilities (Tenant-Wide)</span>
-          <span class="badge ${selectedScope === "ALL" ? "badge-success" : "badge-muted"}">${allInv.length} SKUs</span>
-        </button>
-      `;
-
-      const facBtns = facilities
-        .map((f) => {
-          const count = allInv.filter((i) => i.facilityCode === f.code).length;
-          const isActive = selectedScope === f.code;
-          return `
-            <button type="button" class="option-btn ${isActive ? "active" : ""}" data-scope="${escapeHTML(f.code)}">
-              <span>${escapeHTML(f.name)}</span>
-              <span class="badge ${isActive ? "badge-success" : "badge-muted"}">${escapeHTML(f.code)} (${count})</span>
-            </button>
-          `;
-        })
-        .join("");
-
-      facilityBar.innerHTML = allBtn + facBtns;
-
-      facilityBar.querySelectorAll(".option-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedScope = btn.getAttribute("data-scope") || "ALL";
-          selectedSkuId = null;
-          renderAnalyticsDashboard();
-        });
-      });
-    }
-
-    // --- 2. RENDER LIVE KPIs ---
-    function renderKPIs(inv, quotes, tos) {
-      const totalLanded = inv.reduce(
-        (sum, i) => sum + Number(i.available || 0) * Number(i.landedCost || 0),
+    // --- 1. RENDER LIVE RESILIENCE KPIs ---
+    function renderKPIs(products, salesOrders, vendors) {
+      const totalLanded = products.reduce(
+        (sum, p) => sum + Number(p.availableQty || 0) * Number(p.landedCost || 0),
         0,
       );
-      const totalCatalog = inv.reduce(
-        (sum, i) =>
-          sum + Number(i.available || 0) * Number(i.catalogPrice || 0),
+      const totalCatalog = products.reduce(
+        (sum, p) => sum + Number(p.availableQty || 0) * Number(p.sellingPrice || 0),
         0,
       );
       const embeddedProfit = Math.max(0, totalCatalog - totalLanded);
@@ -449,27 +73,18 @@
           ? ((totalCatalog - totalLanded) / totalCatalog) * 100
           : 0;
 
-      const activeQuotes = quotes.filter(
-        (q) => !String(q.status).includes("Rejected"),
+      const activeSales = salesOrders.filter(
+        (s) => s.status !== "CANCELLED" && s.status !== "REJECTED",
       );
-      const totalDiscountLeakage = activeQuotes.reduce((sum, q) => {
-        if (q.discountAmount !== undefined)
-          return sum + Number(q.discountAmount);
-        const gross = Number(q.grossValue || 0);
-        const pct = Number(q.discountPct || 0);
-        return sum + (gross * pct) / 100;
-      }, 0);
+      const totalDiscountLeakage = activeSales.reduce(
+        (sum, s) => sum + Number(s.discountAmount || 0),
+        0,
+      );
 
-      const totalSalesPipeline = activeQuotes.reduce(
-        (sum, q) => sum + Number(q.netValue || q.grossValue || 0),
-        0,
-      );
-      const totalFreight = tos.reduce(
-        (sum, t) => sum + Number(t.freight || 0),
-        0,
-      );
-      const freightRatioPct =
-        totalSalesPipeline > 0 ? (totalFreight / totalSalesPipeline) * 100 : 0;
+      const totalDamageLoss = vendors.reduce((sum, v) => {
+        const sc = db.getVendorScorecard(v.vendorId);
+        return sum + (sc ? Number(sc.totalDamageLoss || 0) : 0);
+      }, 0);
 
       const elCatVal = document.getElementById("an-kpi-catalog-val");
       const elLockedSub = document.getElementById("an-kpi-locked-sub");
@@ -477,8 +92,8 @@
       const elMarginSub = document.getElementById("an-kpi-margin-sub");
       const elDiscLeak = document.getElementById("an-kpi-discount-leak");
       const elDiscSub = document.getElementById("an-kpi-discount-sub");
-      const elFrtRatio = document.getElementById("an-kpi-freight-ratio");
-      const elFrtSub = document.getElementById("an-kpi-freight-sub");
+      const elDamageLoss = document.getElementById("an-kpi-damage-loss");
+      const elDamageSub = document.getElementById("an-kpi-damage-sub");
 
       if (elCatVal) elCatVal.textContent = formatINR(totalCatalog, false);
       if (elLockedSub)
@@ -490,123 +105,170 @@
       if (elDiscLeak)
         elDiscLeak.textContent = formatINR(totalDiscountLeakage, false);
       if (elDiscSub)
-        elDiscSub.textContent = `Across ${activeQuotes.length} Quote(s) in Scope`;
-      if (elFrtRatio) elFrtRatio.textContent = `${freightRatioPct.toFixed(1)}%`;
-      if (elFrtSub)
-        elFrtSub.textContent = `Total 3PL Bill: ${formatINR(totalFreight, false)}`;
+        elDiscSub.textContent = `Across ${activeSales.length} Commercial Orders`;
+      if (elDamageLoss)
+        elDamageLoss.textContent = formatINR(totalDamageLoss, false);
+      if (elDamageSub)
+        elDamageSub.textContent = `Cumulative Transit & Defect Loss`;
     }
 
-    // --- 3. RENDER VISUAL BAR CHARTS ---
-    function renderCharts(facilities, allInv, tos) {
-      if (whChartEl) {
-        const facTotals = facilities.map((f) => {
-          const items = allInv.filter((i) => i.facilityCode === f.code);
-          const locked = items.reduce(
-            (s, i) => s + Number(i.available || 0) * Number(i.landedCost || 0),
-            0,
-          );
-          return { code: f.code, name: f.name, locked };
+    // --- 2. RENDER CHARTS ---
+    function renderCharts(vendors, products) {
+      if (vendorChartEl) {
+        const vendorScores = vendors.map((v) => {
+          const sc = db.getVendorScorecard(v.vendorId);
+          const legalName = v.legalName || v.vendorName || "Supplier";
+          return {
+            name: legalName.replace(" Co.", "").replace(" Ltd", "").replace(" Traders", ""),
+            onTime: sc ? sc.onTimeRatePct : 0.0,
+            defect: sc ? sc.defectRatePct : 0.0,
+            status: sc ? sc.reliabilityStatus : "NEW_VENDOR",
+            deliveredOrders: sc ? sc.deliveredOrders : 0,
+          };
         });
-        const maxLocked = Math.max(1, ...facTotals.map((f) => f.locked));
 
-        whChartEl.innerHTML = facTotals
-          .map((f, idx) => {
-            const widthPct = Math.min(
-              100,
-              Math.max(6, Math.round((f.locked / maxLocked) * 100)),
-            );
-            const isSelected =
-              selectedScope === "ALL" || selectedScope === f.code;
-            const barClass =
-              idx === 0
-                ? "bar-fill"
-                : idx === 1
-                  ? "bar-fill-accent"
-                  : "bar-fill-warn";
+        vendorChartEl.innerHTML = vendorScores
+          .map((v) => {
+            const isNew = v.deliveredOrders === 0 || v.status === "NEW_VENDOR";
+            const isHighRisk = v.status === "HIGH_RISK";
+            const widthPct = isNew ? 10 : Math.min(100, Math.max(15, Math.round(v.onTime)));
+            const barClass = isNew ? "bar-fill-muted" : isHighRisk ? "bar-fill-warn" : "bar-fill";
+            const valLabel = isNew
+              ? "New Vendor (0 Orders)"
+              : `${v.onTime.toFixed(1)}% On-Time (${v.defect.toFixed(1)}% Defect)`;
+
             return `
-              <div class="bar-item" style="${!isSelected ? "opacity:0.45;" : ""}">
-                <span class="bar-label" title="${escapeHTML(f.name)}">${escapeHTML(f.code)}</span>
+              <div class="bar-item">
+                <span class="bar-label" title="${escapeHTML(v.name)}">${escapeHTML(v.name)}</span>
                 <div class="bar-track">
-                  <div class="bar-fill ${barClass}" style="width: ${f.locked === 0 ? 0 : widthPct}%;"></div>
+                  <div class="${barClass}" style="width: ${widthPct}%;"></div>
                 </div>
-                <span class="bar-val">${formatINR(f.locked, false)}</span>
+                <span class="bar-val">${valLabel}</span>
               </div>
             `;
           })
           .join("");
       }
 
-      if (carrierChartEl) {
-        const carrierMap = {};
-        tos.forEach((t) => {
-          const c = t.carrier || "Delhivery Freight";
-          carrierMap[c] = (carrierMap[c] || 0) + Number(t.freight || 0);
+      if (catChartEl) {
+        const catMap = {};
+        products.forEach((p) => {
+          const cat = p.sportCategory || p.category || "General";
+          catMap[cat] =
+            (catMap[cat] || 0) +
+            Number(p.availableQty || 0) * Number(p.landedCost || 0);
         });
-        const entries = Object.entries(carrierMap).sort((a, b) => b[1] - a[1]);
-        if (entries.length === 0) {
-          carrierChartEl.innerHTML = `<p style="color:#64748b;font-size:13px;">No transport dispatches recorded for this facility scope.</p>`;
-        } else {
-          const maxSpend = Math.max(1, ...entries.map(([, val]) => val));
-          carrierChartEl.innerHTML = entries
-            .map(([carrier, spend], idx) => {
-              const pct = Math.min(
-                100,
-                Math.max(8, Math.round((spend / maxSpend) * 100)),
-              );
-              const fillClass =
-                idx === 0
-                  ? "bar-fill"
-                  : idx === 1
-                    ? "bar-fill-accent"
-                    : "bar-fill-warn";
-              return `
-                <div class="bar-item">
-                  <span class="bar-label">${escapeHTML(carrier.split(" ")[0])}</span>
-                  <div class="bar-track">
-                    <div class="bar-fill ${fillClass}" style="width: ${pct}%;"></div>
-                  </div>
-                  <span class="bar-val">${formatINR(spend, false)}</span>
+
+        const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+        const maxVal = Math.max(1, ...entries.map(([, val]) => val));
+        const colors = ["bar-fill", "bar-fill-accent", "bar-fill-warn", "bar-fill"];
+
+        catChartEl.innerHTML = entries
+          .map(([category, value], idx) => {
+            const pct = Math.min(
+              100,
+              Math.max(12, Math.round((value / maxVal) * 100)),
+            );
+            return `
+              <div class="bar-item">
+                <span class="bar-label">${escapeHTML(category)}</span>
+                <div class="bar-track">
+                  <div class="${colors[idx % colors.length]}" style="width: ${pct}%;"></div>
                 </div>
-              `;
-            })
-            .join("");
-        }
+                <span class="bar-val">${formatINR(value, false)}</span>
+              </div>
+            `;
+          })
+          .join("");
       }
     }
 
-    // --- 4. RENDER CLICKABLE SKU MATRIX & SINGLE DYNAMIC DRILL-DOWN ---
-    function renderSkuTableAndDetail(inv, allPOs, allQuotes, allTOs) {
-      if (!skuTableBody) return;
+    // --- 3. RENDER VENDOR RELIABILITY LEADERBOARD ---
+    function renderVendorReliabilityTable(vendors) {
+      if (!vendorRelTableBody) return;
 
-      if (inv.length === 0) {
-        skuTableBody.innerHTML = `
-          <tr>
-            <td colspan="9" style="text-align:center;padding:24px;color:#64748b;font-weight:600;">
-              No inventory SKUs recorded in this warehouse scope yet.
-            </td>
-          </tr>
-        `;
-        if (skuDetailContainer) skuDetailContainer.style.display = "none";
-        return;
-      }
+      const rows = vendors.map((v) => {
+        const sc = db.getVendorScorecard(v.vendorId);
+        const costMultiplier = sc && sc.defectRatePct < 100
+          ? 1 / (1 - sc.defectRatePct / 100)
+          : 1.0;
+        return {
+          vendor: v,
+          scorecard: sc,
+          costMultiplier,
+        };
+      });
 
-      skuTableBody.innerHTML = inv
-        .map((item) => {
-          const landed = Number(item.landedCost || 0);
-          const catalog = Number(item.catalogPrice || 0);
-          const unitMarginPct =
-            catalog > 0 ? ((catalog - landed) / catalog) * 100 : 0;
-          const lockedCap = Number(item.available || 0) * landed;
-          const isSelected = selectedSkuId === item.id;
+      // Sort: RELIABLE first, NEW_VENDOR, HIGH_RISK last
+      rows.sort((a, b) => {
+        const rank = (status) => (status === "RELIABLE" ? 1 : status === "NEW_VENDOR" ? 2 : 3);
+        const diff = rank(a.scorecard?.reliabilityStatus) - rank(b.scorecard?.reliabilityStatus);
+        if (diff !== 0) return diff;
+        return (b.scorecard?.onTimeRatePct || 0) - (a.scorecard?.onTimeRatePct || 0);
+      });
+
+      vendorRelTableBody.innerHTML = rows
+        .map(({ vendor, scorecard, costMultiplier }) => {
+          const isHighRisk = scorecard?.reliabilityStatus === "HIGH_RISK";
+          const isNewVendor = scorecard?.reliabilityStatus === "NEW_VENDOR" || (scorecard?.deliveredOrders || 0) === 0;
+
+          const statusBadge = isHighRisk
+            ? '<span class="badge badge-danger">HIGH_RISK</span>'
+            : isNewVendor
+              ? '<span class="badge badge-muted">NEW_VENDOR</span>'
+              : '<span class="badge badge-success">RELIABLE</span>';
+
+          const onTimeDisplay = isNewVendor
+            ? "—"
+            : `<span class="badge ${scorecard && scorecard.onTimeRatePct >= 90 ? "badge-success" : "badge-warn"}">${scorecard.onTimeRatePct.toFixed(1)}%</span>`;
+
+          const defectDisplay = isNewVendor
+            ? "—"
+            : `<span class="badge ${scorecard && scorecard.defectRatePct <= 5 ? "badge-success" : "badge-danger"}">${scorecard.defectRatePct.toFixed(1)}%</span>`;
+
+          const costDisplay = isNewVendor
+            ? '<span class="badge badge-muted">1.000x Baseline</span>'
+            : `<span class="badge ${costMultiplier > 1.1 ? "badge-danger" : "badge-muted"}">${costMultiplier.toFixed(3)}x Usable Cost</span>`;
 
           return `
-            <tr class="clickable-row" data-sku-id="${escapeHTML(item.id)}" style="${isSelected ? "background:#ecfdf5;outline:2px solid #059669;" : ""}">
-              <td><strong>${escapeHTML(item.sku)}</strong></td>
-              <td>${escapeHTML(item.description)}</td>
-              <td><span class="badge badge-muted">${escapeHTML(item.facilityCode)}</span></td>
-              <td><strong>${item.available} units</strong></td>
+            <tr>
+              <td>
+                <strong>${escapeHTML(vendor.legalName || vendor.vendorName)}</strong>
+                <div style="font-size:11px;color:#64748b;">${escapeHTML(vendor.contactPerson || "")} &bull; ${escapeHTML(vendor.phone || "")}</div>
+              </td>
+              <td><strong>${scorecard ? scorecard.deliveredOrders : 0} Orders</strong></td>
+              <td>${onTimeDisplay}</td>
+              <td>${defectDisplay}</td>
+              <td><strong>${formatINR(scorecard ? scorecard.totalDamageLoss : 0, false)}</strong></td>
+              <td>${costDisplay}</td>
+              <td>${statusBadge}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // --- 4. RENDER SKU PROFITABILITY MATRIX & SINGLE DYNAMIC DRILL-DOWN ---
+    function renderSkuTableAndDetail(products, purchaseOrders, goodsReceipts, salesOrders) {
+      if (!skuTableBody) return;
+
+      skuTableBody.innerHTML = products
+        .map((p) => {
+          const landed = Number(p.landedCost || 0);
+          const selling = Number(p.sellingPrice || 0);
+          const unitMarginPct =
+            selling > 0 ? ((selling - landed) / selling) * 100 : 0;
+          const lockedCap = Number(p.availableQty || 0) * landed;
+          const isSelected = selectedProductId === p.productId;
+
+          return `
+            <tr class="clickable-row" data-product-id="${escapeHTML(p.productId)}" style="${isSelected ? "background:#ecfdf5;outline:2px solid #059669;" : ""}">
+              <td><strong>${escapeHTML(p.skuCode || p.sku)}</strong></td>
+              <td>${escapeHTML(p.productName)}</td>
+              <td><span class="badge badge-muted">${escapeHTML(p.sportCategory || p.category)}</span></td>
+              <td><strong>${p.availableQty} units</strong></td>
               <td>${formatINR(landed)}</td>
-              <td>${formatINR(catalog)}</td>
+              <td>${formatINR(selling)}</td>
               <td>
                 <span class="badge ${unitMarginPct >= 40 ? "badge-success" : unitMarginPct >= 20 ? "badge-warn" : "badge-danger"}">
                   ${unitMarginPct.toFixed(1)}%
@@ -625,143 +287,125 @@
 
       skuTableBody.querySelectorAll("tr.clickable-row").forEach((row) => {
         row.addEventListener("click", () => {
-          const id = row.getAttribute("data-sku-id");
-          selectedSkuId = selectedSkuId === id ? null : id;
-          renderSkuTableAndDetail(inv, allPOs, allQuotes, allTOs);
+          const pid = row.getAttribute("data-product-id");
+          selectedProductId = selectedProductId === pid ? null : pid;
+          renderSkuTableAndDetail(products, purchaseOrders, goodsReceipts, salesOrders);
         });
       });
 
       if (!skuDetailContainer) return;
-      if (!selectedSkuId) {
+      if (!selectedProductId) {
         skuDetailContainer.style.display = "none";
         skuDetailContainer.innerHTML = "";
         return;
       }
 
-      const activeItem = inv.find((i) => i.id === selectedSkuId);
-      if (!activeItem) {
+      const activeProduct = products.find((p) => p.productId === selectedProductId);
+      if (!activeProduct) {
         skuDetailContainer.style.display = "none";
         return;
       }
 
-      // Guarantee dummy trace records even if an SKU has no historical orders yet
-      let relatedPOs = allPOs.filter((p) => p.material === activeItem.sku);
-      if (relatedPOs.length === 0) {
-        relatedPOs = [
-          {
-            id: "#PO-384",
-            vendor: "Patel Industrial Supplies",
-            material: activeItem.sku,
-            units: 500,
-            total: 500 * Number(activeItem.landedCost || 100),
-            status: "Received",
-          },
-        ];
-      }
+      // Filter linked Purchase Orders
+      const relatedPOs = purchaseOrders.filter(
+        (po) =>
+          po.items &&
+          po.items.some(
+            (it) => it.productId === activeProduct.productId,
+          ),
+      );
 
-      let relatedQuotes = allQuotes.filter((q) => q.sku === activeItem.sku);
-      let relatedTOs = allTOs.filter((t) => t.sku === activeItem.sku);
-      if (relatedQuotes.length === 0 && relatedTOs.length === 0) {
-        relatedQuotes = [
-          {
-            id: "#SQ-102",
-            customer: "Rajesh Traders, Lucknow",
-            sku: activeItem.sku,
-            units: 150,
-            netValue: 150 * Number(activeItem.catalogPrice || 150) * 0.96,
-            discountPct: 4.0,
-            status: "Auto-Approved (In Stock)",
-          },
-        ];
-        relatedTOs = [
-          {
-            id: "#TO-198",
-            originCode: activeItem.facilityCode,
-            destination: "Lucknow Regional Hub",
-            sku: activeItem.sku,
-            units: 150,
-            freight: 3400,
-            status: "Delivered",
-          },
-        ];
-      }
+      // Filter linked Goods Receipts
+      const relatedPOIds = relatedPOs.map((po) => po.poId);
+      const relatedGRNs = goodsReceipts.filter((grn) => relatedPOIds.includes(grn.poId));
+
+      // Filter linked Sales Orders
+      const relatedSOs = salesOrders.filter(
+        (so) =>
+          so.items &&
+          so.items.some(
+            (it) => it.productId === activeProduct.productId,
+          ),
+      );
 
       const unitProfit =
-        Number(activeItem.catalogPrice || 0) -
-        Number(activeItem.landedCost || 0);
+        Number(activeProduct.sellingPrice || 0) -
+        Number(activeProduct.landedCost || 0);
       const totalPotentialProfit =
-        unitProfit * Number(activeItem.available || 0);
+        unitProfit * Number(activeProduct.availableQty || 0);
 
       skuDetailContainer.style.display = "block";
       skuDetailContainer.innerHTML = `
-        <div class="card" style="border-left: 5px solid var(--primary);">
+        <div class="card" style="border-left: 5px solid #059669;">
           <div class="card-header">
             <div>
-              <span class="card-title">Cross-Module Traceability &bull; ${escapeHTML(activeItem.sku)} (${escapeHTML(activeItem.description)})</span>
-              <span class="badge badge-success" style="margin-left:8px;">${escapeHTML(activeItem.facilityCode)}</span>
+              <span class="card-title">Cross-Module SKU Traceability &bull; ${escapeHTML(activeProduct.skuCode || activeProduct.sku)} (${escapeHTML(activeProduct.productName)})</span>
+              <span class="badge badge-success" style="margin-left:8px;">${escapeHTML(activeProduct.sportCategory || activeProduct.category)}</span>
             </div>
-            <span class="badge badge-muted">Unit Profit: ${formatINR(unitProfit)}/unit | Total Unrealized Profit: ${formatINR(totalPotentialProfit, false)}</span>
+            <span class="badge badge-muted">Unit Margin: ${formatINR(unitProfit)}/unit | Unrealized Godown Profit: ${formatINR(totalPotentialProfit, false)}</span>
           </div>
 
           <div class="grid-2" style="margin-bottom:0;">
+            <!-- Left: Linked Procurement & Inbound GRNs -->
             <div>
-              <h4 style="margin-bottom:8px;">Linked Purchase Orders (${relatedPOs.length})</h4>
+              <h4 style="margin-bottom:8px;">Procurement &amp; Goods Receipts (${relatedPOs.length} POs, ${relatedGRNs.length} GRNs)</h4>
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>PO #</th><th>Supplier</th><th>Qty</th><th>Total</th><th>Status</th></tr>
+                    <tr><th>Ref #</th><th>Vendor / Source</th><th>Qty</th><th>Damaged</th><th>Status</th></tr>
                   </thead>
                   <tbody>
-                    ${relatedPOs
-                      .map(
-                        (p) => `
+                    ${relatedPOs.length > 0 ? relatedPOs.map((po) => {
+                      const item = po.items.find((it) => it.productId === activeProduct.productId);
+                      const vendor = db.getVendor(po.vendorId);
+                      const vendorName = vendor ? vendor.legalName : (po.vendorName || "Supplier");
+                      return `
                         <tr>
-                          <td><strong>${escapeHTML(p.id)}</strong></td>
-                          <td>${escapeHTML(p.vendor)}</td>
-                          <td>${p.units} units</td>
-                          <td><strong>${formatINR(p.total, false)}</strong></td>
-                          <td><span class="badge badge-success">${escapeHTML(p.status)}</span></td>
+                          <td><strong>${escapeHTML(po.poNumber || po.poId)}</strong></td>
+                          <td>${escapeHTML(vendorName)}</td>
+                          <td>${item ? (item.orderedQty || item.quantity) : "—"} units</td>
+                          <td>—</td>
+                          <td><span class="badge badge-success">${escapeHTML(po.status)}</span></td>
                         </tr>
-                      `,
-                      )
-                      .join("")}
+                      `;
+                    }).join("") : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No direct POs recorded.</td></tr>`}
+                    ${relatedGRNs.map((grn) => `
+                      <tr style="background:#fef2f2;">
+                        <td><strong>${escapeHTML(grn.receiptRefNumber)}</strong></td>
+                        <td>Goods Receipt (GRN)</td>
+                        <td>${grn.items?.[0]?.receivedQty || 0} rcvd</td>
+                        <td><strong style="color:#dc2626;">${grn.items?.[0]?.damagedQty || 0} dmg</strong></td>
+                        <td><span class="badge badge-danger">${escapeHTML(grn.items?.[0]?.issueTag || "RECEIPT")}</span></td>
+                      </tr>
+                    `).join("")}
                   </tbody>
                 </table>
               </div>
             </div>
 
+            <!-- Right: Linked Sales Orders & Dispatches -->
             <div>
-              <h4 style="margin-bottom:8px;">Linked Sales Quotes &amp; Dispatches (${relatedQuotes.length + relatedTOs.length})</h4>
+              <h4 style="margin-bottom:8px;">Commercial Sales &amp; Fulfillments (${relatedSOs.length} Orders)</h4>
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>Ref #</th><th>Counterparty / Route</th><th>Units</th><th>Value / Freight</th><th>Status</th></tr>
+                    <tr><th>SO #</th><th>Customer Account</th><th>Units</th><th>Delivery Mode</th><th>Status</th></tr>
                   </thead>
                   <tbody>
-                    ${[
-                      ...relatedQuotes.map(
-                        (q) => `
+                    ${relatedSOs.length > 0 ? relatedSOs.map((so) => {
+                      const item = so.items.find((it) => it.productId === activeProduct.productId);
+                      const customer = db.getCustomer(so.customerId);
+                      const customerName = customer ? customer.companyName : (so.customerName || "Customer");
+                      return `
                         <tr>
-                          <td><strong>${escapeHTML(q.id)}</strong></td>
-                          <td>${escapeHTML(q.customer)}</td>
-                          <td>${q.units} units</td>
-                          <td><strong>${formatINR(q.netValue || q.grossValue, false)}</strong> (${q.discountPct}% Disc)</td>
-                          <td><span class="badge badge-success">${escapeHTML(q.status)}</span></td>
+                          <td><strong>${escapeHTML(so.orderNumber || so.orderId)}</strong></td>
+                          <td>${escapeHTML(customerName)}</td>
+                          <td>${item ? item.quantity : "—"} units</td>
+                          <td>${so.deliveryMode === "LOCAL_DELIVERY" ? "Local Delivery" : "Shop Pickup"}</td>
+                          <td><span class="badge badge-success">${escapeHTML(so.status)}</span></td>
                         </tr>
-                      `,
-                      ),
-                      ...relatedTOs.map(
-                        (t) => `
-                        <tr>
-                          <td><strong>${escapeHTML(t.id)}</strong></td>
-                          <td>${escapeHTML(t.originCode)} &rarr; ${escapeHTML(t.destination)}</td>
-                          <td>${t.units} units</td>
-                          <td>Freight: <strong>${formatINR(t.freight, false)}</strong></td>
-                          <td><span class="badge badge-warn">${escapeHTML(t.status)}</span></td>
-                        </tr>
-                      `,
-                      ),
-                    ].join("")}
+                      `;
+                    }).join("") : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No commercial sales orders yet.</td></tr>`}
                   </tbody>
                 </table>
               </div>
@@ -772,31 +416,34 @@
     }
 
     // --- 5. RENDER VENDOR SPEND & CUSTOMER CREDIT TABLES ---
-    function renderBottomTables(pos, quotes, customers) {
-      if (vendorTableBody) {
-        const activePOs = pos.filter(
-          (p) => p.status !== "Cancelled" && p.status !== "Rejected",
+    function renderBottomTables(purchaseOrders, salesOrders, customers) {
+      if (vendorSpendTableBody) {
+        const activePOs = purchaseOrders.filter(
+          (p) => p.status !== "CANCELLED" && p.status !== "REJECTED",
         );
         const totalPoSpend = activePOs.reduce(
-          (s, p) => s + Number(p.total || 0),
+          (s, p) => s + Number(p.totalAmount || 0),
           0,
         );
         const vendorMap = {};
 
         activePOs.forEach((p) => {
-          if (!vendorMap[p.vendor]) {
-            vendorMap[p.vendor] = { count: 0, total: 0 };
+          const vendor = db.getVendor(p.vendorId);
+          const vName = vendor ? vendor.legalName : (p.vendorName || "Supplier");
+          if (!vendorMap[vName]) {
+            vendorMap[vName] = { count: 0, total: 0 };
           }
-          vendorMap[p.vendor].count += 1;
-          vendorMap[p.vendor].total += Number(p.total || 0);
+          vendorMap[vName].count += 1;
+          vendorMap[vName].total += Number(p.totalAmount || 0);
         });
 
         const rows = Object.entries(vendorMap).sort(
           (a, b) => b[1].total - a[1].total,
         );
-        vendorTableBody.innerHTML =
+
+        vendorSpendTableBody.innerHTML =
           rows.length === 0
-            ? `<tr><td colspan="4" style="text-align:center;color:#64748b;">No active Purchase Orders in this warehouse scope.</td></tr>`
+            ? `<tr><td colspan="4" style="text-align:center;color:#64748b;">No active Purchase Orders.</td></tr>`
             : rows
                 .map(([vendorName, stats]) => {
                   const sharePct =
@@ -816,27 +463,36 @@
       if (customerTableBody) {
         customerTableBody.innerHTML = customers
           .map((c) => {
-            const custQuotes = quotes.filter(
-              (q) =>
-                q.customer.startsWith(c.name) &&
-                !String(q.status).includes("Rejected"),
+            const custSales = salesOrders.filter(
+              (s) => s.customerId === c.customerId && s.status !== "CANCELLED",
             );
-            const exposure = custQuotes.reduce(
-              (s, q) => s + Number(q.netValue || q.grossValue || 0),
+            const exposure = custSales.reduce(
+              (sum, s) => sum + Number(s.netPayable || s.materialSubtotal || s.subtotal || 0),
               0,
             );
-            const limit = Number(c.creditLimit || 500000);
-            const utilPct = limit > 0 ? (exposure / limit) * 100 : 0;
+            const limit = Number(c.creditLimit || 0);
+            const isWalkIn = c.customerType === "WALK_IN";
+            const utilPct = !isWalkIn && limit > 0 ? (exposure / limit) * 100 : 0;
 
             return `
               <tr>
-                <td><strong>${escapeHTML(c.name)}</strong><div style="font-size:11px;color:#64748b;">${escapeHTML(c.city)}</div></td>
-                <td><strong>${formatINR(exposure, false)}</strong></td>
-                <td>${formatINR(limit, false)}</td>
                 <td>
-                  <span class="badge ${utilPct > 80 ? "badge-danger" : utilPct > 40 ? "badge-warn" : "badge-success"}">
-                    ${utilPct.toFixed(1)}% Used
+                  <strong>${escapeHTML(c.companyName || c.customerName)}</strong>
+                  <div style="font-size:11px;color:#64748b;">${escapeHTML(c.phone || c.email || "")}</div>
+                </td>
+                <td>
+                  <span class="badge ${isWalkIn ? "badge-muted" : "badge-primary"}">
+                    ${isWalkIn ? "Walk-In Cash" : "B2B Registered"}
                   </span>
+                </td>
+                <td><strong>${formatINR(exposure, false)}</strong></td>
+                <td>${isWalkIn ? "N/A (Cash)" : formatINR(limit, false)}</td>
+                <td>
+                  ${isWalkIn ? '<span class="badge badge-success">Cash Settlement</span>' : `
+                    <span class="badge ${utilPct > 80 ? "badge-danger" : utilPct > 50 ? "badge-warn" : "badge-success"}">
+                      ${utilPct.toFixed(1)}% Used
+                    </span>
+                  `}
                 </td>
               </tr>
             `;
@@ -846,23 +502,18 @@
     }
 
     function renderAnalyticsDashboard() {
-      const {
-        facilities,
-        allInv,
-        inv,
-        pos,
-        quotes,
-        tos,
-        customers,
-        allPOs,
-        allQuotes,
-        allTOs,
-      } = getScopedData();
-      renderFacilityBar(facilities, allInv);
-      renderKPIs(inv, quotes, tos);
-      renderCharts(facilities, allInv, tos);
-      renderSkuTableAndDetail(inv, allPOs, allQuotes, allTOs);
-      renderBottomTables(pos, quotes, customers);
+      const products = db.getProducts();
+      const vendors = db.getVendors();
+      const purchaseOrders = db.getOrders();
+      const goodsReceipts = db.getGoodsReceipts();
+      const salesOrders = db.getSalesOrders();
+      const customers = db.getCustomers();
+
+      renderKPIs(products, salesOrders, vendors);
+      renderCharts(vendors, products);
+      renderVendorReliabilityTable(vendors);
+      renderSkuTableAndDetail(products, purchaseOrders, goodsReceipts, salesOrders);
+      renderBottomTables(purchaseOrders, salesOrders, customers);
     }
 
     renderAnalyticsDashboard();
@@ -870,11 +521,11 @@
     // --- 6. EXPORT EXECUTIVE CSV REPORT ---
     if (btnExportCsv) {
       btnExportCsv.addEventListener("click", () => {
-        const { inv } = getScopedData();
+        const products = db.getProducts();
         const headers = [
           "SKU",
-          "Description",
-          "Facility",
+          "Product Description",
+          "Sport Category",
           "Available Units",
           "Landed Cost (INR)",
           "Catalog Price (INR)",
@@ -883,22 +534,22 @@
         ];
         const csvRows = [headers.join(",")];
 
-        inv.forEach((i) => {
-          const landed = Number(i.landedCost || 0);
-          const catalog = Number(i.catalogPrice || 0);
+        products.forEach((p) => {
+          const landed = Number(p.landedCost || 0);
+          const selling = Number(p.sellingPrice || 0);
           const marginPct =
-            catalog > 0
-              ? (((catalog - landed) / catalog) * 100).toFixed(1)
+            selling > 0
+              ? (((selling - landed) / selling) * 100).toFixed(1)
               : "0.0";
-          const locked = Number(i.available || 0) * landed;
+          const locked = Number(p.availableQty || 0) * landed;
           csvRows.push(
             [
-              `"${i.sku}"`,
-              `"${i.description}"`,
-              `"${i.facilityCode}"`,
-              i.available,
+              `"${p.skuCode || p.sku}"`,
+              `"${p.productName}"`,
+              `"${p.sportCategory || p.category}"`,
+              p.availableQty,
               landed,
-              catalog,
+              selling,
               marginPct,
               locked,
             ].join(","),
@@ -911,7 +562,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `FinLogix_Analytics_${selectedScope}_FY2026-27.csv`;
+        a.download = `FinLogix_Executive_Analytics_VictorySports_FY2026-27.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -919,7 +570,7 @@
 
         if (window.showToast) {
           window.showToast(
-            `Exported Executive Analytics CSV (${selectedScope})!`,
+            "Exported Executive Analytics CSV for Victory Sports Emporium!",
             "success",
           );
         }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinLogix — Finance &amp; Accounting</title>
+    <title>FinLogix — Finance &amp; Financial Governance</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
   </head>
   <body>
@@ -19,6 +19,12 @@
           <a href="../dashboard/index.html" class="nav-link"
             ><span>Dashboard</span
             ><span class="nav-level-pill">Overview</span></a
+          >
+        </li>
+        <li>
+          <a href="../analytics/index.html" class="nav-link"
+            ><span>Analytics</span
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
@@ -38,11 +44,6 @@
           >
         </li>
         <li>
-          <a href="../logistics/index.html" class="nav-link"
-            ><span>Logistics</span><span class="nav-level-pill">L3</span></a
-          >
-        </li>
-        <li>
           <a href="../sales/index.html" class="nav-link"
             ><span>Sales</span><span class="nav-level-pill">L3</span></a
           >
@@ -50,17 +51,17 @@
         <li>
           <a href="../approvals/index.html" class="nav-link"
             ><span>Approvals</span
-            ><span class="nav-level-pill">L0 / L1 / L2</span></a
+            ><span class="nav-level-pill">L1 / L2</span></a
           >
         </li>
         <li>
           <a href="../access/index.html" class="nav-link"
-            ><span>Access</span><span class="nav-level-pill">L0 / L1</span></a
+            ><span>Access</span><span class="nav-level-pill">L1</span></a
           >
         </li>
       </ul>
       <div class="sidebar-footer">
-        <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+        <div>Victory Sports Emporium &bull; FY 2026-27</div>
         <button
           id="btn-reset-db"
           class="btn btn-secondary btn-sm"
@@ -76,13 +77,13 @@
       <!-- Fixed Topbar -->
       <header class="topbar">
         <div class="pov-indicator">
-          Active Perspective: Business Owner / Management
+          Active Perspective: Shop Owner / Management
         </div>
         <div style="display: flex; align-items: center; gap: 12px">
           <a href="../dashboard/index.html#alerts" style="text-decoration: none"
-            ><span class="badge badge-danger">3 Active Alerts</span></a
+            ><span class="badge badge-danger">Active Alerts</span></a
           >
-          <span>Ramesh Logistics Pvt Ltd</span>
+          <span>Victory Sports Emporium</span>
         </div>
       </header>
 
@@ -90,9 +91,9 @@
         <!-- Page Header -->
         <div class="page-header">
           <div>
-            <h1 class="page-title">Finance &amp; Accounting</h1>
+            <h1 class="page-title">Finance &amp; Financial Governance</h1>
             <div class="rbac-bar">
-              <span class="rbac-badge">Business Owner</span>
+              <span class="rbac-badge">Shop Owner</span>
               <span class="rbac-badge">Accountant</span>
             </div>
           </div>
@@ -101,31 +102,31 @@
         <!-- Financial Resilience KPI Metrics -->
         <div class="kpi-grid">
           <div class="card">
-            <span class="kpi-label">Available Capital</span>
-            <span class="kpi-value">₹48,50,000</span>
-            <span class="kpi-sub">↑ 3.2% vs Previous Quarter</span>
+            <span class="kpi-label">Available Cash Capital</span>
+            <span class="kpi-value" id="fin-kpi-capital">₹25,00,000</span>
+            <span class="kpi-sub">Operating Cash Reserves</span>
           </div>
           <div class="card">
-            <span class="kpi-label">Locked Inventory</span>
-            <span class="kpi-value">₹19,20,000</span>
-            <span class="kpi-sub">Spread across 3 Warehouses</span>
+            <span class="kpi-label">Locked Godown Inventory</span>
+            <span class="kpi-value" id="fin-kpi-inventory">₹2,84,300</span>
+            <span class="kpi-sub">Landed Cost Basis &bull; Godown</span>
           </div>
           <div class="card">
-            <span class="kpi-label">Net Margin</span>
-            <span class="kpi-value">18.4%</span>
-            <span class="kpi-sub">Target: ≥ 15.0%</span>
+            <span class="kpi-label">Average Catalog Margin</span>
+            <span class="kpi-value" id="fin-kpi-margin">24.8%</span>
+            <span class="kpi-sub" id="fin-kpi-margin-sub">Store Policy Target: ≥ 15.0%</span>
           </div>
           <div class="card">
-            <span class="kpi-label">Price Alerts</span>
-            <span class="kpi-value">1 Critical</span>
+            <span class="kpi-label">Active Price Alerts</span>
+            <span class="kpi-value" id="fin-kpi-alerts">0 Active</span>
             <span class="kpi-sub"
-              ><span class="badge badge-danger">Immediate Review</span></span
+              ><span class="badge badge-danger" id="fin-kpi-alert-badge">Immediate Review</span></span
             >
           </div>
         </div>
 
-        <!-- Margin Protection & Price Spike Simulation Engine -->
-        <div class="alert-box alert-danger">
+        <!-- Price Spike Alert & Margin Protection Card -->
+        <div class="alert-box alert-danger" id="finance-price-spike-card" style="margin-top: 18px;">
           <div
             style="
               display: flex;
@@ -134,17 +135,11 @@
               margin-bottom: 8px;
             "
           >
-            <strong>⚠ Price Spike Alert &bull; Bharat Steel Corp</strong>
-            <span class="badge badge-danger">Threshold Exceeded</span>
+            <strong id="price-spike-title">⚠ Supplier Price Spike Alert &bull; SPT-BAT-KW01</strong>
+            <span class="badge badge-danger" id="price-spike-badge">Spike &gt; 10.0%</span>
           </div>
-          <p style="margin-bottom: 12px">
-            Vendor <strong>Bharat Steel Corp</strong> submitted a quote of
-            <strong>₹1,420/unit</strong> for Cold Rolled Steel Coil (SKU:
-            IND-CRS-200). Baseline procurement cost is
-            <strong>₹1,240/unit</strong>. This
-            <strong>+14.5% cost increase</strong> breaches your tenant
-            price-tolerance limit of 10.0%, depressing projected product margin
-            from 18.0% to 8.9%.
+          <p id="price-spike-desc" style="margin-bottom: 12px; line-height: 1.5;">
+            Vendor quotation for <strong>Grade-A Kashmir Willow Cricket Bat</strong> was quoted at <strong>₹1,700.00</strong> vs. baseline landed cost of <strong>₹1,450.00</strong> (+17.2% surge). This exceeds your store policy threshold of 10.0%, depressing projected product margin from 27.5% down to 15.0%.
           </p>
 
           <!-- Simulation Table -->
@@ -152,98 +147,81 @@
             <table>
               <thead>
                 <tr>
-                  <th>Cost Component</th>
+                  <th>Cost &amp; Revenue Component</th>
                   <th>Baseline</th>
-                  <th>Post-Spike</th>
-                  <th>Target Margin (18%)</th>
+                  <th>Post-Spike Sourcing</th>
+                  <th>Margin Protected Price (25%)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Raw Material Unit Price</td>
-                  <td>₹1,240.00</td>
-                  <td>₹1,420.00</td>
-                  <td>₹1,420.00</td>
+                  <td>Procurement Unit Cost</td>
+                  <td id="sim-row-base-cost">₹1,450.00</td>
+                  <td id="sim-row-spike-cost" style="color:#be123c;font-weight:700;">₹1,700.00</td>
+                  <td id="sim-row-prot-cost">₹1,700.00</td>
                 </tr>
                 <tr>
-                  <td>Processing &amp; Handling</td>
-                  <td>₹380.00</td>
-                  <td>₹380.00</td>
-                  <td>₹380.00</td>
+                  <td>Current Catalog Selling Price</td>
+                  <td id="sim-row-base-sell">₹2,000.00</td>
+                  <td id="sim-row-spike-sell">₹2,000.00</td>
+                  <td><strong id="sim-row-target-sell" style="color:#059669;font-size:15px;">₹2,267.00</strong></td>
                 </tr>
                 <tr>
-                  <td>Total Cost of Goods (COGS)</td>
-                  <td>₹1,620.00</td>
-                  <td>₹1,800.00</td>
-                  <td>₹1,800.00</td>
-                </tr>
-                <tr>
-                  <td>Current Selling Price</td>
-                  <td>₹1,975.00</td>
-                  <td>₹1,975.00</td>
-                  <td><strong>₹2,195.00</strong></td>
-                </tr>
-                <tr>
-                  <td>Net Realized Margin (%)</td>
-                  <td><span class="badge badge-success">18.0%</span></td>
-                  <td>
-                    <span class="badge badge-danger">8.9% (Compressed)</span>
-                  </td>
-                  <td>
-                    <span class="badge badge-success">18.0% (Protected)</span>
-                  </td>
+                  <td>Net Realized Unit Margin</td>
+                  <td><span class="badge badge-success" id="sim-row-base-margin">27.5%</span></td>
+                  <td><span class="badge badge-danger" id="sim-row-spike-margin">15.0% (Compressed)</span></td>
+                  <td><span class="badge badge-success" id="sim-row-prot-margin">25.0% (Protected)</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div style="margin-top: 14px">
             <button
-              class="btn btn-danger btn-toast-trigger"
-              data-toast-msg="Selling price updated to ₹2,195. Target margin protected!"
+              type="button"
+              id="btn-resolve-price-spike"
+              class="btn btn-danger"
             >
-              Update Selling Price to ₹2,195 to Safeguard Margin
+              Update Catalog Selling Price to Safeguard 25% Margin
             </button>
           </div>
         </div>
 
         <!-- Interactive "What-If" Market Shift & Stress-Test Simulator -->
-        <div class="card" style="border-left: 5px solid var(--primary)">
+        <div class="card" style="border-left: 5px solid var(--primary); margin-top: 18px;">
           <div class="card-header">
-            <span class="card-title">Market Shift Stress-Test Simulator</span>
+            <span class="card-title">Sports Supply Chain Shock Simulator</span>
             <span class="badge badge-success">Resilience Modeling</span>
           </div>
           <p class="card-desc">
-            Simulate macro supply chain shocks (raw material inflation or diesel
-            freight surges) to calculate the exact selling price adjustment
-            needed to protect your 18.0% target margin.
+            Simulate macro supplier price inflation and vendor defect/breakage rates on your high-turnover sports gear to compute the required selling price to protect your target margin.
           </p>
           <div class="form-grid">
             <div class="form-group">
-              <label for="sim-material-shock"
-                >Raw Material Inflation:
-                <strong id="sim-mat-val" style="color: var(--primary)"
+              <label for="sim-supplier-shock"
+                >Supplier Raw Cost Inflation:
+                <strong id="sim-supplier-val" style="color: var(--primary)"
                   >+14.5%</strong
                 ></label
               >
               <input
-                id="sim-material-shock"
+                id="sim-supplier-shock"
                 type="range"
                 min="0"
-                max="30"
+                max="35"
                 step="0.5"
                 value="14.5"
                 style="width: 100%; accent-color: #059669; cursor: pointer"
               />
             </div>
             <div class="form-group">
-              <label for="sim-freight-shock"
-                >Freight / Diesel Rate Surge:
-                <strong id="sim-frt-val" style="color: var(--primary)"
+              <label for="sim-damage-shock"
+                >Vendor Defect / Breakage Rate:
+                <strong id="sim-damage-val" style="color: var(--primary)"
                   >+10.0%</strong
                 ></label
               >
               <input
-                id="sim-freight-shock"
+                id="sim-damage-shock"
                 type="range"
                 min="0"
                 max="25"
@@ -252,35 +230,48 @@
                 style="width: 100%; accent-color: #059669; cursor: pointer"
               />
             </div>
-            <div class="form-group">
-              <label>Required Break-Even Selling Price</label>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Quality-Adjusted Effective Cost &amp; Required Break-Even Price (Target 25% Margin)</label>
               <div
                 style="
-                  padding: 8px 12px;
+                  padding: 10px 14px;
                   background: #f0fdf4;
                   border: 1px solid #bbf7d0;
                   border-radius: 6px;
                   font-weight: 700;
                   color: #064e3b;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  flex-wrap: wrap;
+                  gap: 8px;
                 "
               >
-                <span id="sim-rec-price">₹2,241.00</span>
-                <span style="font-size: 12px; font-weight: 500"
-                  >(Eroded Margin:
-                  <strong id="sim-eroded-margin" style="color: #be123c"
-                    >7.0%</strong
-                  >)</span
-                >
+                <div>
+                  Required Selling Price: <span id="sim-rec-price" style="font-size: 16px; color:#059669;">₹2,380.00</span>
+                  <span style="font-size: 12px; font-weight: 500; margin-left: 10px;"
+                    >(Eroded Margin:
+                    <strong id="sim-eroded-margin" style="color: #be123c"
+                      >6.2%</strong
+                    >)</span
+                  >
+                </div>
+                <div style="font-size: 12px; color: #166534; font-weight: 500;">
+                  Effective Unit Cost: <strong id="sim-eff-cost">₹1,785.00</strong> &bull; Baseline Cost: ₹1,450.00
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Task 8: Per-Warehouse Financial Policies & Limits -->
-        <div class="card">
+        <!-- Shop-Wide Policy Guardrails Form (Single Godown) -->
+        <div class="card" style="margin-top: 18px;">
           <div class="card-header">
-            <span class="card-title">Financial Policies</span>
-            <span class="badge badge-warn">Edit Access: Level 0 / 1 Only</span>
+            <div>
+              <span class="card-title">Shop-Wide Financial Policy Guardrails</span>
+              <span class="badge badge-success" style="margin-left: 8px">Single Store Singleton</span>
+            </div>
+            <span class="badge badge-warn">Edit Access: Level 1 (Owner) &bull; Level 2 (Accountant)</span>
           </div>
           <p
             class="card-desc"
@@ -291,176 +282,104 @@
               line-height: 1.5;
             "
           >
-            Configured approval limits, price surge alert tolerances, and
-            discretionary sales discount caps tailored by warehouse location.
+            Configure store-wide approval thresholds for Victory Sports Emporium. Procurement, commercial sales, and vendor risk filters across all modules dynamically enforce these values.
           </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Warehouse Facility</th>
-                  <th>Code</th>
-                  <th>PO Approval Limit (₹)</th>
-                  <th>Spike Alert (%)</th>
-                  <th>Max Discount (%)</th>
-                  <th>Access Control</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Gurugram Regional Hub</strong></td>
-                  <td>WH-GGN-01</td>
-                  <td>
-                    <label for="thresh-po-ggn" class="visually-hidden"
-                      >Gurugram PO Approval Limit</label
-                    ><input
-                      id="thresh-po-ggn"
-                      class="form-control"
-                      type="text"
-                      value="₹75,000"
-                      style="width: 110px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-spike-ggn" class="visually-hidden"
-                      >Gurugram Price Spike Alert %</label
-                    ><input
-                      id="thresh-spike-ggn"
-                      class="form-control"
-                      type="text"
-                      value="8.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-disc-ggn" class="visually-hidden"
-                      >Gurugram Max Discount %</label
-                    ><input
-                      id="thresh-disc-ggn"
-                      class="form-control"
-                      type="text"
-                      value="6.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <span class="badge badge-success">Editable (L1)</span>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold"
-                      data-wh-code="WH-GGN-01"
-                      data-toast-msg="Saved Gurugram financial limits!"
-                    >
-                      Save
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Noida Facility</strong></td>
-                  <td>WH-NOI-03</td>
-                  <td>
-                    <label for="thresh-po-noi" class="visually-hidden"
-                      >Noida PO Approval Limit</label
-                    ><input
-                      id="thresh-po-noi"
-                      class="form-control"
-                      type="text"
-                      value="₹50,000"
-                      style="width: 110px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-spike-noi" class="visually-hidden"
-                      >Noida Price Spike Alert %</label
-                    ><input
-                      id="thresh-spike-noi"
-                      class="form-control"
-                      type="text"
-                      value="10.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-disc-noi" class="visually-hidden"
-                      >Noida Max Discount %</label
-                    ><input
-                      id="thresh-disc-noi"
-                      class="form-control"
-                      type="text"
-                      value="5.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <span class="badge badge-success">Editable (L1)</span>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold"
-                      data-wh-code="WH-NOI-03"
-                      data-toast-msg="Saved Noida financial limits!"
-                    >
-                      Save
-                    </button>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Meerut Distribution Center</strong></td>
-                  <td>WH-MRT-02</td>
-                  <td>
-                    <label for="thresh-po-mrt" class="visually-hidden"
-                      >Meerut PO Approval Limit</label
-                    ><input
-                      id="thresh-po-mrt"
-                      class="form-control"
-                      type="text"
-                      value="₹40,000"
-                      style="width: 110px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-spike-mrt" class="visually-hidden"
-                      >Meerut Price Spike Alert %</label
-                    ><input
-                      id="thresh-spike-mrt"
-                      class="form-control"
-                      type="text"
-                      value="12.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <label for="thresh-disc-mrt" class="visually-hidden"
-                      >Meerut Max Discount %</label
-                    ><input
-                      id="thresh-disc-mrt"
-                      class="form-control"
-                      type="text"
-                      value="4.0%"
-                      style="width: 80px"
-                    />
-                  </td>
-                  <td>
-                    <span class="badge badge-success">Editable (L1)</span>
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      class="btn btn-primary btn-sm btn-toast-trigger btn-save-threshold"
-                      data-wh-code="WH-MRT-02"
-                      data-toast-msg="Saved Meerut financial limits!"
-                    >
-                      Save
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+
+          <form id="form-shop-policy">
+            <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="form-group">
+                <label for="policy-po-limit">Purchase Order Approval Limit (₹)</label>
+                <input
+                  id="policy-po-limit"
+                  class="form-control"
+                  type="number"
+                  step="1000"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Orders exceeding this require Shop Owner approval</span>
+              </div>
+
+              <div class="form-group">
+                <label for="policy-max-disc">Max Commercial Discount Cap (%)</label>
+                <input
+                  id="policy-max-disc"
+                  class="form-control"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="50"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Customer discounts above this route to Approvals Queue</span>
+              </div>
+
+              <div class="form-group">
+                <label for="policy-spike-alert">Price Spike Alert Tolerance (%)</label>
+                <input
+                  id="policy-spike-alert"
+                  class="form-control"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="100"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Supplier quotes exceeding baseline by this trigger spike alerts</span>
+              </div>
+
+              <div class="form-group">
+                <label for="policy-min-margin">Minimum Acceptable Gross Margin (%)</label>
+                <input
+                  id="policy-min-margin"
+                  class="form-control"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="100"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Portfolio margin target for product profitability</span>
+              </div>
+
+              <div class="form-group">
+                <label for="policy-max-defect">Max Vendor Defect Rate Tolerance (%)</label>
+                <input
+                  id="policy-max-defect"
+                  class="form-control"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="100"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Vendors exceeding this defect rate are flagged HIGH_RISK</span>
+              </div>
+
+              <div class="form-group">
+                <label for="policy-min-ontime">Min Vendor On-Time Delivery Rate (%)</label>
+                <input
+                  id="policy-min-ontime"
+                  class="form-control"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  max="100"
+                  required
+                />
+                <span style="font-size: 11px; color: #64748b; margin-top: 2px;">Vendors below this on-time rate are flagged HIGH_RISK</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+              <button
+                type="submit"
+                id="btn-save-policy"
+                class="btn btn-primary"
+              >
+                Save Store Financial Policy Guardrails
+              </button>
+            </div>
+          </form>
         </div>
       </main>
     </div>

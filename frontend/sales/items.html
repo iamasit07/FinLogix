@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-    <!-- Fixed Left Sidebar: Universal Navigation -->
+  <!-- Fixed Left Sidebar: Universal Navigation -->
   <aside class="sidebar">
     <div class="brand-box">
       <span class="brand-title">FinLogix</span>
@@ -16,34 +16,34 @@
     <div class="nav-section-label">Services</div>
     <ul class="nav-list">
       <li><a href="../dashboard/index.html" class="nav-link"><span>Dashboard</span><span class="nav-level-pill">Overview</span></a></li>
+      <li><a href="../analytics/index.html" class="nav-link"><span>Analytics</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../finance/index.html" class="nav-link"><span>Finance &amp; Accounting</span><span class="nav-level-pill">L1 / L2</span></a></li>
       <li><a href="../inventory/index.html" class="nav-link"><span>Inventory</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../procurement/index.html" class="nav-link"><span>Procurement</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../logistics/index.html" class="nav-link"><span>Logistics</span><span class="nav-level-pill">L3</span></a></li>
       <li><a href="../sales/index.html" class="nav-link active"><span>Sales</span><span class="nav-level-pill">L3</span></a></li>
-      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L0 / L1 / L2</span></a></li>
-      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L0 / L1</span></a></li>
+      <li><a href="../approvals/index.html" class="nav-link"><span>Approvals</span><span class="nav-level-pill">L1 / L2</span></a></li>
+      <li><a href="../access/index.html" class="nav-link"><span>Access</span><span class="nav-level-pill">L1</span></a></li>
     </ul>
     <div class="sidebar-footer">
-      <div>Tenant: Ramesh Logistics Pvt Ltd &bull; FY 2026-27</div>
+      <div>Victory Sports Emporium &bull; FY 2026-27</div>
       <button id="btn-reset-db" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%; font-size: 12px;">Reset Demo Data</button>
     </div>
   </aside>
 
   <!-- Main Content Shell -->
   <div class="main-wrapper">
-        <!-- Fixed Topbar -->
+    <!-- Fixed Topbar -->
     <header class="topbar">
-      <div class="pov-indicator">Active Perspective: Business Owner / Management</div>
+      <div class="pov-indicator">Active Perspective: Sales Officer / Shop Management</div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">3 Active Alerts</span></a>
-        <span>Ramesh Logistics Pvt Ltd</span>
+        <a href="../dashboard/index.html#alerts" style="text-decoration:none;"><span class="badge badge-danger">Active Alerts</span></a>
+        <span>Victory Sports Emporium</span>
       </div>
     </header>
 
     <main class="workspace">
       <!-- Back Navigation -->
-      <a href="customer.html" class="back-link">&larr; Back to Step 1 (Customer)</a>
+      <a href="customer.html" class="back-link">&larr; Back to Step 1 (Select Customer)</a>
 
       <!-- Page Header -->
       <div class="page-header">
@@ -51,15 +51,16 @@
           <h1 class="page-title">New Sale</h1>
           <div class="rbac-bar">
             <span class="rbac-badge">Sales Officer</span>
+            <span class="rbac-badge">Shop Owner</span>
           </div>
         </div>
       </div>
 
-      <!-- Task 9: Step Indicator -->
+      <!-- Step Indicator -->
       <div class="step-indicator">
         <div class="step done">
           <span class="step-num">✓</span>
-          <span>Customer: Rajesh Traders</span>
+          <span id="step-customer-name">Customer Selected</span>
         </div>
         <div class="step-divider"></div>
         <div class="step active">
@@ -76,11 +77,11 @@
       <!-- Inventory Browse Catalog Table -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Inventory Catalog</span>
-          <span class="badge badge-success">Live Stock Allocation</span>
+          <span class="card-title">Sports Equipment Catalog</span>
+          <span class="badge badge-success">Victory Godown Stock</span>
         </div>
         <p class="card-desc" style="color: #64748b; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">
-          Select products and specify quantities according to customer request. Stock balances reflect live non-negative reservations.
+          Select equipment items from the shop godown. Quantities cannot exceed real-time available stock (Rule 6: Non-Negative Inventory Guarantee).
         </p>
         <div class="table-wrap">
           <table id="catalog-items-table">
@@ -88,60 +89,23 @@
               <tr>
                 <th>SKU</th>
                 <th>Product Description</th>
-                <th>Origin Facility</th>
+                <th>Brand &amp; Category</th>
                 <th>Available</th>
-                <th>Catalog Price (₹)</th>
-                <th>Order Quantity</th>
-                <th>Status</th>
+                <th>Selling Price (₹)</th>
+                <th style="width: 100px;">Order Qty</th>
+                <th>Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr style="background:#ecfdf5;">
-                <td><strong>IND-FLNG-50</strong></td>
-                <td>Flange Coupling 50mm</td>
-                <td>WH-MRT-02 (Meerut)</td>
-                <td><strong>600 units</strong></td>
-                <td>₹340.00</td>
-                <td><label for="item-qty-flng" class="visually-hidden">Flange Coupling Quantity</label><input id="item-qty-flng" class="form-control" type="text" value="250" style="width:80px;font-weight:700;" /></td>
-                <td><span class="badge badge-success">Added to Order ✓</span></td>
-              </tr>
-              <tr>
-                <td><strong>IND-VALVE-90</strong></td>
-                <td>90° Industrial Ball Valve</td>
-                <td>WH-GGN-01 (Gurugram)</td>
-                <td><strong>570 units</strong></td>
-                <td>₹240.00</td>
-                <td><label for="item-qty-valve" class="visually-hidden">Ball Valve Quantity</label><input id="item-qty-valve" class="form-control" type="text" placeholder="0" style="width:80px;" /></td>
-                <td><button class="btn btn-secondary btn-sm btn-toast-trigger" data-toast-msg="Item added to order cart!">+ Add</button></td>
-              </tr>
-              <tr>
-                <td><strong>IND-PIPE-100</strong></td>
-                <td>Seamless Steel Pipe 100mm</td>
-                <td>WH-GGN-01 (Gurugram)</td>
-                <td><strong>305 units</strong></td>
-                <td>₹1,975.00</td>
-                <td><label for="item-qty-pipe" class="visually-hidden">Seamless Pipe Quantity</label><input id="item-qty-pipe" class="form-control" type="text" placeholder="0" style="width:80px;" /></td>
-                <td><button class="btn btn-secondary btn-sm btn-toast-trigger" data-toast-msg="Item added to order cart!">+ Add</button></td>
-              </tr>
-              <tr>
-                <td><strong>IND-CRS-200</strong></td>
-                <td>Cold Rolled Steel Coil</td>
-                <td>WH-NOI-03 (Noida)</td>
-                <td><strong>12 units</strong></td>
-                <td>₹1,975.00</td>
-                <td><label for="item-qty-crs" class="visually-hidden">Steel Coil Quantity</label><input id="item-qty-crs" class="form-control" type="text" placeholder="0" style="width:80px;" /></td>
-                <td><button class="btn btn-secondary btn-sm btn-toast-trigger" data-toast-msg="Item added to order cart!">+ Add</button></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </div>
 
       <!-- Current Order Selection Summary (Cart) -->
-      <div class="card">
+      <div class="card" style="margin-top: 18px;">
         <div class="card-header">
-          <span class="card-title">Order Items</span>
-          <span class="badge badge-muted">1 Product Selected</span>
+          <span class="card-title">Selected Order Items</span>
+          <span class="badge badge-muted" id="cart-items-count">0 Products Selected</span>
         </div>
         <div class="table-wrap">
           <table id="cart-items-table">
@@ -149,35 +113,20 @@
               <tr>
                 <th>SKU</th>
                 <th>Product Description</th>
-                <th>Origin Facility</th>
                 <th>Quantity</th>
-                <th>Unit Catalog Price (₹)</th>
+                <th>Selling Price (₹)</th>
                 <th>Line Total (₹)</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>IND-FLNG-50</strong></td>
-                <td>Flange Coupling 50mm</td>
-                <td>WH-MRT-02 (Meerut Hub)</td>
-                <td><strong>250 units</strong></td>
-                <td>₹340.00</td>
-                <td><strong>₹85,000.00</strong></td>
-              </tr>
-              <tr style="background:#f0fdf4;font-weight:700;">
-                <td colspan="4"><strong>Material Goods Subtotal</strong></td>
-                <td>—</td>
-                <td><strong style="color: #059669; font-size: 16px;">₹85,000.00</strong></td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </div>
 
       <!-- Step Navigation -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-        <span style="font-size: 13px; color: var(--text-muted);">250 units &bull; Subtotal: <strong>₹85,000.00</strong></span>
-        <a href="quotation.html" class="btn btn-primary" style="padding:10px 20px;">Proceed to Quotation &amp; Discount &rarr;</a>
+        <span style="font-size: 13px; color: var(--text-muted);" id="cart-summary-text">0 units &bull; Subtotal: <strong>₹0.00</strong></span>
+        <a href="quotation.html" id="btn-proceed-quotation" class="btn btn-primary" style="padding:10px 20px;">Proceed to Quotation &amp; Discount &rarr;</a>
       </div>
     </main>
   </div>

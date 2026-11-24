@@ -6,7 +6,7 @@
  * 1. Enterprise Login Form Validation (#form-login)
  * 2. Strict Corporate Email & Password Complexity Checks
  * 3. Demo User Quick-Fill Pill Selection (.demo-user-pill)
- * 4. User Session Creation & Redirection to Dashboard
+ * 4. User Session Creation & Role-Based Redirection
  */
 (function () {
   "use strict";
@@ -92,14 +92,29 @@
         user = db.getUsers()[0];
       }
       db.setCurrentUser(user);
+
       if (window.showToast) {
         window.showToast(
-          `Signed in as ${user.name}! Redirecting...`,
+          `Signed in as ${user.fullName}! Redirecting...`,
           "success",
         );
       }
+
       setTimeout(() => {
-        window.location.href = "dashboard/index.html";
+        const roles = user.roles || [];
+        const roleCodes = user.roleCodes || [];
+
+        if (user.level <= 2 || roles.includes("Shop Owner") || roles.includes("Accountant")) {
+          window.location.href = "dashboard/index.html";
+        } else if (roles.includes("Storekeeper") || roleCodes.includes("ROLE_STOREKEEPER")) {
+          window.location.href = "inventory/index.html";
+        } else if (roles.includes("Procurement Clerk") || roleCodes.includes("ROLE_PROCUREMENT_CLERK")) {
+          window.location.href = "procurement/index.html";
+        } else if (roles.includes("Sales Officer") || roleCodes.includes("ROLE_SALES_OFFICER")) {
+          window.location.href = "sales/index.html";
+        } else {
+          window.location.href = "dashboard/index.html";
+        }
       }, 450);
     });
   });
