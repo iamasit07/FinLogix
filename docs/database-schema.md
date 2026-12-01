@@ -1,35 +1,51 @@
-# FinLogix — Single-Warehouse PostgreSQL Database Schema (UUID Edition)
+# FinLogix — PostgreSQL Database Schema Specification (Single-Warehouse UUID Edition)
 
-## 1. Design Principles
+> **Ground Truth Sync:** This document matches `finlogix_postgresql_setup.sql` column-for-column (PostgreSQL 13+, native UUIDs, `TIMESTAMPTZ`, `NUMERIC`). Run `finlogix_postgresql_setup.sql` in your PostgreSQL database (`finlogix_db` / `finlogix_test`) before running DAO integration tests.
 
-- **Native UUID Primary & Foreign Keys:** Every table uses `UUID PRIMARY KEY DEFAULT gen_random_uuid()` (PostgreSQL 13+ built-in `pgcrypto` not required; maps cleanly to `java.util.UUID` in Spring Boot 3). Human-readable codes (`sku_code`, `po_number`, `order_number`) remain separate `UNIQUE VARCHAR` columns for UI and invoices.
-- **Single-Shop Architecture:** Zero `business_id`, `tenant_id`, or `warehouse_id` columns. Store-wide limits live in a singleton `shop_policies` table enforced by `is_singleton BOOLEAN NOT NULL DEFAULT TRUE UNIQUE CHECK (is_singleton = TRUE)`.
-- **Domain Tailored to Victory Sports Emporium:** `products` includes `brand`, `sport_category`, `size_spec`, and `unit_of_measure`.
-- **Tamper-Proof Financial & Stock Integrity:**
-  - `goods_receipt_items.usable_qty` is a stored generated column (`received_qty - damaged_qty`) so broken items never inflate sellable inventory.
-  - `sales_order_items.unit_cost_snapshot` freezes unit landed cost at sale time for accurate historical profit analytics.
-  - Maker ≠ Checker is enforced directly via SQL `CHECK` constraints.
+---
+
+## 1. PostgreSQL-to-Java JDBC Type Mapping
+
+| PostgreSQL Type        | Java Type                  | JDBC Write (`PreparedStatement`)                          | JDBC Read (`ResultSet`)                     |
+| :--------------------- | :------------------------- | :-------------------------------------------------------- | :------------------------------------------ |
+| `UUID`                 | `java.util.UUID`           | `ps.setObject(i, uuid)` (or `ps.setNull(i, Types.OTHER)`) | `rs.getObject("col", UUID.class)`           |
+| `NUMERIC(p, s)`        | `java.math.BigDecimal`     | `ps.setBigDecimal(i, bd)`                                 | `rs.getBigDecimal("col")`                   |
+| `TIMESTAMPTZ`          | `java.time.OffsetDateTime` | `ps.setObject(i, odt)`                                    | `rs.getObject("col", OffsetDateTime.class)` |
+| `DATE`                 | `java.time.LocalDate`      | `ps.setObject(i, localDate)`                              | `rs.getObject("col", LocalDate.class)`      |
+| `INTEGER` / `SMALLINT` | `int` / `Integer`          | `ps.setInt(i, val)`                                       | `rs.getInt("col")`                          |
+| `BIGINT`               | `long` / `Long`            | `ps.setLong(i, val)`                                      | `rs.getLong("col")`                         |
+| `BOOLEAN`              | `boolean`                  | `ps.setBoolean(i, val)`                                   | `rs.getBoolean("col")`                      |
+| `VARCHAR` / `TEXT`     | `String` / `Enum.name()`   | `ps.setString(i, val)`                                    | `rs.getString("col")`                       |
+
+### Generated Columns (NEVER Include in `INSERT` or `UPDATE`)
+
+PostgreSQL automatically computes and stores these four columns. DAOs must omit them from `INSERT`/`UPDATE` and read them via `SELECT` or `RETURNING`:
+
+- `purchase_order_items.line_total` = `ordered_qty * unit_price`
+- `goods_receipt_items.usable_qty` = `received_qty - damaged_qty`
+- `sales_orders.net_payable` = `material_subtotal - discount_amount + delivery_charge`
+- `sales_order_items.line_total` = `quantity * unit_selling_price`
 
 ---
 
 ## 2. Role Reference Values (`roles.role_code`)
 
-- **Level 1 (Owner):** `ROLE_SHOP_OWNER`
-- **Level 2 (Finance / Managerial):** `ROLE_ACCOUNTANT`
-- **Level 3 (Operations):** `ROLE_STOREKEEPER`, `ROLE_PROCUREMENT_CLERK`, `ROLE_SALES_OFFICER`
+- Level 1: `ROLE_SHOP_OWNER` (Shop Owner)
+- Level 2: `ROLE_ACCOUNTANT` (Accountant)
+- Level 3: `ROLE_STOREKEEPER` (Storekeeper), `ROLE_PROCUREMENT_CLERK` (Procurement Clerk), `ROLE_SALES_OFFICER` (Sales Officer)
 
 ---
 
-## 3. Complete PostgreSQL DDL
+## 3. Complete PostgreSQL DDL (16 Tables + 11 Indexes + 1 View)
 
 ```sql
 -- ============================================================================
--- 1. ACCESS & STAFF MANAGEMENT (Single Shop, No Multi-Tenant / No Branches)
+-- 1. ACCESS & STAFF MANAGEMENT
 -- ============================================================================
 
 CREATE TABLE roles (
     role_id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    role_code       VARCHAR(50) NOT NULL UNIQUE, -- 'ROLE_SHOP_OWNER', 'ROLE_ACCOUNTANT', 'ROLE_STOREKEEPER', 'ROLE_PROCUREMENT_CLERK', 'ROLE_SALES_OFFICER'
+    role_code       VARCHAR(50) NOT NULL UNIQUE,
     display_name    VARCHAR(80) NOT NULL,
     authority_level SMALLINT NOT NULL CHECK (authority_level BETWEEN 1 AND 3)
 );
@@ -43,7 +59,7 @@ CREATE TABLE users (
     status          VARCHAR(20) NOT NULL DEFAULT 'ACTIVE'
                     CHECK (status IN ('ACTIVE', 'SUSPENDED', 'REVOKED')),
     created_by      UUID REFERENCES users(user_id),
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE user_roles (
@@ -53,7 +69,7 @@ CREATE TABLE user_roles (
 );
 
 -- ============================================================================
--- 2. SINGLE-SHOP FINANCE & GUARDRAIL POLICIES (Singleton UUID Table)
+-- 2. SINGLE-SHOP FINANCE & GUARDRAIL POLICIES (Singleton Table)
 -- ============================================================================
 
 CREATE TABLE shop_policies (
@@ -62,6 +78,7 @@ CREATE TABLE shop_policies (
     shop_name                   VARCHAR(150) NOT NULL DEFAULT 'Victory Sports Emporium',
     shop_gstin                  VARCHAR(15) NOT NULL,
     shop_address                TEXT,
+    currency                    VARCHAR(10) NOT NULL DEFAULT 'INR',
     po_approval_limit           NUMERIC(12, 2) NOT NULL DEFAULT 50000.00 CHECK (po_approval_limit >= 0),
     max_discount_pct            NUMERIC(5, 2) NOT NULL DEFAULT 5.00 CHECK (max_discount_pct BETWEEN 0 AND 100),
     price_spike_alert_pct       NUMERIC(5, 2) NOT NULL DEFAULT 10.00 CHECK (price_spike_alert_pct >= 0),
@@ -69,7 +86,7 @@ CREATE TABLE shop_policies (
     max_vendor_defect_pct       NUMERIC(5, 2) NOT NULL DEFAULT 5.00 CHECK (max_vendor_defect_pct BETWEEN 0 AND 100),
     min_vendor_ontime_pct       NUMERIC(5, 2) NOT NULL DEFAULT 80.00 CHECK (min_vendor_ontime_pct BETWEEN 0 AND 100),
     updated_by                  UUID REFERENCES users(user_id),
-    updated_at                  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    updated_at                  TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================================
@@ -78,24 +95,24 @@ CREATE TABLE shop_policies (
 
 CREATE TABLE products (
     product_id      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    sku_code        VARCHAR(40) NOT NULL UNIQUE,        -- e.g. 'SPT-BAT-KW01'
-    product_name    VARCHAR(150) NOT NULL,              -- e.g. 'Grade-A Kashmir Willow Cricket Bat'
-    brand           VARCHAR(60) NOT NULL,               -- e.g. 'SG', 'Yonex', 'Nivia', 'Cosco'
-    sport_category  VARCHAR(50) NOT NULL,               -- 'Cricket', 'Football', 'Badminton', 'Fitness'
-    size_spec       VARCHAR(40),                        -- 'Short Handle', 'Size 5', '4U-G4', '10kg Pair'
-    unit_of_measure VARCHAR(20) NOT NULL DEFAULT 'PCS', -- 'PCS', 'TUBE', 'PAIR', 'SET', 'BOX'
+    sku_code        VARCHAR(40) NOT NULL UNIQUE,
+    product_name    VARCHAR(150) NOT NULL,
+    brand           VARCHAR(60) NOT NULL,
+    sport_category  VARCHAR(50) NOT NULL,
+    size_spec       VARCHAR(40),
+    unit_of_measure VARCHAR(20) NOT NULL DEFAULT 'PCS',
     available_qty   INTEGER NOT NULL DEFAULT 0 CHECK (available_qty >= 0),
     safety_buffer   INTEGER NOT NULL DEFAULT 15 CHECK (safety_buffer >= 0),
     reorder_point   INTEGER NOT NULL DEFAULT 30 CHECK (reorder_point >= 0),
     landed_cost     NUMERIC(12, 2) NOT NULL CHECK (landed_cost >= 0),
     selling_price   NUMERIC(12, 2) NOT NULL CHECK (selling_price >= 0),
-    version         BIGINT NOT NULL DEFAULT 0,          -- Optimistic locking for JPA
+    version         BIGINT NOT NULL DEFAULT 0,
     is_active       BOOLEAN NOT NULL DEFAULT TRUE,
-    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================================
--- 4. VENDORS & PER-PRODUCT QUOTATIONS (Powers Shortfall Vendor Comparison)
+-- 4. VENDORS & PER-PRODUCT QUOTATIONS
 -- ============================================================================
 
 CREATE TABLE vendors (
@@ -107,29 +124,26 @@ CREATE TABLE vendors (
     email           VARCHAR(120),
     payment_terms   VARCHAR(40) NOT NULL DEFAULT 'Net 15 Days',
     is_active       BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Composite UNIQUE(vendor_id, product_id):
--- Allows one vendor to quote many products AND one product to be quoted by many vendors,
--- while preventing duplicate conflicting active price rows for the exact same (vendor, product) pair.
 CREATE TABLE vendor_product_quotes (
     quote_id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     vendor_id           UUID NOT NULL REFERENCES vendors(vendor_id) ON DELETE CASCADE,
     product_id          UUID NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
     quoted_unit_price   NUMERIC(12, 2) NOT NULL CHECK (quoted_unit_price > 0),
     lead_time_days      INTEGER NOT NULL DEFAULT 3 CHECK (lead_time_days >= 0),
-    updated_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (vendor_id, product_id)
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_vendor_product_quote UNIQUE (vendor_id, product_id)
 );
 
 -- ============================================================================
--- 5. PURCHASE ORDERS & GOODS RECEIPTS (Late Delivery & Breakage Tracking)
+-- 5. PURCHASE ORDERS & GOODS RECEIPTS
 -- ============================================================================
 
 CREATE TABLE purchase_orders (
     po_id                   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    po_number               VARCHAR(30) NOT NULL UNIQUE, -- e.g. 'PO-2026-001'
+    po_number               VARCHAR(30) NOT NULL UNIQUE,
     vendor_id               UUID NOT NULL REFERENCES vendors(vendor_id),
     created_by              UUID NOT NULL REFERENCES users(user_id),
     approved_by             UUID REFERENCES users(user_id),
@@ -141,12 +155,10 @@ CREATE TABLE purchase_orders (
     expected_delivery_date  DATE NOT NULL,
     is_risky_vendor_order   BOOLEAN NOT NULL DEFAULT FALSE,
     cancel_reason           TEXT,
-    created_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_po_maker_checker CHECK (approved_by IS NULL OR created_by <> approved_by)
 );
 
--- po_item_id is a unique row identifier for each line on a PO.
--- product_id is NOT unique here: the same sports item can be purchased across many different POs.
 CREATE TABLE purchase_order_items (
     po_item_id      UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     po_id           UUID NOT NULL REFERENCES purchase_orders(po_id) ON DELETE CASCADE,
@@ -157,7 +169,6 @@ CREATE TABLE purchase_order_items (
     line_total      NUMERIC(14, 2) GENERATED ALWAYS AS (ordered_qty * unit_price) STORED
 );
 
--- Logged when Storekeeper/Staff clicks "Receive Goods" and uploads the GRN / Challan
 CREATE TABLE goods_receipts (
     receipt_id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     po_id                   UUID NOT NULL UNIQUE REFERENCES purchase_orders(po_id),
@@ -165,12 +176,11 @@ CREATE TABLE goods_receipts (
     receipt_ref_number      VARCHAR(60) NOT NULL,
     document_url            VARCHAR(255) NOT NULL,
     actual_received_date    DATE NOT NULL,
-    delay_days              INTEGER NOT NULL DEFAULT 0, -- > 0 indicates late delivery
+    delay_days              INTEGER NOT NULL DEFAULT 0,
     remarks                 TEXT,
-    created_at              TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Separates usable stock from broken/defective units per PO line
 CREATE TABLE goods_receipt_items (
     receipt_item_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     receipt_id      UUID NOT NULL REFERENCES goods_receipts(receipt_id) ON DELETE CASCADE,
@@ -185,27 +195,27 @@ CREATE TABLE goods_receipt_items (
 );
 
 -- ============================================================================
--- 6. CUSTOMERS & SALES ORDERS (B2B + Walk-In, Sales-Entered Delivery Charge)
+-- 6. CUSTOMERS & SALES ORDERS (B2B + Walk-In)
 -- ============================================================================
 
 CREATE TABLE customers (
     customer_id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     customer_type   VARCHAR(20) NOT NULL DEFAULT 'B2B'
                     CHECK (customer_type IN ('B2B', 'WALK_IN')),
-    company_name    VARCHAR(150) NOT NULL, -- Or 'Walk-In Cash Customer'
+    company_name    VARCHAR(150) NOT NULL,
     contact_person  VARCHAR(100),
     phone           VARCHAR(15),
     city            VARCHAR(80) NOT NULL DEFAULT 'Local',
-    gstin           VARCHAR(15) UNIQUE,    -- NULL allowed for WALK_IN cash customers
+    gstin           VARCHAR(15) UNIQUE,
     credit_limit    NUMERIC(14, 2) NOT NULL DEFAULT 0.00 CHECK (credit_limit >= 0),
     status          VARCHAR(20) NOT NULL DEFAULT 'ACTIVE'
                     CHECK (status IN ('ACTIVE', 'HOLD', 'INACTIVE')),
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE sales_orders (
     order_id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    order_number        VARCHAR(30) NOT NULL UNIQUE, -- e.g. 'SO-2026-101'
+    order_number        VARCHAR(30) NOT NULL UNIQUE,
     customer_id         UUID NOT NULL REFERENCES customers(customer_id),
     created_by          UUID NOT NULL REFERENCES users(user_id),
     approved_by         UUID REFERENCES users(user_id),
@@ -222,7 +232,7 @@ CREATE TABLE sales_orders (
                         CHECK (status IN (
                             'PENDING_APPROVAL', 'AUTO_APPROVED', 'APPROVED', 'COMPLETED', 'REJECTED', 'CANCELLED'
                         )),
-    created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_sales_maker_checker CHECK (approved_by IS NULL OR created_by <> approved_by)
 );
 
@@ -243,18 +253,21 @@ CREATE TABLE sales_order_items (
 CREATE TABLE approval_requests (
     approval_id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     entity_type     VARCHAR(20) NOT NULL CHECK (entity_type IN ('PURCHASE_ORDER', 'SALES_ORDER')),
-    entity_id       UUID NOT NULL, -- References po_id or order_id based on entity_type
+    entity_id       UUID NOT NULL,
+    display_ref     VARCHAR(30) NOT NULL,
     trigger_reason  VARCHAR(40) NOT NULL
                     CHECK (trigger_reason IN (
                         'PO_LIMIT_EXCEEDED', 'PRICE_SPIKE', 'RISKY_VENDOR', 'DISCOUNT_CAP_EXCEEDED'
                     )),
+    threshold_text  VARCHAR(255),
+    amount_value    NUMERIC(14, 2) NOT NULL DEFAULT 0.00,
     requested_by    UUID NOT NULL REFERENCES users(user_id),
     reviewed_by     UUID REFERENCES users(user_id),
     status          VARCHAR(20) NOT NULL DEFAULT 'PENDING'
                     CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED')),
     remarks         TEXT,
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    reviewed_at     TIMESTAMP,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    reviewed_at     TIMESTAMPTZ,
     CONSTRAINT chk_approval_maker_checker CHECK (reviewed_by IS NULL OR requested_by <> reviewed_by)
 );
 
@@ -267,17 +280,34 @@ CREATE TABLE financial_alerts (
     product_id      UUID REFERENCES products(product_id),
     vendor_id       UUID REFERENCES vendors(vendor_id),
     reference_id    UUID,
+    title           VARCHAR(180) NOT NULL,
     message         TEXT NOT NULL,
     old_value       NUMERIC(12, 2),
     new_value       NUMERIC(12, 2),
     status          VARCHAR(25) NOT NULL DEFAULT 'OPEN'
                     CHECK (status IN ('OPEN', 'RESOLVED', 'ACKNOWLEDGED')),
     resolved_by     UUID REFERENCES users(user_id),
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================================
--- 8. LIVE ANALYTICS VIEW: VENDOR RELIABILITY SCORECARD
+-- 8. PERFORMANCE INDEXES
+-- ============================================================================
+
+CREATE INDEX idx_products_category        ON products(sport_category);
+CREATE INDEX idx_vpq_product_id           ON vendor_product_quotes(product_id);
+CREATE INDEX idx_po_vendor_id             ON purchase_orders(vendor_id);
+CREATE INDEX idx_po_status                ON purchase_orders(status);
+CREATE INDEX idx_poi_po_id                ON purchase_order_items(po_id);
+CREATE INDEX idx_gri_receipt_id           ON goods_receipt_items(receipt_id);
+CREATE INDEX idx_so_customer_id           ON sales_orders(customer_id);
+CREATE INDEX idx_so_status                ON sales_orders(status);
+CREATE INDEX idx_soi_order_id             ON sales_order_items(order_id);
+CREATE INDEX idx_approvals_status         ON approval_requests(status);
+CREATE INDEX idx_alerts_status            ON financial_alerts(status);
+
+-- ============================================================================
+-- 9. LIVE VIEW: VENDOR RELIABILITY SCORECARD
 -- ============================================================================
 
 CREATE OR REPLACE VIEW v_vendor_reliability AS
@@ -332,9 +362,7 @@ LEFT JOIN quality_stats qs ON qs.vendor_id = v.vendor_id;
 
 ---
 
-## 4. Stock Shortfall Vendor Comparison Query (Effective Unit Cost)
-
-Powers the clickable shortfall drill-down to expose when a cheaper, high-damage vendor actually costs more per sellable unit:
+## 4. Reference Analytical Query: Stock Shortfall Vendor Comparison
 
 ```sql
 SELECT
@@ -357,7 +385,7 @@ FROM vendor_product_quotes vpq
 JOIN products p ON p.product_id = vpq.product_id
 JOIN vendors v ON v.vendor_id = vpq.vendor_id
 JOIN v_vendor_reliability vr ON vr.vendor_id = v.vendor_id
-WHERE vpq.product_id = :productId
+WHERE vpq.product_id = ?
   AND v.is_active = TRUE
 ORDER BY effective_unit_cost ASC, vr.on_time_rate_pct DESC;
 ```
