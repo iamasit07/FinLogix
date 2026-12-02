@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.finlogix.integration.FinLogixEndToEndTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.249 s -- in com.finlogix.integration.FinLogixEndToEndTest
