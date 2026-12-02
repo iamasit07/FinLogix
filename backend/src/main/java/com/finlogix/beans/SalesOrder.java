@@ -2,7 +2,6 @@ package com.finlogix.beans;
 
 import com.finlogix.enums.DeliveryMode;
 import com.finlogix.enums.SalesOrderStatus;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -11,8 +10,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code sales_orders} and its {@code sales_order_items}.
- * Note: {@code netPayable} is PostgreSQL {@code GENERATED ALWAYS AS (material_subtotal - discount_amount + delivery_charge) STORED}.
+ * Domain entity mapped to {@code sales_orders} and its
+ * {@code sales_order_items}. Note: {@code netPayable} is PostgreSQL
+ * {@code GENERATED ALWAYS AS (material_subtotal - discount_amount + delivery_charge) STORED}.
  */
 public class SalesOrder {
 
@@ -34,20 +34,10 @@ public class SalesOrder {
     public SalesOrder() {
     }
 
-    public SalesOrder(UUID orderId,
-                      String orderNumber,
-                      UUID customerId,
-                      UUID createdBy,
-                      UUID approvedBy,
-                      BigDecimal materialSubtotal,
-                      BigDecimal discountPct,
-                      BigDecimal discountAmount,
-                      DeliveryMode deliveryMode,
-                      BigDecimal deliveryCharge,
-                      BigDecimal netPayable,
-                      SalesOrderStatus status,
-                      OffsetDateTime createdAt,
-                      List<SalesOrderItem> items) {
+    public SalesOrder(UUID orderId, String orderNumber, UUID customerId, UUID createdBy, UUID approvedBy,
+            BigDecimal materialSubtotal, BigDecimal discountPct, BigDecimal discountAmount, DeliveryMode deliveryMode,
+            BigDecimal deliveryCharge, BigDecimal netPayable, SalesOrderStatus status, OffsetDateTime createdAt,
+            List<SalesOrderItem> items) {
         this.orderId = orderId;
         this.orderNumber = orderNumber;
         this.customerId = customerId;

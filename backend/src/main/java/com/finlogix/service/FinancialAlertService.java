@@ -6,13 +6,13 @@ import com.finlogix.dto.SupplyChainShockRequest;
 import com.finlogix.dto.SupplyChainShockResponse;
 import com.finlogix.enums.AlertStatus;
 import com.finlogix.enums.AlertType;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Service contract for financial alert resolution, repricing, and supply-chain shock simulation.
+ * Service contract for financial alert resolution, repricing, and supply-chain
+ * shock simulation.
  */
 public interface FinancialAlertService {
 
@@ -24,7 +24,8 @@ public interface FinancialAlertService {
 
     FinancialAlertResponse acknowledgeAlert(UUID alertId, UUID actingUserId);
 
-    FinancialAlertResponse resolveAlertWithPriceRevision(UUID alertId, RepriceProductRequest request, UUID actingUserId);
+    FinancialAlertResponse resolveAlertWithPriceRevision(UUID alertId, RepriceProductRequest request,
+            UUID actingUserId);
 
     BigDecimal resolvePriceSpikeAndReprice(UUID productId, BigDecimal newSellingPrice, UUID actingUserId);
 

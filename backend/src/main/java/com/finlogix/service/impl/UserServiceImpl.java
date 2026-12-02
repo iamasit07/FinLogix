@@ -18,7 +18,6 @@ import com.finlogix.exceptions.ValidationException;
 import com.finlogix.service.UserService;
 import com.finlogix.util.PasswordHashUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -27,9 +26,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Constructor-injected staff and role management service.
- * Enforces Level 1 (Shop Owner) authority on staff mutations, email and phone uniqueness,
- * valid {@link UserStatus} transitions, and protection of the last active Shop Owner.
+ * Constructor-injected staff and role management service. Enforces Level 1
+ * (Shop Owner) authority on staff mutations, email and phone uniqueness, valid
+ * {@link UserStatus} transitions, and protection of the last active Shop Owner.
  */
 public class UserServiceImpl implements UserService {
 
@@ -159,8 +158,7 @@ public class UserServiceImpl implements UserService {
             Role role = roleDao.findByCode(roleCode)
                     .orElseThrow(() -> new ResourceNotFoundException("Role not found: " + roleCode));
             userDao.assignRole(userId, role.getRoleId());
-            return userDao.findById(userId)
-                    .map(UserResponse::from)
+            return userDao.findById(userId).map(UserResponse::from)
                     .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
         });
     }
@@ -178,18 +176,15 @@ public class UserServiceImpl implements UserService {
             Role role = roleDao.findByCode(roleCode)
                     .orElseThrow(() -> new ResourceNotFoundException("Role not found: " + roleCode));
 
-            List<RoleCode> remainingRoles = existing.getRoles().stream()
-                    .map(Role::getRoleCode)
-                    .filter(code -> code != roleCode)
-                    .toList();
+            List<RoleCode> remainingRoles = existing.getRoles().stream().map(Role::getRoleCode)
+                    .filter(code -> code != roleCode).toList();
             if (remainingRoles.isEmpty()) {
                 throw new ValidationException("Cannot revoke the only remaining role from user: " + userId);
             }
             ensureNotRemovingLastActiveShopOwner(existing, existing.getStatus(), remainingRoles);
 
             userDao.revokeRole(userId, role.getRoleId());
-            return userDao.findById(userId)
-                    .map(UserResponse::from)
+            return userDao.findById(userId).map(UserResponse::from)
                     .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
         });
     }
@@ -197,24 +192,20 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse getUserById(UUID userId) {
         ValidationUtils.requireNonNull(userId, "userId");
-        return userDao.findById(userId)
-                .map(UserResponse::from)
+        return userDao.findById(userId).map(UserResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
     }
 
     @Override
     public UserResponse getUserByEmail(String email) {
         String normalized = ValidationUtils.requireValidEmail(email, "email").toLowerCase(Locale.ROOT);
-        return userDao.findByEmail(normalized)
-                .map(UserResponse::from)
+        return userDao.findByEmail(normalized).map(UserResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found for email: " + normalized));
     }
 
     @Override
     public List<UserResponse> getAllUsers() {
-        return userDao.findAll().stream()
-                .map(UserResponse::from)
-                .toList();
+        return userDao.findAll().stream().map(UserResponse::from).toList();
     }
 
     @Override
@@ -237,14 +228,12 @@ public class UserServiceImpl implements UserService {
 
     private static void validateStatusTransition(UserStatus currentStatus, UserStatus targetStatus) {
         if (currentStatus == UserStatus.REVOKED && targetStatus != UserStatus.REVOKED) {
-            throw new InvalidStateTransitionException(
-                    "Cannot transition REVOKED user back to " + targetStatus + ".");
+            throw new InvalidStateTransitionException("Cannot transition REVOKED user back to " + targetStatus + ".");
         }
     }
 
-    private void ensureNotRemovingLastActiveShopOwner(User targetUser,
-                                                      UserStatus nextStatus,
-                                                      List<RoleCode> nextRoleCodes) {
+    private void ensureNotRemovingLastActiveShopOwner(User targetUser, UserStatus nextStatus,
+            List<RoleCode> nextRoleCodes) {
         boolean currentlyActiveOwner = targetUser.getStatus() == UserStatus.ACTIVE
                 && hasRole(targetUser, RoleCode.ROLE_SHOP_OWNER);
         if (!currentlyActiveOwner) {
@@ -257,8 +246,7 @@ public class UserServiceImpl implements UserService {
         }
 
         boolean anotherActiveOwnerExists = userDao.findAll().stream()
-                .anyMatch(u -> !u.getUserId().equals(targetUser.getUserId())
-                        && u.getStatus() == UserStatus.ACTIVE
+                .anyMatch(u -> !u.getUserId().equals(targetUser.getUserId()) && u.getStatus() == UserStatus.ACTIVE
                         && hasRole(u, RoleCode.ROLE_SHOP_OWNER));
         if (!anotherActiveOwnerExists) {
             throw new BusinessRuleException(

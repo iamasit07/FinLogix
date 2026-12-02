@@ -1,7 +1,6 @@
 package com.finlogix.dao;
 
 import com.finlogix.beans.Vendor;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

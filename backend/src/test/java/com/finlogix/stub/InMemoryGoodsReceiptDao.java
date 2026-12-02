@@ -6,7 +6,6 @@ import com.finlogix.dao.GoodsReceiptDao;
 import com.finlogix.enums.GoodsReceiptIssueTag;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
-
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -32,7 +31,9 @@ public class InMemoryGoodsReceiptDao implements GoodsReceiptDao {
             throw new DuplicateResourceException("Goods receipt already exists for PO: " + goodsReceipt.getPoId());
         }
         UUID receiptId = goodsReceipt.getReceiptId() != null ? goodsReceipt.getReceiptId() : UUID.randomUUID();
-        OffsetDateTime createdAt = goodsReceipt.getCreatedAt() != null ? goodsReceipt.getCreatedAt() : OffsetDateTime.now();
+        OffsetDateTime createdAt = goodsReceipt.getCreatedAt() != null
+                ? goodsReceipt.getCreatedAt()
+                : OffsetDateTime.now();
 
         List<GoodsReceiptItem> storedItems = new ArrayList<>();
         if (goodsReceipt.getItems() != null) {
@@ -43,33 +44,15 @@ public class InMemoryGoodsReceiptDao implements GoodsReceiptDao {
                 }
                 UUID itemId = item.getReceiptItemId() != null ? item.getReceiptItemId() : UUID.randomUUID();
                 int usableQty = item.getReceivedQty() - item.getDamagedQty();
-                GoodsReceiptIssueTag tag = item.getIssueTag() != null
-                        ? item.getIssueTag()
-                        : GoodsReceiptIssueTag.NONE;
-                storedItems.add(new GoodsReceiptItem(
-                        itemId,
-                        receiptId,
-                        item.getPoItemId(),
-                        item.getReceivedQty(),
-                        item.getDamagedQty(),
-                        usableQty,
-                        tag
-                ));
+                GoodsReceiptIssueTag tag = item.getIssueTag() != null ? item.getIssueTag() : GoodsReceiptIssueTag.NONE;
+                storedItems.add(new GoodsReceiptItem(itemId, receiptId, item.getPoItemId(), item.getReceivedQty(),
+                        item.getDamagedQty(), usableQty, tag));
             }
         }
 
-        GoodsReceipt stored = new GoodsReceipt(
-                receiptId,
-                goodsReceipt.getPoId(),
-                goodsReceipt.getReceivedBy(),
-                goodsReceipt.getReceiptRefNumber(),
-                goodsReceipt.getDocumentUrl(),
-                goodsReceipt.getActualReceivedDate(),
-                goodsReceipt.getDelayDays(),
-                goodsReceipt.getRemarks(),
-                createdAt,
-                storedItems
-        );
+        GoodsReceipt stored = new GoodsReceipt(receiptId, goodsReceipt.getPoId(), goodsReceipt.getReceivedBy(),
+                goodsReceipt.getReceiptRefNumber(), goodsReceipt.getDocumentUrl(), goodsReceipt.getActualReceivedDate(),
+                goodsReceipt.getDelayDays(), goodsReceipt.getRemarks(), createdAt, storedItems);
         store.put(receiptId, stored);
         return copy(stored);
     }
@@ -82,9 +65,7 @@ public class InMemoryGoodsReceiptDao implements GoodsReceiptDao {
 
     @Override
     public Optional<GoodsReceipt> findByPoId(UUID poId) {
-        return store.values().stream()
-                .filter(gr -> gr.getPoId().equals(poId))
-                .findFirst()
+        return store.values().stream().filter(gr -> gr.getPoId().equals(poId)).findFirst()
                 .map(InMemoryGoodsReceiptDao::copy);
     }
 
@@ -98,27 +79,12 @@ public class InMemoryGoodsReceiptDao implements GoodsReceiptDao {
     }
 
     private static GoodsReceipt copy(GoodsReceipt gr) {
-        List<GoodsReceiptItem> copiedItems = gr.getItems().stream()
-                .map(i -> new GoodsReceiptItem(
-                        i.getReceiptItemId(),
-                        i.getReceiptId(),
-                        i.getPoItemId(),
-                        i.getReceivedQty(),
-                        i.getDamagedQty(),
-                        i.getUsableQty(),
-                        i.getIssueTag()))
+        List<GoodsReceiptItem> copiedItems = gr
+                .getItems().stream().map(i -> new GoodsReceiptItem(i.getReceiptItemId(), i.getReceiptId(),
+                        i.getPoItemId(), i.getReceivedQty(), i.getDamagedQty(), i.getUsableQty(), i.getIssueTag()))
                 .toList();
-        return new GoodsReceipt(
-                gr.getReceiptId(),
-                gr.getPoId(),
-                gr.getReceivedBy(),
-                gr.getReceiptRefNumber(),
-                gr.getDocumentUrl(),
-                gr.getActualReceivedDate(),
-                gr.getDelayDays(),
-                gr.getRemarks(),
-                gr.getCreatedAt(),
-                copiedItems
-        );
+        return new GoodsReceipt(gr.getReceiptId(), gr.getPoId(), gr.getReceivedBy(), gr.getReceiptRefNumber(),
+                gr.getDocumentUrl(), gr.getActualReceivedDate(), gr.getDelayDays(), gr.getRemarks(), gr.getCreatedAt(),
+                copiedItems);
     }
 }

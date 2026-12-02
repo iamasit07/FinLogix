@@ -3,7 +3,6 @@ package com.finlogix.dto;
 import com.finlogix.beans.SalesOrder;
 import com.finlogix.enums.DeliveryMode;
 import com.finlogix.enums.SalesOrderStatus;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -29,20 +28,10 @@ public class SalesOrderResponse {
     private final OffsetDateTime createdAt;
     private final List<SalesOrderItemResponse> items;
 
-    public SalesOrderResponse(UUID orderId,
-                              String orderNumber,
-                              UUID customerId,
-                              UUID createdBy,
-                              UUID approvedBy,
-                              BigDecimal materialSubtotal,
-                              BigDecimal discountPct,
-                              BigDecimal discountAmount,
-                              DeliveryMode deliveryMode,
-                              BigDecimal deliveryCharge,
-                              BigDecimal netPayable,
-                              SalesOrderStatus status,
-                              OffsetDateTime createdAt,
-                              List<SalesOrderItemResponse> items) {
+    public SalesOrderResponse(UUID orderId, String orderNumber, UUID customerId, UUID createdBy, UUID approvedBy,
+            BigDecimal materialSubtotal, BigDecimal discountPct, BigDecimal discountAmount, DeliveryMode deliveryMode,
+            BigDecimal deliveryCharge, BigDecimal netPayable, SalesOrderStatus status, OffsetDateTime createdAt,
+            List<SalesOrderItemResponse> items) {
         this.orderId = orderId;
         this.orderNumber = orderNumber;
         this.customerId = customerId;
@@ -63,22 +52,10 @@ public class SalesOrderResponse {
         List<SalesOrderItemResponse> itemResponses = order.getItems() == null
                 ? List.of()
                 : order.getItems().stream().map(SalesOrderItemResponse::from).toList();
-        return new SalesOrderResponse(
-                order.getOrderId(),
-                order.getOrderNumber(),
-                order.getCustomerId(),
-                order.getCreatedBy(),
-                order.getApprovedBy(),
-                order.getMaterialSubtotal(),
-                order.getDiscountPct(),
-                order.getDiscountAmount(),
-                order.getDeliveryMode(),
-                order.getDeliveryCharge(),
-                order.getNetPayable(),
-                order.getStatus(),
-                order.getCreatedAt(),
-                itemResponses
-        );
+        return new SalesOrderResponse(order.getOrderId(), order.getOrderNumber(), order.getCustomerId(),
+                order.getCreatedBy(), order.getApprovedBy(), order.getMaterialSubtotal(), order.getDiscountPct(),
+                order.getDiscountAmount(), order.getDeliveryMode(), order.getDeliveryCharge(), order.getNetPayable(),
+                order.getStatus(), order.getCreatedAt(), itemResponses);
     }
 
     public UUID getOrderId() {

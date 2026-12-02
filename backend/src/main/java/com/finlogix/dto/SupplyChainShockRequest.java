@@ -4,7 +4,8 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Input parameters for running a supplier-inflation and vendor-defect shock simulation.
+ * Input parameters for running a supplier-inflation and vendor-defect shock
+ * simulation.
  */
 public class SupplyChainShockRequest {
 
@@ -15,9 +16,7 @@ public class SupplyChainShockRequest {
     public SupplyChainShockRequest() {
     }
 
-    public SupplyChainShockRequest(UUID productId,
-                                   BigDecimal supplierInflationPct,
-                                   BigDecimal vendorDefectPct) {
+    public SupplyChainShockRequest(UUID productId, BigDecimal supplierInflationPct, BigDecimal vendorDefectPct) {
         this.productId = productId;
         this.supplierInflationPct = supplierInflationPct;
         this.vendorDefectPct = vendorDefectPct;

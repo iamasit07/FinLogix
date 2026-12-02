@@ -6,7 +6,6 @@ import com.finlogix.config.TransactionManager;
 import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.GoodsReceiptDao;
 import com.finlogix.enums.GoodsReceiptIssueTag;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,8 +16,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link GoodsReceiptDao}.
- * Omits PostgreSQL generated column {@code usable_qty} on {@code INSERT}.
+ * Plain JDBC implementation of {@link GoodsReceiptDao}. Omits PostgreSQL
+ * generated column {@code usable_qty} on {@code INSERT}.
  */
 public class JdbcGoodsReceiptDao extends BaseDao implements GoodsReceiptDao {
 
@@ -134,7 +133,8 @@ public class JdbcGoodsReceiptDao extends BaseDao implements GoodsReceiptDao {
     }
 
     private List<GoodsReceiptItem> fetchItemsForReceipt(Connection conn, UUID receiptId) throws SQLException {
-        String sql = "SELECT " + RECEIPT_ITEM_COLUMNS + " FROM goods_receipt_items WHERE receipt_id = ? ORDER BY receipt_item_id ASC";
+        String sql = "SELECT " + RECEIPT_ITEM_COLUMNS
+                + " FROM goods_receipt_items WHERE receipt_id = ? ORDER BY receipt_item_id ASC";
         List<GoodsReceiptItem> items = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             setUuid(ps, 1, receiptId);
@@ -148,29 +148,15 @@ public class JdbcGoodsReceiptDao extends BaseDao implements GoodsReceiptDao {
     }
 
     private GoodsReceipt mapRow(ResultSet rs) throws SQLException {
-        return new GoodsReceipt(
-                getUuid(rs, "receipt_id"),
-                getUuid(rs, "po_id"),
-                getUuid(rs, "received_by"),
-                rs.getString("receipt_ref_number"),
-                rs.getString("document_url"),
-                getLocalDate(rs, "actual_received_date"),
-                rs.getInt("delay_days"),
-                rs.getString("remarks"),
-                getOffsetDateTime(rs, "created_at"),
-                List.of()
-        );
+        return new GoodsReceipt(getUuid(rs, "receipt_id"), getUuid(rs, "po_id"), getUuid(rs, "received_by"),
+                rs.getString("receipt_ref_number"), rs.getString("document_url"),
+                getLocalDate(rs, "actual_received_date"), rs.getInt("delay_days"), rs.getString("remarks"),
+                getOffsetDateTime(rs, "created_at"), List.of());
     }
 
     private GoodsReceiptItem mapItemRow(ResultSet rs) throws SQLException {
-        return new GoodsReceiptItem(
-                getUuid(rs, "receipt_item_id"),
-                getUuid(rs, "receipt_id"),
-                getUuid(rs, "po_item_id"),
-                rs.getInt("received_qty"),
-                rs.getInt("damaged_qty"),
-                rs.getInt("usable_qty"),
-                getEnum(rs, "issue_tag", GoodsReceiptIssueTag.class)
-        );
+        return new GoodsReceiptItem(getUuid(rs, "receipt_item_id"), getUuid(rs, "receipt_id"),
+                getUuid(rs, "po_item_id"), rs.getInt("received_qty"), rs.getInt("damaged_qty"), rs.getInt("usable_qty"),
+                getEnum(rs, "issue_tag", GoodsReceiptIssueTag.class));
     }
 }

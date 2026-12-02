@@ -38,7 +38,6 @@ import com.finlogix.service.SalesService;
 import com.finlogix.util.CodeGenerator;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,9 +47,9 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * Constructor-injected sales order service enforcing B2B credit limits,
- * Walk-In delivery normalization, discount policy gating, deadlock-free stock deduction,
- * and low-stock alert creation.
+ * Constructor-injected sales order service enforcing B2B credit limits, Walk-In
+ * delivery normalization, discount policy gating, deadlock-free stock
+ * deduction, and low-stock alert creation.
  */
 public class SalesServiceImpl implements SalesService {
 
@@ -65,14 +64,9 @@ public class SalesServiceImpl implements SalesService {
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public SalesServiceImpl(SalesOrderDao salesOrderDao,
-                            CustomerDao customerDao,
-                            ProductDao productDao,
-                            ShopPolicyDao shopPolicyDao,
-                            ApprovalRequestDao approvalRequestDao,
-                            FinancialAlertDao financialAlertDao,
-                            UserDao userDao,
-                            TransactionManager transactionManager) {
+    public SalesServiceImpl(SalesOrderDao salesOrderDao, CustomerDao customerDao, ProductDao productDao,
+            ShopPolicyDao shopPolicyDao, ApprovalRequestDao approvalRequestDao, FinancialAlertDao financialAlertDao,
+            UserDao userDao, TransactionManager transactionManager) {
         this.salesOrderDao = Objects.requireNonNull(salesOrderDao, "salesOrderDao must not be null");
         this.customerDao = Objects.requireNonNull(customerDao, "customerDao must not be null");
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
@@ -93,17 +87,18 @@ public class SalesServiceImpl implements SalesService {
         String orderNumber = CodeGenerator.resolveOrGenerateSalesOrderNumber(request.getOrderNumber());
 
         BigDecimal rawDiscountPct = request.getDiscountPct() == null ? MoneyUtils.ZERO : request.getDiscountPct();
-        BigDecimal discountPct = MoneyUtils.scale(
-                ValidationUtils.requireRange(rawDiscountPct, BigDecimal.ZERO, ONE_HUNDRED, "discountPct"));
+        BigDecimal discountPct = MoneyUtils
+                .scale(ValidationUtils.requireRange(rawDiscountPct, BigDecimal.ZERO, ONE_HUNDRED, "discountPct"));
 
-        BigDecimal rawDeliveryCharge = request.getDeliveryCharge() == null ? MoneyUtils.ZERO : request.getDeliveryCharge();
-        BigDecimal validatedDeliveryCharge = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(rawDeliveryCharge, "deliveryCharge"));
+        BigDecimal rawDeliveryCharge = request.getDeliveryCharge() == null
+                ? MoneyUtils.ZERO
+                : request.getDeliveryCharge();
+        BigDecimal validatedDeliveryCharge = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(rawDeliveryCharge, "deliveryCharge"));
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId,
-                    RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
 
             Customer customer = customerDao.findByIdForUpdate(customerId)
                     .orElseThrow(() -> new ResourceNotFoundException("Customer not found: " + customerId));
@@ -143,8 +138,8 @@ public class SalesServiceImpl implements SalesService {
                 BigDecimal rawSellingPrice = lineReq.getUnitSellingPrice() != null
                         ? lineReq.getUnitSellingPrice()
                         : product.getSellingPrice();
-                BigDecimal unitSellingPrice = MoneyUtils.scale(
-                        ValidationUtils.requirePositive(rawSellingPrice, "unitSellingPrice"));
+                BigDecimal unitSellingPrice = MoneyUtils
+                        .scale(ValidationUtils.requirePositive(rawSellingPrice, "unitSellingPrice"));
                 BigDecimal unitCostSnapshot = MoneyUtils.scale(product.getLandedCost());
 
                 BigDecimal lineTotal = MoneyUtils.multiply(unitSellingPrice, BigDecimal.valueOf(quantity));
@@ -160,17 +155,15 @@ public class SalesServiceImpl implements SalesService {
             materialSubtotal = MoneyUtils.scale(materialSubtotal);
 
             BigDecimal discountAmount = MoneyUtils.percentageOf(materialSubtotal, discountPct);
-            BigDecimal expectedNetPayable = MoneyUtils.scale(
-                    materialSubtotal.subtract(discountAmount).add(effectiveDeliveryCharge));
+            BigDecimal expectedNetPayable = MoneyUtils
+                    .scale(materialSubtotal.subtract(discountAmount).add(effectiveDeliveryCharge));
 
             if (customer.getCustomerType() == CustomerType.B2B) {
                 BigDecimal openExposure = salesOrderDao.calculateOpenCustomerExposure(customerId);
                 BigDecimal projectedExposure = openExposure.add(expectedNetPayable);
                 if (projectedExposure.compareTo(customer.getCreditLimit()) > 0) {
-                    throw new CreditLimitExceededException(
-                            "B2B credit limit exceeded: openExposure=" + openExposure
-                                    + ", orderNetPayable=" + expectedNetPayable
-                                    + ", creditLimit=" + customer.getCreditLimit());
+                    throw new CreditLimitExceededException("B2B credit limit exceeded: openExposure=" + openExposure
+                            + ", orderNetPayable=" + expectedNetPayable + ", creditLimit=" + customer.getCreditLimit());
                 }
             }
 
@@ -203,8 +196,8 @@ public class SalesServiceImpl implements SalesService {
                 approval.setEntityId(createdOrder.getOrderId());
                 approval.setDisplayRef(createdOrder.getOrderNumber());
                 approval.setTriggerReason(ApprovalTriggerReason.DISCOUNT_CAP_EXCEEDED);
-                approval.setThresholdText(String.format("Discount %s%% > %s%% Max Cap",
-                        discountPct, policy.getMaxDiscountPct()));
+                approval.setThresholdText(
+                        String.format("Discount %s%% > %s%% Max Cap", discountPct, policy.getMaxDiscountPct()));
                 approval.setAmountValue(createdOrder.getNetPayable());
                 approval.setRequestedBy(actingUserId);
                 approval.setStatus(ApprovalStatus.PENDING);
@@ -220,19 +213,19 @@ public class SalesServiceImpl implements SalesService {
         ValidationUtils.requireNonNull(orderId, "orderId");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_SALES_OFFICER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_SALES_OFFICER);
 
             SalesOrder order = salesOrderDao.findByIdForUpdate(orderId)
                     .orElseThrow(() -> new ResourceNotFoundException("SalesOrder not found: " + orderId));
 
-            if (order.getStatus() != SalesOrderStatus.AUTO_APPROVED
-                    && order.getStatus() != SalesOrderStatus.APPROVED) {
-                throw new InvalidStateTransitionException(
-                        "SalesOrder " + order.getOrderNumber() + " cannot be completed from status " + order.getStatus());
+            if (order.getStatus() != SalesOrderStatus.AUTO_APPROVED && order.getStatus() != SalesOrderStatus.APPROVED) {
+                throw new InvalidStateTransitionException("SalesOrder " + order.getOrderNumber()
+                        + " cannot be completed from status " + order.getStatus());
             }
 
-            // Deadlock-free deterministic locking: distinct productIds sorted ascending UUID
+            // Deadlock-free deterministic locking: distinct productIds sorted ascending
+            // UUID
             Map<UUID, Integer> qtyByProduct = new TreeMap<>();
             for (SalesOrderItem item : order.getItems()) {
                 qtyByProduct.merge(item.getProductId(), item.getQuantity(), Integer::sum);
@@ -245,9 +238,8 @@ public class SalesServiceImpl implements SalesService {
                 Product locked = productDao.findByIdForUpdate(productId)
                         .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
                 if (locked.getAvailableQty() < orderedQty) {
-                    throw new InsufficientStockException(
-                            "Insufficient stock for SKU " + locked.getSkuCode()
-                                    + ": available=" + locked.getAvailableQty() + ", requested=" + orderedQty);
+                    throw new InsufficientStockException("Insufficient stock for SKU " + locked.getSkuCode()
+                            + ": available=" + locked.getAvailableQty() + ", requested=" + orderedQty);
                 }
                 lockedProducts.put(productId, locked);
             }
@@ -258,8 +250,8 @@ public class SalesServiceImpl implements SalesService {
                 updatedProducts.add(updated);
             }
 
-            SalesOrder completed = salesOrderDao.updateStatus(
-                    orderId, SalesOrderStatus.COMPLETED, order.getApprovedBy());
+            SalesOrder completed = salesOrderDao.updateStatus(orderId, SalesOrderStatus.COMPLETED,
+                    order.getApprovedBy());
 
             for (Product product : updatedProducts) {
                 if (product.getAvailableQty() < product.getReorderPoint()
@@ -269,9 +261,9 @@ public class SalesServiceImpl implements SalesService {
                     alert.setProductId(product.getProductId());
                     alert.setReferenceId(completed.getOrderId());
                     alert.setTitle("Low Stock Alert: " + product.getSkuCode());
-                    alert.setMessage(String.format(
-                            "Available stock (%d) dropped below reorder point (%d) after completing %s.",
-                            product.getAvailableQty(), product.getReorderPoint(), completed.getOrderNumber()));
+                    alert.setMessage(
+                            String.format("Available stock (%d) dropped below reorder point (%d) after completing %s.",
+                                    product.getAvailableQty(), product.getReorderPoint(), completed.getOrderNumber()));
                     alert.setOldValue(BigDecimal.valueOf(product.getReorderPoint()));
                     alert.setNewValue(BigDecimal.valueOf(product.getAvailableQty()));
                     alert.setStatus(AlertStatus.OPEN);
@@ -288,9 +280,8 @@ public class SalesServiceImpl implements SalesService {
         ValidationUtils.requireNonNull(orderId, "orderId");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId,
-                    RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
 
             SalesOrder order = salesOrderDao.findByIdForUpdate(orderId)
                     .orElseThrow(() -> new ResourceNotFoundException("SalesOrder not found: " + orderId));
@@ -298,15 +289,14 @@ public class SalesServiceImpl implements SalesService {
             if (order.getStatus() != SalesOrderStatus.PENDING_APPROVAL
                     && order.getStatus() != SalesOrderStatus.AUTO_APPROVED
                     && order.getStatus() != SalesOrderStatus.APPROVED) {
-                throw new InvalidStateTransitionException(
-                        "SalesOrder " + order.getOrderNumber() + " cannot be cancelled from status " + order.getStatus());
+                throw new InvalidStateTransitionException("SalesOrder " + order.getOrderNumber()
+                        + " cannot be cancelled from status " + order.getStatus());
             }
 
-            SalesOrder cancelled = salesOrderDao.updateStatus(
-                    orderId, SalesOrderStatus.CANCELLED, order.getApprovedBy());
+            SalesOrder cancelled = salesOrderDao.updateStatus(orderId, SalesOrderStatus.CANCELLED,
+                    order.getApprovedBy());
 
-            approvalRequestDao.rejectPendingForEntity(
-                    ApprovalEntityType.SALES_ORDER, orderId, "SO Cancelled");
+            approvalRequestDao.rejectPendingForEntity(ApprovalEntityType.SALES_ORDER, orderId, "SO Cancelled");
 
             return SalesOrderResponse.from(cancelled);
         });
@@ -315,15 +305,12 @@ public class SalesServiceImpl implements SalesService {
     @Override
     public SalesOrderResponse getSalesOrderById(UUID orderId) {
         ValidationUtils.requireNonNull(orderId, "orderId");
-        return salesOrderDao.findById(orderId)
-                .map(SalesOrderResponse::from)
+        return salesOrderDao.findById(orderId).map(SalesOrderResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("SalesOrder not found: " + orderId));
     }
 
     @Override
     public List<SalesOrderResponse> getSalesOrders(SalesOrderStatus statusFilter) {
-        return salesOrderDao.findAll(statusFilter).stream()
-                .map(SalesOrderResponse::from)
-                .toList();
+        return salesOrderDao.findAll(statusFilter).stream().map(SalesOrderResponse::from).toList();
     }
 }

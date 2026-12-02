@@ -20,15 +20,14 @@ import com.finlogix.exceptions.ValidationException;
 import com.finlogix.service.FinancialAlertService;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Constructor-injected financial alert management, margin-preserving reprice calculation,
- * and supply-chain shock simulation service.
+ * Constructor-injected financial alert management, margin-preserving reprice
+ * calculation, and supply-chain shock simulation service.
  */
 public class FinancialAlertServiceImpl implements FinancialAlertService {
 
@@ -39,10 +38,8 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public FinancialAlertServiceImpl(FinancialAlertDao financialAlertDao,
-                                     ProductDao productDao,
-                                     UserDao userDao,
-                                     TransactionManager transactionManager) {
+    public FinancialAlertServiceImpl(FinancialAlertDao financialAlertDao, ProductDao productDao, UserDao userDao,
+            TransactionManager transactionManager) {
         this.financialAlertDao = Objects.requireNonNull(financialAlertDao, "financialAlertDao must not be null");
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao must not be null");
@@ -51,19 +48,14 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
 
     @Override
     public List<FinancialAlertResponse> getOpenAlerts() {
-        return financialAlertDao.findByStatus(AlertStatus.OPEN).stream()
-                .map(FinancialAlertResponse::from)
-                .toList();
+        return financialAlertDao.findByStatus(AlertStatus.OPEN).stream().map(FinancialAlertResponse::from).toList();
     }
 
     @Override
-    public List<FinancialAlertResponse> getAlerts(AlertStatus status,
-                                                  AlertType alertType,
-                                                  UUID productId,
-                                                  UUID vendorId) {
+    public List<FinancialAlertResponse> getAlerts(AlertStatus status, AlertType alertType, UUID productId,
+            UUID vendorId) {
         return financialAlertDao.findFiltered(status, alertType, productId, vendorId).stream()
-                .map(FinancialAlertResponse::from)
-                .toList();
+                .map(FinancialAlertResponse::from).toList();
     }
 
     @Override
@@ -76,13 +68,11 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
         return transitionAlertStatus(alertId, AlertStatus.ACKNOWLEDGED, actingUserId);
     }
 
-    private FinancialAlertResponse transitionAlertStatus(UUID alertId,
-                                                         AlertStatus targetStatus,
-                                                         UUID actingUserId) {
+    private FinancialAlertResponse transitionAlertStatus(UUID alertId, AlertStatus targetStatus, UUID actingUserId) {
         ValidationUtils.requireNonNull(alertId, "alertId");
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT);
 
             FinancialAlert alert = financialAlertDao.findByIdForUpdate(alertId)
                     .orElseThrow(() -> new ResourceNotFoundException("FinancialAlert not found: " + alertId));
@@ -91,23 +81,21 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
                         "Alert " + alertId + " is already in status " + alert.getStatus());
             }
 
-            return FinancialAlertResponse.from(
-                    financialAlertDao.updateStatus(alertId, targetStatus, actingUserId));
+            return FinancialAlertResponse.from(financialAlertDao.updateStatus(alertId, targetStatus, actingUserId));
         });
     }
 
     @Override
-    public FinancialAlertResponse resolveAlertWithPriceRevision(UUID alertId,
-                                                                RepriceProductRequest request,
-                                                                UUID actingUserId) {
+    public FinancialAlertResponse resolveAlertWithPriceRevision(UUID alertId, RepriceProductRequest request,
+            UUID actingUserId) {
         ValidationUtils.requireNonNull(alertId, "alertId");
         ValidationUtils.requireNonNull(request, "repriceProductRequest");
-        BigDecimal scaledPrice = MoneyUtils.scale(
-                ValidationUtils.requirePositive(request.getNewSellingPrice(), "newSellingPrice"));
+        BigDecimal scaledPrice = MoneyUtils
+                .scale(ValidationUtils.requirePositive(request.getNewSellingPrice(), "newSellingPrice"));
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT);
 
             FinancialAlert alert = financialAlertDao.findByIdForUpdate(alertId)
                     .orElseThrow(() -> new ResourceNotFoundException("FinancialAlert not found: " + alertId));
@@ -124,8 +112,8 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
             product.setSellingPrice(scaledPrice);
             productDao.update(product);
 
-            FinancialAlert updated = financialAlertDao.updateResolution(
-                    alertId, AlertStatus.RESOLVED, actingUserId, scaledPrice);
+            FinancialAlert updated = financialAlertDao.updateResolution(alertId, AlertStatus.RESOLVED, actingUserId,
+                    scaledPrice);
             return FinancialAlertResponse.from(updated);
         });
     }
@@ -133,12 +121,11 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
     @Override
     public BigDecimal resolvePriceSpikeAndReprice(UUID productId, BigDecimal newSellingPrice, UUID actingUserId) {
         ValidationUtils.requireNonNull(productId, "productId");
-        BigDecimal scaledPrice = MoneyUtils.scale(
-                ValidationUtils.requirePositive(newSellingPrice, "newSellingPrice"));
+        BigDecimal scaledPrice = MoneyUtils.scale(ValidationUtils.requirePositive(newSellingPrice, "newSellingPrice"));
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT);
 
             Product product = productDao.findByIdForUpdate(productId)
                     .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
@@ -155,10 +142,9 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
     public SupplyChainShockResponse simulateSupplyChainShock(SupplyChainShockRequest request) {
         ValidationUtils.requireNonNull(request, "supplyChainShockRequest");
         UUID productId = ValidationUtils.requireNonNull(request.getProductId(), "productId");
-        BigDecimal inflationPct = ValidationUtils.requireNonNegative(
-                request.getSupplierInflationPct(), "supplierInflationPct");
-        BigDecimal defectPct = ValidationUtils.requireNonNegative(
-                request.getVendorDefectPct(), "vendorDefectPct");
+        BigDecimal inflationPct = ValidationUtils.requireNonNegative(request.getSupplierInflationPct(),
+                "supplierInflationPct");
+        BigDecimal defectPct = ValidationUtils.requireNonNegative(request.getVendorDefectPct(), "vendorDefectPct");
         if (defectPct.compareTo(MoneyUtils.ONE_HUNDRED) >= 0) {
             throw new ValidationException("vendorDefectPct must be < 100.");
         }
@@ -169,15 +155,15 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
         BigDecimal currentCost = MoneyUtils.scale(product.getLandedCost());
         BigDecimal currentPrice = MoneyUtils.scale(product.getSellingPrice());
 
-        BigDecimal inflationMultiplier = BigDecimal.ONE.add(
-                MoneyUtils.divideIntermediate(inflationPct, MoneyUtils.ONE_HUNDRED));
+        BigDecimal inflationMultiplier = BigDecimal.ONE
+                .add(MoneyUtils.divideIntermediate(inflationPct, MoneyUtils.ONE_HUNDRED));
         BigDecimal inflatedCostIntermediate = currentCost.multiply(inflationMultiplier);
         BigDecimal inflatedCost = MoneyUtils.scale(inflatedCostIntermediate);
 
-        BigDecimal defectDivisor = BigDecimal.ONE.subtract(
-                MoneyUtils.divideIntermediate(defectPct, MoneyUtils.ONE_HUNDRED));
-        BigDecimal effectiveUnitCostIntermediate = MoneyUtils.divideIntermediate(
-                inflatedCostIntermediate, defectDivisor);
+        BigDecimal defectDivisor = BigDecimal.ONE
+                .subtract(MoneyUtils.divideIntermediate(defectPct, MoneyUtils.ONE_HUNDRED));
+        BigDecimal effectiveUnitCostIntermediate = MoneyUtils.divideIntermediate(inflatedCostIntermediate,
+                defectDivisor);
         BigDecimal effectiveUnitCost = MoneyUtils.scale(effectiveUnitCostIntermediate);
 
         BigDecimal erodedMarginPct = currentPrice.compareTo(BigDecimal.ZERO) > 0
@@ -187,30 +173,21 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
                 : MoneyUtils.ZERO;
 
         BigDecimal baseMarginRatio = computeBaseMarginRatio(currentPrice, currentCost);
-        BigDecimal recommendedPrice = MoneyUtils.max(
-                currentPrice,
+        BigDecimal recommendedPrice = MoneyUtils.max(currentPrice,
                 MoneyUtils.divide(effectiveUnitCostIntermediate, BigDecimal.ONE.subtract(baseMarginRatio)));
 
-        return new SupplyChainShockResponse(
-                product.getProductId(),
-                product.getSkuCode(),
-                currentCost,
-                currentPrice,
-                inflatedCost,
-                effectiveUnitCost,
-                erodedMarginPct,
-                recommendedPrice
-        );
+        return new SupplyChainShockResponse(product.getProductId(), product.getSkuCode(), currentCost, currentPrice,
+                inflatedCost, effectiveUnitCost, erodedMarginPct, recommendedPrice);
     }
 
     /**
-     * Margin-preserving recommended reprice formula from {@code docs/business-logic.md}:
+     * Margin-preserving recommended reprice formula from
+     * {@code docs/business-logic.md}:
      * {@code MAX(currentSellingPrice, ROUND(spikeCost / (1 - baseMarginRatio), 2, HALF_UP))},
      * using {@code 0.25} fallback when {@code baseMarginRatio <= 0}.
      */
-    public static BigDecimal calculateRecommendedReprice(BigDecimal currentSellingPrice,
-                                                         BigDecimal baseCost,
-                                                         BigDecimal spikeCost) {
+    public static BigDecimal calculateRecommendedReprice(BigDecimal currentSellingPrice, BigDecimal baseCost,
+            BigDecimal spikeCost) {
         ValidationUtils.requireNonNegative(currentSellingPrice, "currentSellingPrice");
         ValidationUtils.requireNonNegative(baseCost, "baseCost");
         ValidationUtils.requirePositive(spikeCost, "spikeCost");
@@ -224,8 +201,7 @@ public class FinancialAlertServiceImpl implements FinancialAlertService {
         if (currentSellingPrice.compareTo(BigDecimal.ZERO) <= 0) {
             return DEFAULT_MARGIN_RATIO;
         }
-        BigDecimal ratio = MoneyUtils.divideIntermediate(
-                currentSellingPrice.subtract(baseCost), currentSellingPrice);
+        BigDecimal ratio = MoneyUtils.divideIntermediate(currentSellingPrice.subtract(baseCost), currentSellingPrice);
         return ratio.compareTo(BigDecimal.ZERO) <= 0 ? DEFAULT_MARGIN_RATIO : ratio;
     }
 }

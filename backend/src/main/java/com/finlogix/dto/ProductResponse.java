@@ -2,13 +2,13 @@ package com.finlogix.dto;
 
 import com.finlogix.beans.Product;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
 /**
- * Response DTO representing a catalog product and its shortfall/margin indicators.
+ * Response DTO representing a catalog product and its shortfall/margin
+ * indicators.
  */
 public class ProductResponse {
 
@@ -30,23 +30,10 @@ public class ProductResponse {
     private final boolean active;
     private final OffsetDateTime updatedAt;
 
-    public ProductResponse(UUID productId,
-                           String skuCode,
-                           String productName,
-                           String brand,
-                           String sportCategory,
-                           String sizeSpec,
-                           String unitOfMeasure,
-                           int availableQty,
-                           int safetyBuffer,
-                           int reorderPoint,
-                           BigDecimal landedCost,
-                           BigDecimal sellingPrice,
-                           BigDecimal unitMarginPct,
-                           boolean lowStock,
-                           long version,
-                           boolean active,
-                           OffsetDateTime updatedAt) {
+    public ProductResponse(UUID productId, String skuCode, String productName, String brand, String sportCategory,
+            String sizeSpec, String unitOfMeasure, int availableQty, int safetyBuffer, int reorderPoint,
+            BigDecimal landedCost, BigDecimal sellingPrice, BigDecimal unitMarginPct, boolean lowStock, long version,
+            boolean active, OffsetDateTime updatedAt) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;
@@ -74,25 +61,10 @@ public class ProductResponse {
                 : MoneyUtils.ZERO;
         boolean isLowStock = product.isActive() && product.getAvailableQty() < product.getReorderPoint();
 
-        return new ProductResponse(
-                product.getProductId(),
-                product.getSkuCode(),
-                product.getProductName(),
-                product.getBrand(),
-                product.getSportCategory(),
-                product.getSizeSpec(),
-                product.getUnitOfMeasure(),
-                product.getAvailableQty(),
-                product.getSafetyBuffer(),
-                product.getReorderPoint(),
-                cost,
-                selling,
-                marginPct,
-                isLowStock,
-                product.getVersion(),
-                product.isActive(),
-                product.getUpdatedAt()
-        );
+        return new ProductResponse(product.getProductId(), product.getSkuCode(), product.getProductName(),
+                product.getBrand(), product.getSportCategory(), product.getSizeSpec(), product.getUnitOfMeasure(),
+                product.getAvailableQty(), product.getSafetyBuffer(), product.getReorderPoint(), cost, selling,
+                marginPct, isLowStock, product.getVersion(), product.isActive(), product.getUpdatedAt());
     }
 
     public UUID getProductId() {

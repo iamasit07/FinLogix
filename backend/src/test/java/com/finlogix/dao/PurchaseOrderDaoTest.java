@@ -1,5 +1,10 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Product;
 import com.finlogix.beans.PurchaseOrder;
 import com.finlogix.beans.PurchaseOrderItem;
@@ -20,28 +25,21 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class PurchaseOrderDaoTest extends TestDbSupport {
 
     private User seedUser(String email, RoleCode code) {
         RoleDao roleDao = new JdbcRoleDao(transactionManager());
         UserDao userDao = new JdbcUserDao(transactionManager());
-        Role role = roleDao.findByCode(code)
-                .orElseGet(() -> roleDao.save(new Role(null, code, code.getDisplayName(),
-                        code == RoleCode.ROLE_SHOP_OWNER ? 1 : 3)));
+        Role role = roleDao.findByCode(code).orElseGet(() -> roleDao
+                .save(new Role(null, code, code.getDisplayName(), code == RoleCode.ROLE_SHOP_OWNER ? 1 : 3)));
         User u = new User();
         u.setFullName(code.getDisplayName());
         u.setEmail(email);
@@ -110,7 +108,8 @@ class PurchaseOrderDaoTest extends TestDbSupport {
             Product product = seedProduct("PO-SKU-" + UUID.randomUUID().toString().substring(0, 8));
 
             String poNum = "PO-2026-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-            PurchaseOrder created = poDao.create(buildPo(poNum, vendor.getVendorId(), clerk.getUserId(), product.getProductId()));
+            PurchaseOrder created = poDao
+                    .create(buildPo(poNum, vendor.getVendorId(), clerk.getUserId(), product.getProductId()));
 
             assertNotNull(created.getPoId());
             assertEquals(1, created.getItems().size());
@@ -118,8 +117,8 @@ class PurchaseOrderDaoTest extends TestDbSupport {
             assertTrue(poDao.findByPoNumber(poNum).isPresent());
             assertTrue(poDao.findByIdForUpdate(created.getPoId()).isPresent());
 
-            PurchaseOrder approved = poDao.updateStatus(
-                    created.getPoId(), PurchaseOrderStatus.APPROVED, owner.getUserId(), null);
+            PurchaseOrder approved = poDao.updateStatus(created.getPoId(), PurchaseOrderStatus.APPROVED,
+                    owner.getUserId(), null);
             assertEquals(PurchaseOrderStatus.APPROVED, approved.getStatus());
             assertEquals(owner.getUserId(), approved.getApprovedBy());
             assertTrue(poDao.findAll(PurchaseOrderStatus.APPROVED).stream()
@@ -141,8 +140,8 @@ class PurchaseOrderDaoTest extends TestDbSupport {
             String poNum = "PO-2026-DUP00001";
             poDao.create(buildPo(poNum, vendor.getVendorId(), clerk.getUserId(), product.getProductId()));
 
-            assertThrows(DuplicateResourceException.class,
-                    () -> poDao.create(buildPo(poNum, vendor.getVendorId(), clerk.getUserId(), product.getProductId())));
+            assertThrows(DuplicateResourceException.class, () -> poDao
+                    .create(buildPo(poNum, vendor.getVendorId(), clerk.getUserId(), product.getProductId())));
         }
 
         @Test
@@ -152,11 +151,11 @@ class PurchaseOrderDaoTest extends TestDbSupport {
             Vendor vendor = seedVendor("09AABCP3333K1Z5");
             Product product = seedProduct("PO-SELF-" + UUID.randomUUID().toString().substring(0, 8));
 
-            PurchaseOrder created = poDao.create(buildPo(
-                    "PO-2026-SELF0001", vendor.getVendorId(), owner.getUserId(), product.getProductId()));
+            PurchaseOrder created = poDao.create(
+                    buildPo("PO-2026-SELF0001", vendor.getVendorId(), owner.getUserId(), product.getProductId()));
 
-            assertThrows(BusinessRuleException.class, () -> poDao.updateStatus(
-                    created.getPoId(), PurchaseOrderStatus.APPROVED, owner.getUserId(), null));
+            assertThrows(BusinessRuleException.class,
+                    () -> poDao.updateStatus(created.getPoId(), PurchaseOrderStatus.APPROVED, owner.getUserId(), null));
         }
 
         @Test
@@ -165,15 +164,15 @@ class PurchaseOrderDaoTest extends TestDbSupport {
             User clerk = seedUser("po-fk-" + UUID.randomUUID() + "@vse.in", RoleCode.ROLE_PROCUREMENT_CLERK);
             Product product = seedProduct("PO-FK-" + UUID.randomUUID().toString().substring(0, 8));
 
-            assertThrows(ValidationException.class, () -> poDao.create(
-                    buildPo("PO-2026-FK000001", UUID.randomUUID(), clerk.getUserId(), product.getProductId())));
+            assertThrows(ValidationException.class, () -> poDao
+                    .create(buildPo("PO-2026-FK000001", UUID.randomUUID(), clerk.getUserId(), product.getProductId())));
         }
 
         @Test
         void rejectsMissingPoStatusUpdate() {
             PurchaseOrderDao poDao = new JdbcPurchaseOrderDao(transactionManager());
-            assertThrows(ResourceNotFoundException.class, () -> poDao.updateStatus(
-                    UUID.randomUUID(), PurchaseOrderStatus.CANCELLED, null, "Missing"));
+            assertThrows(ResourceNotFoundException.class,
+                    () -> poDao.updateStatus(UUID.randomUUID(), PurchaseOrderStatus.CANCELLED, null, "Missing"));
         }
     }
 }

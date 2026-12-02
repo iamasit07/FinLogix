@@ -2,14 +2,14 @@ package com.finlogix.beans;
 
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code customers} (both {@code B2B} and {@code WALK_IN}).
+ * Domain entity mapped to {@code customers} (both {@code B2B} and
+ * {@code WALK_IN}).
  */
 public class Customer {
 
@@ -27,16 +27,8 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(UUID customerId,
-                    CustomerType customerType,
-                    String companyName,
-                    String contactPerson,
-                    String phone,
-                    String city,
-                    String gstin,
-                    BigDecimal creditLimit,
-                    CustomerStatus status,
-                    OffsetDateTime createdAt) {
+    public Customer(UUID customerId, CustomerType customerType, String companyName, String contactPerson, String phone,
+            String city, String gstin, BigDecimal creditLimit, CustomerStatus status, OffsetDateTime createdAt) {
         this.customerId = customerId;
         this.customerType = customerType;
         this.companyName = companyName;
@@ -147,14 +139,8 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "Customer{" +
-                "customerId=" + customerId +
-                ", customerType=" + customerType +
-                ", companyName='" + companyName + '\'' +
-                ", city='" + city + '\'' +
-                ", gstin='" + gstin + '\'' +
-                ", creditLimit=" + creditLimit +
-                ", status=" + status +
-                '}';
+        return "Customer{" + "customerId=" + customerId + ", customerType=" + customerType + ", companyName='"
+                + companyName + '\'' + ", city='" + city + '\'' + ", gstin='" + gstin + '\'' + ", creditLimit="
+                + creditLimit + ", status=" + status + '}';
     }
 }

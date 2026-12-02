@@ -10,7 +10,6 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.InventoryShortfallService;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -26,26 +25,19 @@ public class InventoryShortfallServiceImpl implements InventoryShortfallService 
 
     public InventoryShortfallServiceImpl(ProductDao productDao, VendorReliabilityDao vendorReliabilityDao) {
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
-        this.vendorReliabilityDao = Objects.requireNonNull(
-                vendorReliabilityDao, "vendorReliabilityDao must not be null");
+        this.vendorReliabilityDao = Objects.requireNonNull(vendorReliabilityDao,
+                "vendorReliabilityDao must not be null");
     }
 
     @Override
     public List<ShortfallItemDto> getShortfallsWithVendorComparison() {
         List<Product> shortfalls = productDao.findShortfalls();
         return shortfalls.stream()
-                .map(product -> new ShortfallItemDto(
-                        product.getProductId(),
-                        product.getSkuCode(),
-                        product.getProductName(),
-                        product.getSportCategory(),
-                        product.getAvailableQty(),
-                        product.getSafetyBuffer(),
-                        product.getReorderPoint(),
-                        Math.max(0, product.getReorderPoint() - product.getAvailableQty()),
-                        product.getLandedCost(),
-                        vendorReliabilityDao.findComparisonOptionsForProduct(product.getProductId())
-                ))
+                .map(product -> new ShortfallItemDto(product.getProductId(), product.getSkuCode(),
+                        product.getProductName(), product.getSportCategory(), product.getAvailableQty(),
+                        product.getSafetyBuffer(), product.getReorderPoint(),
+                        Math.max(0, product.getReorderPoint() - product.getAvailableQty()), product.getLandedCost(),
+                        vendorReliabilityDao.findComparisonOptionsForProduct(product.getProductId())))
                 .toList();
     }
 
@@ -71,8 +63,9 @@ public class InventoryShortfallServiceImpl implements InventoryShortfallService 
     }
 
     /**
-     * Computes quality-adjusted effective unit cost: {@code quotedUnitPrice / (1 - defectRatePct / 100)}.
-     * Returns {@code null} when {@code defectRatePct >= 100%}.
+     * Computes quality-adjusted effective unit cost:
+     * {@code quotedUnitPrice / (1 - defectRatePct / 100)}. Returns {@code null}
+     * when {@code defectRatePct >= 100%}.
      */
     public static BigDecimal calculateEffectiveUnitCost(BigDecimal quotedUnitPrice, BigDecimal defectRatePct) {
         ValidationUtils.requirePositive(quotedUnitPrice, "quotedUnitPrice");

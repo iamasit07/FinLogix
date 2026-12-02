@@ -1,5 +1,10 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Product;
 import com.finlogix.beans.Vendor;
 import com.finlogix.beans.VendorProductQuote;
@@ -10,18 +15,12 @@ import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class VendorProductQuoteDaoTest extends TestDbSupport {
 
@@ -64,12 +63,12 @@ class VendorProductQuoteDaoTest extends TestDbSupport {
             Product product = seedProduct(productDao);
             Vendor vendor = seedVendor(vendorDao, "09AABCV9001K1Z5");
 
-            VendorProductQuote first = quoteDao.upsert(new VendorProductQuote(
-                    null, vendor.getVendorId(), product.getProductId(), new BigDecimal("340.00"), 4, null));
+            VendorProductQuote first = quoteDao.upsert(new VendorProductQuote(null, vendor.getVendorId(),
+                    product.getProductId(), new BigDecimal("340.00"), 4, null));
             assertNotNull(first.getQuoteId());
 
-            VendorProductQuote updated = quoteDao.upsert(new VendorProductQuote(
-                    null, vendor.getVendorId(), product.getProductId(), new BigDecimal("325.00"), 2, null));
+            VendorProductQuote updated = quoteDao.upsert(new VendorProductQuote(null, vendor.getVendorId(),
+                    product.getProductId(), new BigDecimal("325.00"), 2, null));
             assertEquals(first.getQuoteId(), updated.getQuoteId());
             assertEquals(new BigDecimal("325.00"), updated.getQuotedUnitPrice());
             assertEquals(2, updated.getLeadTimeDays());
@@ -96,19 +95,19 @@ class VendorProductQuoteDaoTest extends TestDbSupport {
             Product product = seedProduct(productDao);
             Vendor vendor = seedVendor(vendorDao, "09AABCV9002K1Z5");
 
-            quoteDao.create(new VendorProductQuote(
-                    null, vendor.getVendorId(), product.getProductId(), new BigDecimal("310.00"), 3, null));
+            quoteDao.create(new VendorProductQuote(null, vendor.getVendorId(), product.getProductId(),
+                    new BigDecimal("310.00"), 3, null));
 
-            assertThrows(DuplicateResourceException.class, () -> quoteDao.create(new VendorProductQuote(
-                    null, vendor.getVendorId(), product.getProductId(), new BigDecimal("300.00"), 2, null)));
+            assertThrows(DuplicateResourceException.class, () -> quoteDao.create(new VendorProductQuote(null,
+                    vendor.getVendorId(), product.getProductId(), new BigDecimal("300.00"), 2, null)));
         }
 
         @Test
         void rejectsMissingVendorOrProductForeignKey() {
             VendorProductQuoteDao quoteDao = new JdbcVendorProductQuoteDao(transactionManager());
 
-            assertThrows(ValidationException.class, () -> quoteDao.upsert(new VendorProductQuote(
-                    null, UUID.randomUUID(), UUID.randomUUID(), new BigDecimal("100.00"), 3, null)));
+            assertThrows(ValidationException.class, () -> quoteDao.upsert(new VendorProductQuote(null,
+                    UUID.randomUUID(), UUID.randomUUID(), new BigDecimal("100.00"), 3, null)));
         }
 
         @Test
@@ -120,8 +119,8 @@ class VendorProductQuoteDaoTest extends TestDbSupport {
             Product product = seedProduct(productDao);
             Vendor vendor = seedVendor(vendorDao, "09AABCV9003K1Z5");
 
-            assertThrows(BusinessRuleException.class, () -> quoteDao.upsert(new VendorProductQuote(
-                    null, vendor.getVendorId(), product.getProductId(), BigDecimal.ZERO, 3, null)));
+            assertThrows(BusinessRuleException.class, () -> quoteDao.upsert(new VendorProductQuote(null,
+                    vendor.getVendorId(), product.getProductId(), BigDecimal.ZERO, 3, null)));
         }
     }
 }

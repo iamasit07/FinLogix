@@ -7,7 +7,6 @@ import com.finlogix.dao.ProductDao;
 import com.finlogix.exceptions.InsufficientStockException;
 import com.finlogix.exceptions.InvalidStateTransitionException;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -113,9 +112,8 @@ public class JdbcProductDao extends BaseDao implements ProductDao {
             if (!existsById(conn, product.getProductId())) {
                 throw new ResourceNotFoundException("Product not found: " + product.getProductId());
             }
-            throw new InvalidStateTransitionException(
-                    "Optimistic lock conflict updating product " + product.getProductId()
-                            + " at version " + product.getVersion() + ".");
+            throw new InvalidStateTransitionException("Optimistic lock conflict updating product "
+                    + product.getProductId() + " at version " + product.getVersion() + ".");
         });
     }
 
@@ -210,8 +208,7 @@ public class JdbcProductDao extends BaseDao implements ProductDao {
                 """;
         return withConnection(conn -> {
             List<Product> results = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     results.add(mapRow(rs));
                 }
@@ -245,22 +242,10 @@ public class JdbcProductDao extends BaseDao implements ProductDao {
     }
 
     private Product mapRow(ResultSet rs) throws SQLException {
-        return new Product(
-                getUuid(rs, "product_id"),
-                rs.getString("sku_code"),
-                rs.getString("product_name"),
-                rs.getString("brand"),
-                rs.getString("sport_category"),
-                rs.getString("size_spec"),
-                rs.getString("unit_of_measure"),
-                rs.getInt("available_qty"),
-                rs.getInt("safety_buffer"),
-                rs.getInt("reorder_point"),
-                getBigDecimal(rs, "landed_cost"),
-                getBigDecimal(rs, "selling_price"),
-                rs.getLong("version"),
-                rs.getBoolean("is_active"),
-                getOffsetDateTime(rs, "updated_at")
-        );
+        return new Product(getUuid(rs, "product_id"), rs.getString("sku_code"), rs.getString("product_name"),
+                rs.getString("brand"), rs.getString("sport_category"), rs.getString("size_spec"),
+                rs.getString("unit_of_measure"), rs.getInt("available_qty"), rs.getInt("safety_buffer"),
+                rs.getInt("reorder_point"), getBigDecimal(rs, "landed_cost"), getBigDecimal(rs, "selling_price"),
+                rs.getLong("version"), rs.getBoolean("is_active"), getOffsetDateTime(rs, "updated_at"));
     }
 }

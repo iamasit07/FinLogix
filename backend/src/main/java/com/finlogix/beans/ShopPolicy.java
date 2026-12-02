@@ -28,20 +28,10 @@ public class ShopPolicy {
     public ShopPolicy() {
     }
 
-    public ShopPolicy(UUID policyId,
-                      boolean singleton,
-                      String shopName,
-                      String shopGstin,
-                      String shopAddress,
-                      String currency,
-                      BigDecimal poApprovalLimit,
-                      BigDecimal maxDiscountPct,
-                      BigDecimal priceSpikeAlertPct,
-                      BigDecimal minAcceptableMarginPct,
-                      BigDecimal maxVendorDefectPct,
-                      BigDecimal minVendorOntimePct,
-                      UUID updatedBy,
-                      OffsetDateTime updatedAt) {
+    public ShopPolicy(UUID policyId, boolean singleton, String shopName, String shopGstin, String shopAddress,
+            String currency, BigDecimal poApprovalLimit, BigDecimal maxDiscountPct, BigDecimal priceSpikeAlertPct,
+            BigDecimal minAcceptableMarginPct, BigDecimal maxVendorDefectPct, BigDecimal minVendorOntimePct,
+            UUID updatedBy, OffsetDateTime updatedAt) {
         this.policyId = policyId;
         this.singleton = singleton;
         this.shopName = shopName;
@@ -188,20 +178,11 @@ public class ShopPolicy {
 
     @Override
     public String toString() {
-        return "ShopPolicy{" +
-                "policyId=" + policyId +
-                ", singleton=" + singleton +
-                ", shopName='" + shopName + '\'' +
-                ", shopGstin='" + shopGstin + '\'' +
-                ", currency='" + currency + '\'' +
-                ", poApprovalLimit=" + poApprovalLimit +
-                ", maxDiscountPct=" + maxDiscountPct +
-                ", priceSpikeAlertPct=" + priceSpikeAlertPct +
-                ", minAcceptableMarginPct=" + minAcceptableMarginPct +
-                ", maxVendorDefectPct=" + maxVendorDefectPct +
-                ", minVendorOntimePct=" + minVendorOntimePct +
-                ", updatedBy=" + updatedBy +
-                ", updatedAt=" + updatedAt +
-                '}';
+        return "ShopPolicy{" + "policyId=" + policyId + ", singleton=" + singleton + ", shopName='" + shopName + '\''
+                + ", shopGstin='" + shopGstin + '\'' + ", currency='" + currency + '\'' + ", poApprovalLimit="
+                + poApprovalLimit + ", maxDiscountPct=" + maxDiscountPct + ", priceSpikeAlertPct=" + priceSpikeAlertPct
+                + ", minAcceptableMarginPct=" + minAcceptableMarginPct + ", maxVendorDefectPct=" + maxVendorDefectPct
+                + ", minVendorOntimePct=" + minVendorOntimePct + ", updatedBy=" + updatedBy + ", updatedAt=" + updatedAt
+                + '}';
     }
 }

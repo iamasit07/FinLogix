@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown when completing a sales order or adjusting stock would reduce available_qty below zero.
+ * Thrown when completing a sales order or adjusting stock would reduce
+ * available_qty below zero.
  */
 public class InsufficientStockException extends FinLogixException {
 

@@ -6,7 +6,6 @@ import com.finlogix.exceptions.DataAccessException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.FinLogixException;
 import com.finlogix.exceptions.ValidationException;
-
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,8 +20,7 @@ import java.util.UUID;
 /**
  * Shared abstract JDBC helper superclass extended by every {@code Jdbc*Dao}.
  * Handles transaction-aware connection borrowing, PostgreSQL SQLState
- * translation,
- * and null-safe JDBC parameter/column mapping.
+ * translation, and null-safe JDBC parameter/column mapping.
  */
 public abstract class BaseDao {
 

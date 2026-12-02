@@ -1,5 +1,12 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Customer;
 import com.finlogix.dao.impl.JdbcCustomerDao;
 import com.finlogix.enums.CustomerStatus;
@@ -8,19 +15,11 @@ import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.support.TestDbSupport;
+import java.math.BigDecimal;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CustomerDaoTest extends TestDbSupport {
 

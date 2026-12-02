@@ -16,10 +16,7 @@ public class UpsertVendorQuoteRequest {
     public UpsertVendorQuoteRequest() {
     }
 
-    public UpsertVendorQuoteRequest(UUID vendorId,
-                                    UUID productId,
-                                    BigDecimal quotedUnitPrice,
-                                    int leadTimeDays) {
+    public UpsertVendorQuoteRequest(UUID vendorId, UUID productId, BigDecimal quotedUnitPrice, int leadTimeDays) {
         this.vendorId = vendorId;
         this.productId = productId;
         this.quotedUnitPrice = quotedUnitPrice;

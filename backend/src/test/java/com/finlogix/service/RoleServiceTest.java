@@ -1,21 +1,20 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.finlogix.beans.Role;
 import com.finlogix.enums.RoleCode;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.service.impl.RoleServiceImpl;
 import com.finlogix.stub.InMemoryRoleDao;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class RoleServiceTest {
 

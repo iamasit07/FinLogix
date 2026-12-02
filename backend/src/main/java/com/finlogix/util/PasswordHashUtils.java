@@ -5,7 +5,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * Pure-JDK SHA-256 hex password hashing placeholder prior to Spring Security (BCrypt) migration.
+ * Pure-JDK SHA-256 hex password hashing placeholder prior to Spring Security
+ * (BCrypt) migration.
  */
 public final class PasswordHashUtils {
 
@@ -13,7 +14,8 @@ public final class PasswordHashUtils {
     }
 
     /**
-     * Computes the lowercase 64-character SHA-256 hex digest of a non-blank password.
+     * Computes the lowercase 64-character SHA-256 hex digest of a non-blank
+     * password.
      */
     public static String hashSha256(String rawPassword) {
         String nonBlank = ValidationUtils.requireNonBlank(rawPassword, "password");
@@ -27,18 +29,17 @@ public final class PasswordHashUtils {
     }
 
     /**
-     * Verifies a raw password against a stored SHA-256 hex digest using constant-time comparison.
+     * Verifies a raw password against a stored SHA-256 hex digest using
+     * constant-time comparison.
      */
     public static boolean matches(String rawPassword, String expectedHexHash) {
-        if (rawPassword == null || rawPassword.trim().isEmpty()
-                || expectedHexHash == null || expectedHexHash.trim().isEmpty()) {
+        if (rawPassword == null || rawPassword.trim().isEmpty() || expectedHexHash == null
+                || expectedHexHash.trim().isEmpty()) {
             return false;
         }
         String actualHash = hashSha256(rawPassword);
-        return MessageDigest.isEqual(
-                actualHash.getBytes(StandardCharsets.UTF_8),
-                expectedHexHash.trim().toLowerCase().getBytes(StandardCharsets.UTF_8)
-        );
+        return MessageDigest.isEqual(actualHash.getBytes(StandardCharsets.UTF_8),
+                expectedHexHash.trim().toLowerCase().getBytes(StandardCharsets.UTF_8));
     }
 
     private static String toHex(byte[] bytes) {

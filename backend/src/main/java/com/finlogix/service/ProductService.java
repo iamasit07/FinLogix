@@ -4,7 +4,6 @@ import com.finlogix.dto.AdjustStockRequest;
 import com.finlogix.dto.CreateProductRequest;
 import com.finlogix.dto.ProductResponse;
 import com.finlogix.dto.UpdateProductRequest;
-
 import java.util.List;
 import java.util.UUID;
 

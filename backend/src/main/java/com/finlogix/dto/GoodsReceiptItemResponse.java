@@ -2,11 +2,11 @@ package com.finlogix.dto;
 
 import com.finlogix.beans.GoodsReceiptItem;
 import com.finlogix.enums.GoodsReceiptIssueTag;
-
 import java.util.UUID;
 
 /**
- * Response DTO representing a Goods Receipt line item with computed {@code usableQty}.
+ * Response DTO representing a Goods Receipt line item with computed
+ * {@code usableQty}.
  */
 public class GoodsReceiptItemResponse {
 
@@ -17,12 +17,8 @@ public class GoodsReceiptItemResponse {
     private final int usableQty;
     private final GoodsReceiptIssueTag issueTag;
 
-    public GoodsReceiptItemResponse(UUID receiptItemId,
-                                    UUID poItemId,
-                                    int receivedQty,
-                                    int damagedQty,
-                                    int usableQty,
-                                    GoodsReceiptIssueTag issueTag) {
+    public GoodsReceiptItemResponse(UUID receiptItemId, UUID poItemId, int receivedQty, int damagedQty, int usableQty,
+            GoodsReceiptIssueTag issueTag) {
         this.receiptItemId = receiptItemId;
         this.poItemId = poItemId;
         this.receivedQty = receivedQty;
@@ -32,14 +28,8 @@ public class GoodsReceiptItemResponse {
     }
 
     public static GoodsReceiptItemResponse from(GoodsReceiptItem item) {
-        return new GoodsReceiptItemResponse(
-                item.getReceiptItemId(),
-                item.getPoItemId(),
-                item.getReceivedQty(),
-                item.getDamagedQty(),
-                item.getUsableQty(),
-                item.getIssueTag()
-        );
+        return new GoodsReceiptItemResponse(item.getReceiptItemId(), item.getPoItemId(), item.getReceivedQty(),
+                item.getDamagedQty(), item.getUsableQty(), item.getIssueTag());
     }
 
     public UUID getReceiptItemId() {

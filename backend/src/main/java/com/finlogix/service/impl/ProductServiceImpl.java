@@ -17,7 +17,6 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.ProductService;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -33,9 +32,7 @@ public class ProductServiceImpl implements ProductService {
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public ProductServiceImpl(ProductDao productDao,
-                              UserDao userDao,
-                              TransactionManager transactionManager) {
+    public ProductServiceImpl(ProductDao productDao, UserDao userDao, TransactionManager transactionManager) {
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao must not be null");
         this.transactionManager = Objects.requireNonNull(transactionManager, "transactionManager must not be null");
@@ -57,14 +54,14 @@ public class ProductServiceImpl implements ProductService {
         int availableQty = ValidationUtils.requireNonNegative(request.getAvailableQty(), "availableQty");
         int safetyBuffer = ValidationUtils.requireNonNegative(request.getSafetyBuffer(), "safetyBuffer");
         int reorderPoint = ValidationUtils.requireNonNegative(request.getReorderPoint(), "reorderPoint");
-        BigDecimal landedCost = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(request.getLandedCost(), "landedCost"));
-        BigDecimal sellingPrice = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(request.getSellingPrice(), "sellingPrice"));
+        BigDecimal landedCost = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(request.getLandedCost(), "landedCost"));
+        BigDecimal sellingPrice = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(request.getSellingPrice(), "sellingPrice"));
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_STOREKEEPER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_STOREKEEPER);
 
             if (productDao.findBySkuCode(skuCode).isPresent()) {
                 throw new DuplicateResourceException("A product already exists with SKU: " + skuCode);
@@ -105,10 +102,10 @@ public class ProductServiceImpl implements ProductService {
 
         int safetyBuffer = ValidationUtils.requireNonNegative(request.getSafetyBuffer(), "safetyBuffer");
         int reorderPoint = ValidationUtils.requireNonNegative(request.getReorderPoint(), "reorderPoint");
-        BigDecimal landedCost = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(request.getLandedCost(), "landedCost"));
-        BigDecimal sellingPrice = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(request.getSellingPrice(), "sellingPrice"));
+        BigDecimal landedCost = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(request.getLandedCost(), "landedCost"));
+        BigDecimal sellingPrice = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(request.getSellingPrice(), "sellingPrice"));
 
         return transactionManager.executeInTransaction(() -> {
             Product existing = productDao.findById(productId)
@@ -117,11 +114,11 @@ public class ProductServiceImpl implements ProductService {
             boolean priceChanged = existing.getLandedCost().compareTo(landedCost) != 0
                     || existing.getSellingPrice().compareTo(sellingPrice) != 0;
             if (priceChanged) {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT);
             } else {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_STOREKEEPER);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_STOREKEEPER);
             }
 
             Optional<Product> duplicateSku = productDao.findBySkuCode(skuCode);
@@ -151,8 +148,8 @@ public class ProductServiceImpl implements ProductService {
         ValidationUtils.requireNonNull(request, "adjustStockRequest");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_STOREKEEPER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_STOREKEEPER);
 
             Product locked = productDao.findByIdForUpdate(productId)
                     .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
@@ -160,9 +157,8 @@ public class ProductServiceImpl implements ProductService {
                 throw new BusinessRuleException("Cannot adjust stock for an inactive product: " + productId);
             }
             if (locked.getAvailableQty() + request.getDelta() < 0) {
-                throw new InsufficientStockException(
-                        "Insufficient stock for product " + locked.getSkuCode()
-                                + ": available=" + locked.getAvailableQty() + ", delta=" + request.getDelta());
+                throw new InsufficientStockException("Insufficient stock for product " + locked.getSkuCode()
+                        + ": available=" + locked.getAvailableQty() + ", delta=" + request.getDelta());
             }
 
             return ProductResponse.from(productDao.adjustStock(productId, request.getDelta()));
@@ -197,31 +193,25 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse getProductById(UUID productId) {
         ValidationUtils.requireNonNull(productId, "productId");
-        return productDao.findById(productId)
-                .map(ProductResponse::from)
+        return productDao.findById(productId).map(ProductResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
     }
 
     @Override
     public ProductResponse getProductBySkuCode(String skuCode) {
         String trimmed = ValidationUtils.requireNonBlank(skuCode, "skuCode");
-        return productDao.findBySkuCode(trimmed)
-                .map(ProductResponse::from)
+        return productDao.findBySkuCode(trimmed).map(ProductResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found for SKU: " + trimmed));
     }
 
     @Override
     public List<ProductResponse> getProducts(boolean activeOnly, String sportCategory) {
-        return productDao.findAll(activeOnly, sportCategory).stream()
-                .map(ProductResponse::from)
-                .toList();
+        return productDao.findAll(activeOnly, sportCategory).stream().map(ProductResponse::from).toList();
     }
 
     @Override
     public List<ProductResponse> getLowStockProducts() {
-        return productDao.findShortfalls().stream()
-                .map(ProductResponse::from)
-                .toList();
+        return productDao.findShortfalls().stream().map(ProductResponse::from).toList();
     }
 
     private static String normalizeOptionalText(String value) {

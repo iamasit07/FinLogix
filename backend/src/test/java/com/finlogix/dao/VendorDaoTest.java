@@ -1,21 +1,20 @@
 package com.finlogix.dao;
 
-import com.finlogix.beans.Vendor;
-import com.finlogix.dao.impl.JdbcVendorDao;
-import com.finlogix.exceptions.DuplicateResourceException;
-import com.finlogix.exceptions.ResourceNotFoundException;
-import com.finlogix.support.TestDbSupport;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
-import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.finlogix.beans.Vendor;
+import com.finlogix.dao.impl.JdbcVendorDao;
+import com.finlogix.exceptions.DuplicateResourceException;
+import com.finlogix.exceptions.ResourceNotFoundException;
+import com.finlogix.support.TestDbSupport;
+import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class VendorDaoTest extends TestDbSupport {
 
@@ -59,8 +58,7 @@ class VendorDaoTest extends TestDbSupport {
             assertFalse(updated.isActive());
 
             assertFalse(vendorDao.findAll(false).isEmpty());
-            assertFalse(vendorDao.findAll(true).stream()
-                    .anyMatch(v -> v.getVendorId().equals(created.getVendorId())));
+            assertFalse(vendorDao.findAll(true).stream().anyMatch(v -> v.getVendorId().equals(created.getVendorId())));
         }
     }
 

@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.CustomerType;
-
 import java.math.BigDecimal;
 
 /**
@@ -20,13 +19,8 @@ public class CreateCustomerRequest {
     public CreateCustomerRequest() {
     }
 
-    public CreateCustomerRequest(CustomerType customerType,
-                                 String companyName,
-                                 String contactPerson,
-                                 String phone,
-                                 String city,
-                                 String gstin,
-                                 BigDecimal creditLimit) {
+    public CreateCustomerRequest(CustomerType customerType, String companyName, String contactPerson, String phone,
+            String city, String gstin, BigDecimal creditLimit) {
         this.customerType = customerType;
         this.companyName = companyName;
         this.contactPerson = contactPerson;

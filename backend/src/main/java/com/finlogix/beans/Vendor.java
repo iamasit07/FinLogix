@@ -22,15 +22,8 @@ public class Vendor {
     public Vendor() {
     }
 
-    public Vendor(UUID vendorId,
-                  String legalName,
-                  String gstin,
-                  String contactPerson,
-                  String phone,
-                  String email,
-                  String paymentTerms,
-                  boolean active,
-                  OffsetDateTime createdAt) {
+    public Vendor(UUID vendorId, String legalName, String gstin, String contactPerson, String phone, String email,
+            String paymentTerms, boolean active, OffsetDateTime createdAt) {
         this.vendorId = vendorId;
         this.legalName = legalName;
         this.gstin = gstin;
@@ -132,13 +125,7 @@ public class Vendor {
 
     @Override
     public String toString() {
-        return "Vendor{" +
-                "vendorId=" + vendorId +
-                ", legalName='" + legalName + '\'' +
-                ", gstin='" + gstin + '\'' +
-                ", phone='" + phone + '\'' +
-                ", paymentTerms='" + paymentTerms + '\'' +
-                ", active=" + active +
-                '}';
+        return "Vendor{" + "vendorId=" + vendorId + ", legalName='" + legalName + '\'' + ", gstin='" + gstin + '\''
+                + ", phone='" + phone + '\'' + ", paymentTerms='" + paymentTerms + '\'' + ", active=" + active + '}';
     }
 }

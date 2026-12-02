@@ -1,17 +1,16 @@
 package com.finlogix.support;
 
-import com.finlogix.config.TransactionManager;
-import com.finlogix.dao.BaseDao;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.finlogix.config.TransactionManager;
+import com.finlogix.dao.BaseDao;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class TestDbSupportSmokeTest extends TestDbSupport {
 
@@ -22,8 +21,7 @@ class TestDbSupportSmokeTest extends TestDbSupport {
 
         int selectOne() {
             return withConnection(conn -> {
-                try (PreparedStatement ps = conn.prepareStatement("SELECT 1");
-                     ResultSet rs = ps.executeQuery()) {
+                try (PreparedStatement ps = conn.prepareStatement("SELECT 1"); ResultSet rs = ps.executeQuery()) {
                     rs.next();
                     return rs.getInt(1);
                 }

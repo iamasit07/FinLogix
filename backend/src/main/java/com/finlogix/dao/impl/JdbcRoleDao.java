@@ -5,7 +5,6 @@ import com.finlogix.config.TransactionManager;
 import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.RoleDao;
 import com.finlogix.enums.RoleCode;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -66,8 +65,7 @@ public class JdbcRoleDao extends BaseDao implements RoleDao {
                 """;
         return withConnection(conn -> {
             List<Role> roles = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     roles.add(mapRow(rs));
                 }
@@ -98,11 +96,7 @@ public class JdbcRoleDao extends BaseDao implements RoleDao {
     }
 
     private Role mapRow(ResultSet rs) throws SQLException {
-        return new Role(
-                getUuid(rs, "role_id"),
-                getEnum(rs, "role_code", RoleCode.class),
-                rs.getString("display_name"),
-                rs.getInt("authority_level")
-        );
+        return new Role(getUuid(rs, "role_id"), getEnum(rs, "role_code", RoleCode.class), rs.getString("display_name"),
+                rs.getInt("authority_level"));
     }
 }

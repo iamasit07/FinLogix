@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.beans.ShopPolicy;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -25,19 +24,10 @@ public class ShopPolicyResponse {
     private final UUID updatedBy;
     private final OffsetDateTime updatedAt;
 
-    public ShopPolicyResponse(UUID policyId,
-                              String shopName,
-                              String shopGstin,
-                              String shopAddress,
-                              String currency,
-                              BigDecimal poApprovalLimit,
-                              BigDecimal maxDiscountPct,
-                              BigDecimal priceSpikeAlertPct,
-                              BigDecimal minAcceptableMarginPct,
-                              BigDecimal maxVendorDefectPct,
-                              BigDecimal minVendorOntimePct,
-                              UUID updatedBy,
-                              OffsetDateTime updatedAt) {
+    public ShopPolicyResponse(UUID policyId, String shopName, String shopGstin, String shopAddress, String currency,
+            BigDecimal poApprovalLimit, BigDecimal maxDiscountPct, BigDecimal priceSpikeAlertPct,
+            BigDecimal minAcceptableMarginPct, BigDecimal maxVendorDefectPct, BigDecimal minVendorOntimePct,
+            UUID updatedBy, OffsetDateTime updatedAt) {
         this.policyId = policyId;
         this.shopName = shopName;
         this.shopGstin = shopGstin;
@@ -54,21 +44,10 @@ public class ShopPolicyResponse {
     }
 
     public static ShopPolicyResponse from(ShopPolicy policy) {
-        return new ShopPolicyResponse(
-                policy.getPolicyId(),
-                policy.getShopName(),
-                policy.getShopGstin(),
-                policy.getShopAddress(),
-                policy.getCurrency(),
-                policy.getPoApprovalLimit(),
-                policy.getMaxDiscountPct(),
-                policy.getPriceSpikeAlertPct(),
-                policy.getMinAcceptableMarginPct(),
-                policy.getMaxVendorDefectPct(),
-                policy.getMinVendorOntimePct(),
-                policy.getUpdatedBy(),
-                policy.getUpdatedAt()
-        );
+        return new ShopPolicyResponse(policy.getPolicyId(), policy.getShopName(), policy.getShopGstin(),
+                policy.getShopAddress(), policy.getCurrency(), policy.getPoApprovalLimit(), policy.getMaxDiscountPct(),
+                policy.getPriceSpikeAlertPct(), policy.getMinAcceptableMarginPct(), policy.getMaxVendorDefectPct(),
+                policy.getMinVendorOntimePct(), policy.getUpdatedBy(), policy.getUpdatedAt());
     }
 
     public UUID getPolicyId() {

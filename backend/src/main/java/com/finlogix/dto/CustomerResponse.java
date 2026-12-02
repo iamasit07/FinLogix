@@ -3,7 +3,6 @@ package com.finlogix.dto;
 import com.finlogix.beans.Customer;
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -24,16 +23,9 @@ public class CustomerResponse {
     private final CustomerStatus status;
     private final OffsetDateTime createdAt;
 
-    public CustomerResponse(UUID customerId,
-                            CustomerType customerType,
-                            String companyName,
-                            String contactPerson,
-                            String phone,
-                            String city,
-                            String gstin,
-                            BigDecimal creditLimit,
-                            CustomerStatus status,
-                            OffsetDateTime createdAt) {
+    public CustomerResponse(UUID customerId, CustomerType customerType, String companyName, String contactPerson,
+            String phone, String city, String gstin, BigDecimal creditLimit, CustomerStatus status,
+            OffsetDateTime createdAt) {
         this.customerId = customerId;
         this.customerType = customerType;
         this.companyName = companyName;
@@ -47,18 +39,9 @@ public class CustomerResponse {
     }
 
     public static CustomerResponse from(Customer customer) {
-        return new CustomerResponse(
-                customer.getCustomerId(),
-                customer.getCustomerType(),
-                customer.getCompanyName(),
-                customer.getContactPerson(),
-                customer.getPhone(),
-                customer.getCity(),
-                customer.getGstin(),
-                customer.getCreditLimit(),
-                customer.getStatus(),
-                customer.getCreatedAt()
-        );
+        return new CustomerResponse(customer.getCustomerId(), customer.getCustomerType(), customer.getCompanyName(),
+                customer.getContactPerson(), customer.getPhone(), customer.getCity(), customer.getGstin(),
+                customer.getCreditLimit(), customer.getStatus(), customer.getCreatedAt());
     }
 
     public UUID getCustomerId() {

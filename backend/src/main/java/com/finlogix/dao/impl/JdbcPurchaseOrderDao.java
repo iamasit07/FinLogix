@@ -7,7 +7,6 @@ import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.PurchaseOrderDao;
 import com.finlogix.enums.PurchaseOrderStatus;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,8 +19,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link PurchaseOrderDao}.
- * Omits PostgreSQL generated column {@code line_total} on {@code INSERT}.
+ * Plain JDBC implementation of {@link PurchaseOrderDao}. Omits PostgreSQL
+ * generated column {@code line_total} on {@code INSERT}.
  */
 public class JdbcPurchaseOrderDao extends BaseDao implements PurchaseOrderDao {
 
@@ -133,8 +132,7 @@ public class JdbcPurchaseOrderDao extends BaseDao implements PurchaseOrderDao {
 
         return withConnection(conn -> {
             Map<UUID, List<PurchaseOrderItem>> itemsByPo = new HashMap<>();
-            try (PreparedStatement ps = conn.prepareStatement(itemsSql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(itemsSql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     PurchaseOrderItem item = mapItemRow(rs);
                     itemsByPo.computeIfAbsent(item.getPoId(), ignored -> new ArrayList<>()).add(item);
@@ -159,10 +157,7 @@ public class JdbcPurchaseOrderDao extends BaseDao implements PurchaseOrderDao {
     }
 
     @Override
-    public PurchaseOrder updateStatus(UUID poId,
-                                      PurchaseOrderStatus status,
-                                      UUID approvedBy,
-                                      String cancelReason) {
+    public PurchaseOrder updateStatus(UUID poId, PurchaseOrderStatus status, UUID approvedBy, String cancelReason) {
         String sql = """
                 UPDATE purchase_orders
                 SET status = ?,
@@ -219,31 +214,16 @@ public class JdbcPurchaseOrderDao extends BaseDao implements PurchaseOrderDao {
     }
 
     private PurchaseOrder mapPoRow(ResultSet rs) throws SQLException {
-        return new PurchaseOrder(
-                getUuid(rs, "po_id"),
-                rs.getString("po_number"),
-                getUuid(rs, "vendor_id"),
-                getUuid(rs, "created_by"),
-                getUuid(rs, "approved_by"),
-                getEnum(rs, "status", PurchaseOrderStatus.class),
-                getBigDecimal(rs, "total_amount"),
-                getLocalDate(rs, "expected_delivery_date"),
-                rs.getBoolean("is_risky_vendor_order"),
-                rs.getString("cancel_reason"),
-                getOffsetDateTime(rs, "created_at"),
-                List.of()
-        );
+        return new PurchaseOrder(getUuid(rs, "po_id"), rs.getString("po_number"), getUuid(rs, "vendor_id"),
+                getUuid(rs, "created_by"), getUuid(rs, "approved_by"), getEnum(rs, "status", PurchaseOrderStatus.class),
+                getBigDecimal(rs, "total_amount"), getLocalDate(rs, "expected_delivery_date"),
+                rs.getBoolean("is_risky_vendor_order"), rs.getString("cancel_reason"),
+                getOffsetDateTime(rs, "created_at"), List.of());
     }
 
     private PurchaseOrderItem mapItemRow(ResultSet rs) throws SQLException {
-        return new PurchaseOrderItem(
-                getUuid(rs, "po_item_id"),
-                getUuid(rs, "po_id"),
-                getUuid(rs, "product_id"),
-                rs.getInt("ordered_qty"),
-                getBigDecimal(rs, "unit_price"),
-                getBigDecimal(rs, "baseline_price"),
-                getBigDecimal(rs, "line_total")
-        );
+        return new PurchaseOrderItem(getUuid(rs, "po_item_id"), getUuid(rs, "po_id"), getUuid(rs, "product_id"),
+                rs.getInt("ordered_qty"), getBigDecimal(rs, "unit_price"), getBigDecimal(rs, "baseline_price"),
+                getBigDecimal(rs, "line_total"));
     }
 }

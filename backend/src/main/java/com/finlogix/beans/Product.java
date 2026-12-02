@@ -29,21 +29,9 @@ public class Product {
     public Product() {
     }
 
-    public Product(UUID productId,
-                   String skuCode,
-                   String productName,
-                   String brand,
-                   String sportCategory,
-                   String sizeSpec,
-                   String unitOfMeasure,
-                   int availableQty,
-                   int safetyBuffer,
-                   int reorderPoint,
-                   BigDecimal landedCost,
-                   BigDecimal sellingPrice,
-                   long version,
-                   boolean active,
-                   OffsetDateTime updatedAt) {
+    public Product(UUID productId, String skuCode, String productName, String brand, String sportCategory,
+            String sizeSpec, String unitOfMeasure, int availableQty, int safetyBuffer, int reorderPoint,
+            BigDecimal landedCost, BigDecimal sellingPrice, long version, boolean active, OffsetDateTime updatedAt) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;
@@ -199,18 +187,9 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "productId=" + productId +
-                ", skuCode='" + skuCode + '\'' +
-                ", productName='" + productName + '\'' +
-                ", brand='" + brand + '\'' +
-                ", sportCategory='" + sportCategory + '\'' +
-                ", availableQty=" + availableQty +
-                ", reorderPoint=" + reorderPoint +
-                ", landedCost=" + landedCost +
-                ", sellingPrice=" + sellingPrice +
-                ", version=" + version +
-                ", active=" + active +
-                '}';
+        return "Product{" + "productId=" + productId + ", skuCode='" + skuCode + '\'' + ", productName='" + productName
+                + '\'' + ", brand='" + brand + '\'' + ", sportCategory='" + sportCategory + '\'' + ", availableQty="
+                + availableQty + ", reorderPoint=" + reorderPoint + ", landedCost=" + landedCost + ", sellingPrice="
+                + sellingPrice + ", version=" + version + ", active=" + active + '}';
     }
 }

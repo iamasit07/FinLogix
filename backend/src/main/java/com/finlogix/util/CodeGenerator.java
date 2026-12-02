@@ -1,7 +1,6 @@
 package com.finlogix.util;
 
 import com.finlogix.exceptions.ValidationException;
-
 import java.security.SecureRandom;
 import java.time.Year;
 
@@ -56,10 +55,7 @@ public final class CodeGenerator {
 
     private static String generateCode(String prefix) {
         StringBuilder sb = new StringBuilder(prefix.length() + 1 + 4 + 1 + RANDOM_SUFFIX_LENGTH);
-        sb.append(prefix)
-                .append('-')
-                .append(Year.now().getValue())
-                .append('-');
+        sb.append(prefix).append('-').append(Year.now().getValue()).append('-');
         for (int i = 0; i < RANDOM_SUFFIX_LENGTH; i++) {
             sb.append(ALPHANUM.charAt(RANDOM.nextInt(ALPHANUM.length())));
         }

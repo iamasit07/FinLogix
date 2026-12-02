@@ -8,7 +8,6 @@ import com.finlogix.enums.UserStatus;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
-
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -48,17 +47,8 @@ public class InMemoryUserDao implements UserDao {
         UserStatus status = user.getStatus() != null ? user.getStatus() : UserStatus.ACTIVE;
 
         List<UUID> resolvedRoleIds = validateRoleIds(roleIds);
-        User stored = new User(
-                id,
-                user.getFullName(),
-                user.getEmail(),
-                user.getPhone(),
-                user.getPasswordHash(),
-                status,
-                user.getCreatedBy(),
-                createdAt,
-                List.of()
-        );
+        User stored = new User(id, user.getFullName(), user.getEmail(), user.getPhone(), user.getPasswordHash(), status,
+                user.getCreatedBy(), createdAt, List.of());
         usersById.put(id, stored);
         roleIdsByUser.put(id, resolvedRoleIds);
         return copyWithRoles(stored);
@@ -76,17 +66,8 @@ public class InMemoryUserDao implements UserDao {
                 ? validateRoleIds(roleIds)
                 : roleIdsByUser.getOrDefault(user.getUserId(), List.of());
 
-        User updated = new User(
-                existing.getUserId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getPhone(),
-                user.getPasswordHash(),
-                user.getStatus(),
-                existing.getCreatedBy(),
-                existing.getCreatedAt(),
-                List.of()
-        );
+        User updated = new User(existing.getUserId(), user.getFullName(), user.getEmail(), user.getPhone(),
+                user.getPasswordHash(), user.getStatus(), existing.getCreatedBy(), existing.getCreatedAt(), List.of());
         usersById.put(existing.getUserId(), updated);
         roleIdsByUser.put(existing.getUserId(), updatedRoleIds);
         return copyWithRoles(updated);
@@ -103,10 +84,8 @@ public class InMemoryUserDao implements UserDao {
         if (email == null) {
             return Optional.empty();
         }
-        return usersById.values().stream()
-                .filter(u -> u.getEmail() != null && u.getEmail().equalsIgnoreCase(email))
-                .findFirst()
-                .map(this::copyWithRoles);
+        return usersById.values().stream().filter(u -> u.getEmail() != null && u.getEmail().equalsIgnoreCase(email))
+                .findFirst().map(this::copyWithRoles);
     }
 
     @Override
@@ -114,18 +93,14 @@ public class InMemoryUserDao implements UserDao {
         if (phone == null) {
             return Optional.empty();
         }
-        return usersById.values().stream()
-                .filter(u -> phone.equals(u.getPhone()))
-                .findFirst()
-                .map(this::copyWithRoles);
+        return usersById.values().stream().filter(u -> phone.equals(u.getPhone())).findFirst().map(this::copyWithRoles);
     }
 
     @Override
     public List<User> findAll() {
         return usersById.values().stream()
                 .sorted(Comparator.comparing(User::getCreatedAt).thenComparing(User::getFullName))
-                .map(this::copyWithRoles)
-                .toList();
+                .map(this::copyWithRoles).toList();
     }
 
     @Override
@@ -159,10 +134,8 @@ public class InMemoryUserDao implements UserDao {
     }
 
     private void assertUniqueEmail(String email, UUID excludeUserId) {
-        boolean exists = usersById.values().stream()
-                .anyMatch(u -> !u.getUserId().equals(excludeUserId)
-                        && u.getEmail() != null
-                        && u.getEmail().equalsIgnoreCase(email));
+        boolean exists = usersById.values().stream().anyMatch(u -> !u.getUserId().equals(excludeUserId)
+                && u.getEmail() != null && u.getEmail().equalsIgnoreCase(email));
         if (exists) {
             throw new DuplicateResourceException("Duplicate email: " + email);
         }
@@ -186,20 +159,10 @@ public class InMemoryUserDao implements UserDao {
 
     private User copyWithRoles(User user) {
         List<UUID> ids = roleIdsByUser.getOrDefault(user.getUserId(), List.of());
-        List<Role> roles = ids.stream()
-                .map(id -> roleDao.findById(id).orElseThrow())
+        List<Role> roles = ids.stream().map(id -> roleDao.findById(id).orElseThrow())
                 .sorted(Comparator.comparingInt(Role::getAuthorityLevel).thenComparing(r -> r.getRoleCode().name()))
                 .toList();
-        return new User(
-                user.getUserId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getPhone(),
-                user.getPasswordHash(),
-                user.getStatus(),
-                user.getCreatedBy(),
-                user.getCreatedAt(),
-                roles
-        );
+        return new User(user.getUserId(), user.getFullName(), user.getEmail(), user.getPhone(), user.getPasswordHash(),
+                user.getStatus(), user.getCreatedBy(), user.getCreatedAt(), roles);
     }
 }

@@ -1,5 +1,11 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.FinancialAlert;
 import com.finlogix.beans.Product;
 import com.finlogix.beans.Role;
@@ -16,19 +22,12 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class FinancialAlertDaoTest extends TestDbSupport {
 
@@ -89,13 +88,13 @@ class FinancialAlertDaoTest extends TestDbSupport {
             assertTrue(alertDao.findByIdForUpdate(created.getAlertId()).isPresent());
             assertTrue(alertDao.existsOpenAlert(product.getProductId(), AlertType.PRICE_SPIKE_ALERT));
             assertEquals(1, alertDao.findByReferenceId(refId).size());
-            assertEquals(1, alertDao.findFiltered(
-                    AlertStatus.OPEN, AlertType.PRICE_SPIKE_ALERT, product.getProductId(), null).size());
+            assertEquals(1, alertDao
+                    .findFiltered(AlertStatus.OPEN, AlertType.PRICE_SPIKE_ALERT, product.getProductId(), null).size());
             assertTrue(alertDao.findByStatus(AlertStatus.OPEN).stream()
                     .anyMatch(a -> a.getAlertId().equals(created.getAlertId())));
 
-            FinancialAlert revised = alertDao.updateResolution(
-                    created.getAlertId(), AlertStatus.RESOLVED, owner.getUserId(), new BigDecimal("1800.00"));
+            FinancialAlert revised = alertDao.updateResolution(created.getAlertId(), AlertStatus.RESOLVED,
+                    owner.getUserId(), new BigDecimal("1800.00"));
             assertEquals(AlertStatus.RESOLVED, revised.getStatus());
             assertEquals(new BigDecimal("1800.00"), revised.getNewValue());
             assertFalse(alertDao.existsOpenAlert(product.getProductId(), AlertType.PRICE_SPIKE_ALERT));
@@ -108,8 +107,8 @@ class FinancialAlertDaoTest extends TestDbSupport {
             secondAlert.setStatus(AlertStatus.OPEN);
             alertDao.create(secondAlert);
 
-            int resolvedCount = alertDao.resolveOpenAlertsForProduct(
-                    product.getProductId(), AlertType.PRICE_SPIKE_ALERT, owner.getUserId());
+            int resolvedCount = alertDao.resolveOpenAlertsForProduct(product.getProductId(),
+                    AlertType.PRICE_SPIKE_ALERT, owner.getUserId());
             assertEquals(1, resolvedCount);
             assertFalse(alertDao.existsOpenAlert(product.getProductId(), AlertType.PRICE_SPIKE_ALERT));
         }

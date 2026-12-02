@@ -1,7 +1,6 @@
 package com.finlogix.beans;
 
 import com.finlogix.enums.UserStatus;
-
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,15 +25,8 @@ public class User {
     public User() {
     }
 
-    public User(UUID userId,
-                String fullName,
-                String email,
-                String phone,
-                String passwordHash,
-                UserStatus status,
-                UUID createdBy,
-                OffsetDateTime createdAt,
-                List<Role> roles) {
+    public User(UUID userId, String fullName, String email, String phone, String passwordHash, UserStatus status,
+            UUID createdBy, OffsetDateTime createdAt, List<Role> roles) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -136,15 +128,8 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
-                "userId=" + userId +
-                ", fullName='" + fullName + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", status=" + status +
-                ", createdBy=" + createdBy +
-                ", createdAt=" + createdAt +
-                ", roles=" + roles +
-                '}';
+        return "User{" + "userId=" + userId + ", fullName='" + fullName + '\'' + ", email='" + email + '\''
+                + ", phone='" + phone + '\'' + ", status=" + status + ", createdBy=" + createdBy + ", createdAt="
+                + createdAt + ", roles=" + roles + '}';
     }
 }

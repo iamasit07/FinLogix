@@ -7,7 +7,6 @@ import com.finlogix.dao.FinancialAlertDao;
 import com.finlogix.enums.AlertStatus;
 import com.finlogix.enums.AlertType;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -106,7 +105,8 @@ public class JdbcFinancialAlertDao extends BaseDao implements FinancialAlertDao 
 
     @Override
     public List<FinancialAlert> findByReferenceId(UUID referenceId) {
-        String sql = "SELECT " + ALERT_COLUMNS + " FROM financial_alerts WHERE reference_id = ? ORDER BY created_at ASC";
+        String sql = "SELECT " + ALERT_COLUMNS
+                + " FROM financial_alerts WHERE reference_id = ? ORDER BY created_at ASC";
         return withConnection(conn -> {
             List<FinancialAlert> results = new ArrayList<>();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -251,19 +251,10 @@ public class JdbcFinancialAlertDao extends BaseDao implements FinancialAlertDao 
     }
 
     private FinancialAlert mapRow(ResultSet rs) throws SQLException {
-        return new FinancialAlert(
-                getUuid(rs, "alert_id"),
-                getEnum(rs, "alert_type", AlertType.class),
-                getUuid(rs, "product_id"),
-                getUuid(rs, "vendor_id"),
-                getUuid(rs, "reference_id"),
-                rs.getString("title"),
-                rs.getString("message"),
-                getBigDecimal(rs, "old_value"),
-                getBigDecimal(rs, "new_value"),
-                getEnum(rs, "status", AlertStatus.class),
-                getUuid(rs, "resolved_by"),
-                getOffsetDateTime(rs, "created_at")
-        );
+        return new FinancialAlert(getUuid(rs, "alert_id"), getEnum(rs, "alert_type", AlertType.class),
+                getUuid(rs, "product_id"), getUuid(rs, "vendor_id"), getUuid(rs, "reference_id"), rs.getString("title"),
+                rs.getString("message"), getBigDecimal(rs, "old_value"), getBigDecimal(rs, "new_value"),
+                getEnum(rs, "status", AlertStatus.class), getUuid(rs, "resolved_by"),
+                getOffsetDateTime(rs, "created_at"));
     }
 }

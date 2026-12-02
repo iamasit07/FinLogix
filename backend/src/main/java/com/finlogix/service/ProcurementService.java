@@ -7,12 +7,12 @@ import com.finlogix.dto.PoDecisionRequest;
 import com.finlogix.dto.PurchaseOrderResponse;
 import com.finlogix.dto.ReceivePurchaseOrderRequest;
 import com.finlogix.enums.PurchaseOrderStatus;
-
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Service contract for Purchase Order lifecycle, Maker-Checker PO decisions, and Goods Receipt (GRN).
+ * Service contract for Purchase Order lifecycle, Maker-Checker PO decisions,
+ * and Goods Receipt (GRN).
  */
 public interface ProcurementService {
 

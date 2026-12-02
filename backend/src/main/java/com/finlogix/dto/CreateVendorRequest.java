@@ -15,12 +15,8 @@ public class CreateVendorRequest {
     public CreateVendorRequest() {
     }
 
-    public CreateVendorRequest(String legalName,
-                               String gstin,
-                               String contactPerson,
-                               String phone,
-                               String email,
-                               String paymentTerms) {
+    public CreateVendorRequest(String legalName, String gstin, String contactPerson, String phone, String email,
+            String paymentTerms) {
         this.legalName = legalName;
         this.gstin = gstin;
         this.contactPerson = contactPerson;

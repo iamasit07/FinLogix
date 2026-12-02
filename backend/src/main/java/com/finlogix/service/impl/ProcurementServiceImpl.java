@@ -47,7 +47,6 @@ import com.finlogix.service.ProcurementService;
 import com.finlogix.util.CodeGenerator;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
@@ -80,22 +79,17 @@ public class ProcurementServiceImpl implements ProcurementService {
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public ProcurementServiceImpl(PurchaseOrderDao purchaseOrderDao,
-                                  GoodsReceiptDao goodsReceiptDao,
-                                  VendorDao vendorDao,
-                                  ProductDao productDao,
-                                  ShopPolicyDao shopPolicyDao,
-                                  VendorReliabilityDao vendorReliabilityDao,
-                                  ApprovalRequestDao approvalRequestDao,
-                                  FinancialAlertDao financialAlertDao,
-                                  UserDao userDao,
-                                  TransactionManager transactionManager) {
+    public ProcurementServiceImpl(PurchaseOrderDao purchaseOrderDao, GoodsReceiptDao goodsReceiptDao,
+            VendorDao vendorDao, ProductDao productDao, ShopPolicyDao shopPolicyDao,
+            VendorReliabilityDao vendorReliabilityDao, ApprovalRequestDao approvalRequestDao,
+            FinancialAlertDao financialAlertDao, UserDao userDao, TransactionManager transactionManager) {
         this.purchaseOrderDao = Objects.requireNonNull(purchaseOrderDao, "purchaseOrderDao must not be null");
         this.goodsReceiptDao = Objects.requireNonNull(goodsReceiptDao, "goodsReceiptDao must not be null");
         this.vendorDao = Objects.requireNonNull(vendorDao, "vendorDao must not be null");
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
         this.shopPolicyDao = Objects.requireNonNull(shopPolicyDao, "shopPolicyDao must not be null");
-        this.vendorReliabilityDao = Objects.requireNonNull(vendorReliabilityDao, "vendorReliabilityDao must not be null");
+        this.vendorReliabilityDao = Objects.requireNonNull(vendorReliabilityDao,
+                "vendorReliabilityDao must not be null");
         this.approvalRequestDao = Objects.requireNonNull(approvalRequestDao, "approvalRequestDao must not be null");
         this.financialAlertDao = Objects.requireNonNull(financialAlertDao, "financialAlertDao must not be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao must not be null");
@@ -113,8 +107,8 @@ public class ProcurementServiceImpl implements ProcurementService {
         String poNumber = CodeGenerator.resolveOrGeneratePurchaseOrderNumber(request.getPoNumber());
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_PROCUREMENT_CLERK);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_PROCUREMENT_CLERK);
 
             Vendor vendor = vendorDao.findById(vendorId)
                     .orElseThrow(() -> new ResourceNotFoundException("Vendor not found: " + vendorId));
@@ -134,8 +128,8 @@ public class ProcurementServiceImpl implements ProcurementService {
                 ValidationUtils.requireNonNull(lineReq, "purchaseOrderItem");
                 UUID productId = ValidationUtils.requireNonNull(lineReq.getProductId(), "productId");
                 int orderedQty = ValidationUtils.requirePositive(lineReq.getOrderedQty(), "orderedQty");
-                BigDecimal unitPrice = MoneyUtils.scale(
-                        ValidationUtils.requirePositive(lineReq.getUnitPrice(), "unitPrice"));
+                BigDecimal unitPrice = MoneyUtils
+                        .scale(ValidationUtils.requirePositive(lineReq.getUnitPrice(), "unitPrice"));
 
                 Product product = productDao.findById(productId)
                         .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + productId));
@@ -145,15 +139,15 @@ public class ProcurementServiceImpl implements ProcurementService {
 
                 BigDecimal baselinePrice = lineReq.getBaselinePrice() == null
                         ? MoneyUtils.scale(product.getLandedCost())
-                        : MoneyUtils.scale(ValidationUtils.requireNonNegative(lineReq.getBaselinePrice(), "baselinePrice"));
+                        : MoneyUtils
+                                .scale(ValidationUtils.requireNonNegative(lineReq.getBaselinePrice(), "baselinePrice"));
 
                 BigDecimal lineTotal = MoneyUtils.multiply(unitPrice, BigDecimal.valueOf(orderedQty));
                 totalAmount = totalAmount.add(lineTotal);
 
                 if (baselinePrice.compareTo(BigDecimal.ZERO) > 0) {
                     BigDecimal spikePct = MoneyUtils.divideIntermediate(
-                            unitPrice.subtract(baselinePrice).multiply(MoneyUtils.ONE_HUNDRED),
-                            baselinePrice);
+                            unitPrice.subtract(baselinePrice).multiply(MoneyUtils.ONE_HUNDRED), baselinePrice);
                     if (spikePct.compareTo(policy.getPriceSpikeAlertPct()) > 0) {
                         spikedLines.add(new SpikedLine(product, baselinePrice, unitPrice, spikePct));
                     }
@@ -188,8 +182,8 @@ public class ProcurementServiceImpl implements ProcurementService {
 
             if (requiresApproval) {
                 ApprovalTriggerReason primaryReason = resolvePrimaryReason(riskyVendor, priceSpike);
-                String thresholdText = buildCombinedThresholdText(
-                        riskyVendor, scorecard, priceSpike, policy, limitExceeded);
+                String thresholdText = buildCombinedThresholdText(riskyVendor, scorecard, priceSpike, policy,
+                        limitExceeded);
 
                 ApprovalRequest approval = new ApprovalRequest();
                 approval.setEntityType(ApprovalEntityType.PURCHASE_ORDER);
@@ -211,8 +205,8 @@ public class ProcurementServiceImpl implements ProcurementService {
                 alert.setReferenceId(createdPo.getPoId());
                 alert.setTitle("Price Spike on " + spike.product().getSkuCode() + " (" + createdPo.getPoNumber() + ")");
                 alert.setMessage(String.format("Quoted price %s exceeds baseline %s by %s%% (limit %s%%).",
-                        spike.unitPrice(), spike.baselinePrice(),
-                        MoneyUtils.scale(spike.spikePct()), policy.getPriceSpikeAlertPct()));
+                        spike.unitPrice(), spike.baselinePrice(), MoneyUtils.scale(spike.spikePct()),
+                        policy.getPriceSpikeAlertPct()));
                 alert.setOldValue(spike.baselinePrice());
                 alert.setNewValue(spike.unitPrice());
                 alert.setStatus(AlertStatus.OPEN);
@@ -233,16 +227,14 @@ public class ProcurementServiceImpl implements ProcurementService {
         return decidePurchaseOrder(poId, false, request, actingUserId);
     }
 
-    private PurchaseOrderResponse decidePurchaseOrder(UUID poId,
-                                                        boolean approve,
-                                                        PoDecisionRequest request,
-                                                        UUID actingUserId) {
+    private PurchaseOrderResponse decidePurchaseOrder(UUID poId, boolean approve, PoDecisionRequest request,
+            UUID actingUserId) {
         ValidationUtils.requireNonNull(poId, "poId");
         String remarks = request != null && request.getRemarks() != null ? request.getRemarks().trim() : null;
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT);
 
             PurchaseOrder po = purchaseOrderDao.findByIdForUpdate(poId)
                     .orElseThrow(() -> new ResourceNotFoundException("PurchaseOrder not found: " + poId));
@@ -263,7 +255,8 @@ public class ProcurementServiceImpl implements ProcurementService {
             OffsetDateTime now = OffsetDateTime.now();
             for (ApprovalRequest req : approvalRequestDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER, poId)) {
                 if (req.getStatus() == ApprovalStatus.PENDING) {
-                    approvalRequestDao.updateDecision(req.getApprovalId(), nextApprovalStatus, actingUserId, remarks, now);
+                    approvalRequestDao.updateDecision(req.getApprovalId(), nextApprovalStatus, actingUserId, remarks,
+                            now);
                 }
             }
 
@@ -272,17 +265,14 @@ public class ProcurementServiceImpl implements ProcurementService {
     }
 
     @Override
-    public PurchaseOrderResponse cancelPurchaseOrder(UUID poId,
-                                                     CancelPurchaseOrderRequest request,
-                                                     UUID actingUserId) {
+    public PurchaseOrderResponse cancelPurchaseOrder(UUID poId, CancelPurchaseOrderRequest request, UUID actingUserId) {
         ValidationUtils.requireNonNull(poId, "poId");
         ValidationUtils.requireNonNull(request, "cancelPurchaseOrderRequest");
         String cancelReason = ValidationUtils.requireNonBlank(request.getCancelReason(), "cancelReason");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId,
-                    RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_PROCUREMENT_CLERK);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_PROCUREMENT_CLERK);
 
             PurchaseOrder po = purchaseOrderDao.findByIdForUpdate(poId)
                     .orElseThrow(() -> new ResourceNotFoundException("PurchaseOrder not found: " + poId));
@@ -292,20 +282,19 @@ public class ProcurementServiceImpl implements ProcurementService {
                         "PurchaseOrder " + po.getPoNumber() + " cannot be cancelled from status " + po.getStatus());
             }
 
-            PurchaseOrder cancelled = purchaseOrderDao.updateStatus(
-                    poId, PurchaseOrderStatus.CANCELLED, po.getApprovedBy(), cancelReason);
+            PurchaseOrder cancelled = purchaseOrderDao.updateStatus(poId, PurchaseOrderStatus.CANCELLED,
+                    po.getApprovedBy(), cancelReason);
 
-            approvalRequestDao.rejectPendingForEntity(
-                    ApprovalEntityType.PURCHASE_ORDER, poId, "PO Cancelled: " + cancelReason);
+            approvalRequestDao.rejectPendingForEntity(ApprovalEntityType.PURCHASE_ORDER, poId,
+                    "PO Cancelled: " + cancelReason);
 
             return PurchaseOrderResponse.from(cancelled);
         });
     }
 
     @Override
-    public GoodsReceiptResponse receivePurchaseOrder(UUID poId,
-                                                     ReceivePurchaseOrderRequest request,
-                                                     UUID actingUserId) {
+    public GoodsReceiptResponse receivePurchaseOrder(UUID poId, ReceivePurchaseOrderRequest request,
+            UUID actingUserId) {
         ValidationUtils.requireNonNull(poId, "poId");
         ValidationUtils.requireNonNull(request, "receivePurchaseOrderRequest");
         String receiptRef = ValidationUtils.requireNonBlank(request.getReceiptRefNumber(), "receiptRefNumber");
@@ -316,8 +305,8 @@ public class ProcurementServiceImpl implements ProcurementService {
         }
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_STOREKEEPER);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_STOREKEEPER);
 
             PurchaseOrder po = purchaseOrderDao.findByIdForUpdate(poId)
                     .orElseThrow(() -> new ResourceNotFoundException("PurchaseOrder not found: " + poId));
@@ -345,14 +334,15 @@ public class ProcurementServiceImpl implements ProcurementService {
                 }
                 PurchaseOrderItem poItem = poItemsById.get(poItemId);
                 if (poItem == null) {
-                    throw new ValidationException("poItemId " + poItemId + " does not belong to PO " + po.getPoNumber());
+                    throw new ValidationException(
+                            "poItemId " + poItemId + " does not belong to PO " + po.getPoNumber());
                 }
 
                 int receivedQty = ValidationUtils.requireNonNegative(lineReq.getReceivedQty(), "receivedQty");
                 int damagedQty = ValidationUtils.requireNonNegative(lineReq.getDamagedQty(), "damagedQty");
                 if (damagedQty > receivedQty) {
-                    throw new ValidationException("damagedQty (" + damagedQty
-                            + ") cannot exceed receivedQty (" + receivedQty + ").");
+                    throw new ValidationException(
+                            "damagedQty (" + damagedQty + ") cannot exceed receivedQty (" + receivedQty + ").");
                 }
 
                 int usableQty = receivedQty - damagedQty;
@@ -371,8 +361,8 @@ public class ProcurementServiceImpl implements ProcurementService {
                 grnItems.add(item);
             }
 
-            int delayDays = Math.max(0, (int) ChronoUnit.DAYS.between(
-                    po.getExpectedDeliveryDate(), request.getActualReceivedDate()));
+            int delayDays = Math.max(0,
+                    (int) ChronoUnit.DAYS.between(po.getExpectedDeliveryDate(), request.getActualReceivedDate()));
 
             // Lock products in ascending UUID order before incrementing usable stock
             for (Map.Entry<UUID, Integer> entry : usableQtyByProduct.entrySet()) {
@@ -399,8 +389,7 @@ public class ProcurementServiceImpl implements ProcurementService {
             purchaseOrderDao.updateStatus(poId, PurchaseOrderStatus.RECEIVED, po.getApprovedBy(), po.getCancelReason());
 
             VendorReliabilityDto updatedScorecard = vendorReliabilityDao.findByVendorId(po.getVendorId()).orElse(null);
-            boolean highRiskDelay = delayDays > 0
-                    && updatedScorecard != null
+            boolean highRiskDelay = delayDays > 0 && updatedScorecard != null
                     && updatedScorecard.getReliabilityStatus() == ReliabilityStatus.HIGH_RISK;
 
             if (totalDamaged > 0 || highRiskDelay) {
@@ -422,16 +411,13 @@ public class ProcurementServiceImpl implements ProcurementService {
     @Override
     public PurchaseOrderResponse getPurchaseOrderById(UUID poId) {
         ValidationUtils.requireNonNull(poId, "poId");
-        return purchaseOrderDao.findById(poId)
-                .map(PurchaseOrderResponse::from)
+        return purchaseOrderDao.findById(poId).map(PurchaseOrderResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("PurchaseOrder not found: " + poId));
     }
 
     @Override
     public List<PurchaseOrderResponse> getPurchaseOrders(PurchaseOrderStatus statusFilter) {
-        return purchaseOrderDao.findAll(statusFilter).stream()
-                .map(PurchaseOrderResponse::from)
-                .toList();
+        return purchaseOrderDao.findAll(statusFilter).stream().map(PurchaseOrderResponse::from).toList();
     }
 
     private static ApprovalTriggerReason resolvePrimaryReason(boolean riskyVendor, boolean priceSpike) {
@@ -444,15 +430,12 @@ public class ProcurementServiceImpl implements ProcurementService {
         return ApprovalTriggerReason.PO_LIMIT_EXCEEDED;
     }
 
-    private static String buildCombinedThresholdText(boolean riskyVendor,
-                                                     VendorReliabilityDto scorecard,
-                                                     boolean priceSpike,
-                                                     ShopPolicy policy,
-                                                     boolean limitExceeded) {
+    private static String buildCombinedThresholdText(boolean riskyVendor, VendorReliabilityDto scorecard,
+            boolean priceSpike, ShopPolicy policy, boolean limitExceeded) {
         List<String> parts = new ArrayList<>();
         if (riskyVendor && scorecard != null) {
-            parts.add(String.format("HIGH_RISK Vendor (%s%% Defect, %s%% On-Time)",
-                    scorecard.getDefectRatePct(), scorecard.getOnTimeRatePct()));
+            parts.add(String.format("HIGH_RISK Vendor (%s%% Defect, %s%% On-Time)", scorecard.getDefectRatePct(),
+                    scorecard.getOnTimeRatePct()));
         }
         if (priceSpike) {
             parts.add(String.format("> %s%% Price Spike", policy.getPriceSpikeAlertPct()));

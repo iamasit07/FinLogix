@@ -4,7 +4,6 @@ import com.finlogix.beans.Role;
 import com.finlogix.beans.User;
 import com.finlogix.enums.RoleCode;
 import com.finlogix.enums.UserStatus;
-
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -25,16 +24,8 @@ public class UserResponse {
     private final List<String> roleDisplayNames;
     private final Integer authorityLevel;
 
-    public UserResponse(UUID userId,
-                        String fullName,
-                        String email,
-                        String phone,
-                        UserStatus status,
-                        UUID createdBy,
-                        OffsetDateTime createdAt,
-                        List<RoleCode> roleCodes,
-                        List<String> roleDisplayNames,
-                        Integer authorityLevel) {
+    public UserResponse(UUID userId, String fullName, String email, String phone, UserStatus status, UUID createdBy,
+            OffsetDateTime createdAt, List<RoleCode> roleCodes, List<String> roleDisplayNames, Integer authorityLevel) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -51,23 +42,10 @@ public class UserResponse {
         List<Role> roles = user.getRoles() == null ? List.of() : user.getRoles();
         List<RoleCode> codes = roles.stream().map(Role::getRoleCode).toList();
         List<String> names = roles.stream().map(Role::getDisplayName).toList();
-        Integer minLevel = roles.stream()
-                .map(Role::getAuthorityLevel)
-                .min(Integer::compareTo)
-                .orElse(null);
+        Integer minLevel = roles.stream().map(Role::getAuthorityLevel).min(Integer::compareTo).orElse(null);
 
-        return new UserResponse(
-                user.getUserId(),
-                user.getFullName(),
-                user.getEmail(),
-                user.getPhone(),
-                user.getStatus(),
-                user.getCreatedBy(),
-                user.getCreatedAt(),
-                codes,
-                names,
-                minLevel
-        );
+        return new UserResponse(user.getUserId(), user.getFullName(), user.getEmail(), user.getPhone(),
+                user.getStatus(), user.getCreatedBy(), user.getCreatedAt(), codes, names, minLevel);
     }
 
     public UUID getUserId() {
@@ -112,16 +90,8 @@ public class UserResponse {
 
     @Override
     public String toString() {
-        return "UserResponse{" +
-                "userId=" + userId +
-                ", fullName='" + fullName + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", status=" + status +
-                ", createdBy=" + createdBy +
-                ", createdAt=" + createdAt +
-                ", roleCodes=" + roleCodes +
-                ", authorityLevel=" + authorityLevel +
-                '}';
+        return "UserResponse{" + "userId=" + userId + ", fullName='" + fullName + '\'' + ", email='" + email + '\''
+                + ", phone='" + phone + '\'' + ", status=" + status + ", createdBy=" + createdBy + ", createdAt="
+                + createdAt + ", roleCodes=" + roleCodes + ", authorityLevel=" + authorityLevel + '}';
     }
 }

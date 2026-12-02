@@ -5,7 +5,6 @@ import com.finlogix.dao.RoleDao;
 import com.finlogix.enums.RoleCode;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
-
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,11 +25,16 @@ public class InMemoryRoleDao implements RoleDao {
 
     public final void seedDefaultRoles() {
         rolesById.clear();
-        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000001"), RoleCode.ROLE_SHOP_OWNER, "Shop Owner", 1));
-        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000002"), RoleCode.ROLE_ACCOUNTANT, "Accountant", 2));
-        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000003"), RoleCode.ROLE_STOREKEEPER, "Storekeeper", 3));
-        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000004"), RoleCode.ROLE_PROCUREMENT_CLERK, "Procurement Clerk", 3));
-        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000005"), RoleCode.ROLE_SALES_OFFICER, "Sales Officer", 3));
+        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000001"), RoleCode.ROLE_SHOP_OWNER, "Shop Owner",
+                1));
+        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000002"), RoleCode.ROLE_ACCOUNTANT, "Accountant",
+                2));
+        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000003"), RoleCode.ROLE_STOREKEEPER, "Storekeeper",
+                3));
+        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000004"), RoleCode.ROLE_PROCUREMENT_CLERK,
+                "Procurement Clerk", 3));
+        save(new Role(UUID.fromString("10000000-0000-4000-8000-000000000005"), RoleCode.ROLE_SALES_OFFICER,
+                "Sales Officer", 3));
     }
 
     public void clear() {
@@ -45,9 +49,7 @@ public class InMemoryRoleDao implements RoleDao {
 
     @Override
     public Optional<Role> findByCode(RoleCode roleCode) {
-        return rolesById.values().stream()
-                .filter(r -> r.getRoleCode() == roleCode)
-                .findFirst()
+        return rolesById.values().stream().filter(r -> r.getRoleCode() == roleCode).findFirst()
                 .map(InMemoryRoleDao::copy);
     }
 
@@ -55,8 +57,7 @@ public class InMemoryRoleDao implements RoleDao {
     public List<Role> findAll() {
         return rolesById.values().stream()
                 .sorted(Comparator.comparingInt(Role::getAuthorityLevel).thenComparing(r -> r.getRoleCode().name()))
-                .map(InMemoryRoleDao::copy)
-                .toList();
+                .map(InMemoryRoleDao::copy).toList();
     }
 
     @Override

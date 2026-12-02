@@ -1,5 +1,11 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Role;
 import com.finlogix.beans.User;
 import com.finlogix.dao.impl.JdbcRoleDao;
@@ -11,25 +17,17 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 class UserDaoTest extends TestDbSupport {
 
     private Role ensureRole(RoleDao roleDao, RoleCode code, String displayName, int level) {
-        return roleDao.findByCode(code)
-                .orElseGet(() -> roleDao.save(new Role(null, code, displayName, level)));
+        return roleDao.findByCode(code).orElseGet(() -> roleDao.save(new Role(null, code, displayName, level)));
     }
 
     private User newUser(String email, UUID createdBy) {
@@ -134,8 +132,9 @@ class UserDaoTest extends TestDbSupport {
             UserDao userDao = new JdbcUserDao(transactionManager());
             Role salesRole = ensureRole(roleDao, RoleCode.ROLE_SALES_OFFICER, "Sales Officer", 3);
 
-            assertThrows(ValidationException.class, () ->
-                    userDao.create(newUser("fk-user-" + UUID.randomUUID() + "@victorysports.in", UUID.randomUUID()),
+            assertThrows(ValidationException.class,
+                    () -> userDao.create(
+                            newUser("fk-user-" + UUID.randomUUID() + "@victorysports.in", UUID.randomUUID()),
                             List.of(salesRole.getRoleId())));
         }
 
@@ -143,8 +142,8 @@ class UserDaoTest extends TestDbSupport {
         void rejectsMissingRoleForeignKeyWithValidationException() {
             UserDao userDao = new JdbcUserDao(transactionManager());
 
-            assertThrows(ValidationException.class, () ->
-                    userDao.create(newUser("fk-role-" + UUID.randomUUID() + "@victorysports.in", null),
+            assertThrows(ValidationException.class,
+                    () -> userDao.create(newUser("fk-role-" + UUID.randomUUID() + "@victorysports.in", null),
                             List.of(UUID.randomUUID())));
         }
 
@@ -165,7 +164,8 @@ class UserDaoTest extends TestDbSupport {
         @Test
         void supportsCreatingUserWithEmptyRoleListAndMissingLookups() {
             UserDao userDao = new JdbcUserDao(transactionManager());
-            User noRoles = userDao.create(newUser("noroles-" + UUID.randomUUID() + "@victorysports.in", null), List.of());
+            User noRoles = userDao.create(newUser("noroles-" + UUID.randomUUID() + "@victorysports.in", null),
+                    List.of());
 
             assertTrue(noRoles.getRoles().isEmpty());
             assertTrue(userDao.findById(UUID.randomUUID()).isEmpty());

@@ -2,7 +2,6 @@ package com.finlogix.beans;
 
 import com.finlogix.enums.AlertStatus;
 import com.finlogix.enums.AlertType;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Objects;
@@ -29,18 +28,9 @@ public class FinancialAlert {
     public FinancialAlert() {
     }
 
-    public FinancialAlert(UUID alertId,
-                          AlertType alertType,
-                          UUID productId,
-                          UUID vendorId,
-                          UUID referenceId,
-                          String title,
-                          String message,
-                          BigDecimal oldValue,
-                          BigDecimal newValue,
-                          AlertStatus status,
-                          UUID resolvedBy,
-                          OffsetDateTime createdAt) {
+    public FinancialAlert(UUID alertId, AlertType alertType, UUID productId, UUID vendorId, UUID referenceId,
+            String title, String message, BigDecimal oldValue, BigDecimal newValue, AlertStatus status, UUID resolvedBy,
+            OffsetDateTime createdAt) {
         this.alertId = alertId;
         this.alertType = alertType;
         this.productId = productId;

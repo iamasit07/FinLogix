@@ -21,16 +21,9 @@ public class UpdateShopPolicyRequest {
     public UpdateShopPolicyRequest() {
     }
 
-    public UpdateShopPolicyRequest(String shopName,
-                                   String shopGstin,
-                                   String shopAddress,
-                                   String currency,
-                                   BigDecimal poApprovalLimit,
-                                   BigDecimal maxDiscountPct,
-                                   BigDecimal priceSpikeAlertPct,
-                                   BigDecimal minAcceptableMarginPct,
-                                   BigDecimal maxVendorDefectPct,
-                                   BigDecimal minVendorOntimePct) {
+    public UpdateShopPolicyRequest(String shopName, String shopGstin, String shopAddress, String currency,
+            BigDecimal poApprovalLimit, BigDecimal maxDiscountPct, BigDecimal priceSpikeAlertPct,
+            BigDecimal minAcceptableMarginPct, BigDecimal maxVendorDefectPct, BigDecimal minVendorOntimePct) {
         this.shopName = shopName;
         this.shopGstin = shopGstin;
         this.shopAddress = shopAddress;

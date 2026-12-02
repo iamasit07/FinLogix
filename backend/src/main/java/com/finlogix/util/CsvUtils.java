@@ -11,17 +11,15 @@ public final class CsvUtils {
     }
 
     /**
-     * Escapes a single CSV field according to RFC-4180 rules:
-     * encloses fields containing commas, double quotes, CR, or LF in double quotes,
-     * doubling any internal double quote characters.
+     * Escapes a single CSV field according to RFC-4180 rules: encloses fields
+     * containing commas, double quotes, CR, or LF in double quotes, doubling any
+     * internal double quote characters.
      */
     public static String escapeField(String value) {
         if (value == null) {
             return "";
         }
-        boolean needsQuoting = value.indexOf(',') >= 0
-                || value.indexOf('"') >= 0
-                || value.indexOf('\n') >= 0
+        boolean needsQuoting = value.indexOf(',') >= 0 || value.indexOf('"') >= 0 || value.indexOf('\n') >= 0
                 || value.indexOf('\r') >= 0;
         if (!needsQuoting) {
             return value;
@@ -30,7 +28,8 @@ public final class CsvUtils {
     }
 
     /**
-     * Formats one CSV record from raw field values without trailing line terminator.
+     * Formats one CSV record from raw field values without trailing line
+     * terminator.
      */
     public static String formatRow(List<String> fields) {
         StringBuilder sb = new StringBuilder();

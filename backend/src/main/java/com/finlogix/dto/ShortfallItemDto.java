@@ -20,16 +20,9 @@ public class ShortfallItemDto {
     private final BigDecimal landedCost;
     private final List<VendorComparisonOptionDto> vendorOptions;
 
-    public ShortfallItemDto(UUID productId,
-                            String skuCode,
-                            String productName,
-                            String sportCategory,
-                            int availableQty,
-                            int safetyBuffer,
-                            int reorderPoint,
-                            int deficitQty,
-                            BigDecimal landedCost,
-                            List<VendorComparisonOptionDto> vendorOptions) {
+    public ShortfallItemDto(UUID productId, String skuCode, String productName, String sportCategory, int availableQty,
+            int safetyBuffer, int reorderPoint, int deficitQty, BigDecimal landedCost,
+            List<VendorComparisonOptionDto> vendorOptions) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;

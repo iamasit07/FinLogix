@@ -1,17 +1,16 @@
 package com.finlogix.util;
 
-import com.finlogix.exceptions.ValidationException;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.finlogix.exceptions.ValidationException;
+import java.math.BigDecimal;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class MoneyUtilsTest {
 
@@ -45,12 +44,14 @@ class MoneyUtilsTest {
         @Test
         void dividesWithSixDecimalIntermediatePrecision() {
             assertEquals(new BigDecimal("33.33"), MoneyUtils.divide(new BigDecimal("100"), new BigDecimal("3")));
-            assertEquals(new BigDecimal("33.333333"), MoneyUtils.divideIntermediate(new BigDecimal("100"), new BigDecimal("3")));
+            assertEquals(new BigDecimal("33.333333"),
+                    MoneyUtils.divideIntermediate(new BigDecimal("100"), new BigDecimal("3")));
         }
 
         @Test
         void computesPercentageHalfUp() {
-            assertEquals(new BigDecimal("12.50"), MoneyUtils.percentageOf(new BigDecimal("250.00"), new BigDecimal("5.00")));
+            assertEquals(new BigDecimal("12.50"),
+                    MoneyUtils.percentageOf(new BigDecimal("250.00"), new BigDecimal("5.00")));
             assertEquals(new BigDecimal("0.00"), MoneyUtils.percentageOf(new BigDecimal("250.00"), BigDecimal.ZERO));
         }
 

@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.ReliabilityStatus;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -19,14 +18,9 @@ public class VendorReliabilityDto {
     private final BigDecimal totalDamageLossInr;
     private final ReliabilityStatus reliabilityStatus;
 
-    public VendorReliabilityDto(UUID vendorId,
-                                String legalName,
-                                long deliveredOrders,
-                                BigDecimal avgLateDays,
-                                BigDecimal onTimeRatePct,
-                                BigDecimal defectRatePct,
-                                BigDecimal totalDamageLossInr,
-                                ReliabilityStatus reliabilityStatus) {
+    public VendorReliabilityDto(UUID vendorId, String legalName, long deliveredOrders, BigDecimal avgLateDays,
+            BigDecimal onTimeRatePct, BigDecimal defectRatePct, BigDecimal totalDamageLossInr,
+            ReliabilityStatus reliabilityStatus) {
         this.vendorId = vendorId;
         this.legalName = legalName;
         this.deliveredOrders = deliveredOrders;

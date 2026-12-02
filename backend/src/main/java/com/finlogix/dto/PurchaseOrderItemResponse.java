@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.beans.PurchaseOrderItem;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -17,12 +16,8 @@ public class PurchaseOrderItemResponse {
     private final BigDecimal baselinePrice;
     private final BigDecimal lineTotal;
 
-    public PurchaseOrderItemResponse(UUID poItemId,
-                                     UUID productId,
-                                     int orderedQty,
-                                     BigDecimal unitPrice,
-                                     BigDecimal baselinePrice,
-                                     BigDecimal lineTotal) {
+    public PurchaseOrderItemResponse(UUID poItemId, UUID productId, int orderedQty, BigDecimal unitPrice,
+            BigDecimal baselinePrice, BigDecimal lineTotal) {
         this.poItemId = poItemId;
         this.productId = productId;
         this.orderedQty = orderedQty;
@@ -32,14 +27,8 @@ public class PurchaseOrderItemResponse {
     }
 
     public static PurchaseOrderItemResponse from(PurchaseOrderItem item) {
-        return new PurchaseOrderItemResponse(
-                item.getPoItemId(),
-                item.getProductId(),
-                item.getOrderedQty(),
-                item.getUnitPrice(),
-                item.getBaselinePrice(),
-                item.getLineTotal()
-        );
+        return new PurchaseOrderItemResponse(item.getPoItemId(), item.getProductId(), item.getOrderedQty(),
+                item.getUnitPrice(), item.getBaselinePrice(), item.getLineTotal());
     }
 
     public UUID getPoItemId() {

@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.beans.GoodsReceipt;
-
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -23,16 +22,9 @@ public class GoodsReceiptResponse {
     private final OffsetDateTime createdAt;
     private final List<GoodsReceiptItemResponse> items;
 
-    public GoodsReceiptResponse(UUID receiptId,
-                                UUID poId,
-                                UUID receivedBy,
-                                String receiptRefNumber,
-                                String documentUrl,
-                                LocalDate actualReceivedDate,
-                                int delayDays,
-                                String remarks,
-                                OffsetDateTime createdAt,
-                                List<GoodsReceiptItemResponse> items) {
+    public GoodsReceiptResponse(UUID receiptId, UUID poId, UUID receivedBy, String receiptRefNumber, String documentUrl,
+            LocalDate actualReceivedDate, int delayDays, String remarks, OffsetDateTime createdAt,
+            List<GoodsReceiptItemResponse> items) {
         this.receiptId = receiptId;
         this.poId = poId;
         this.receivedBy = receivedBy;
@@ -49,18 +41,9 @@ public class GoodsReceiptResponse {
         List<GoodsReceiptItemResponse> itemResponses = gr.getItems() == null
                 ? List.of()
                 : gr.getItems().stream().map(GoodsReceiptItemResponse::from).toList();
-        return new GoodsReceiptResponse(
-                gr.getReceiptId(),
-                gr.getPoId(),
-                gr.getReceivedBy(),
-                gr.getReceiptRefNumber(),
-                gr.getDocumentUrl(),
-                gr.getActualReceivedDate(),
-                gr.getDelayDays(),
-                gr.getRemarks(),
-                gr.getCreatedAt(),
-                itemResponses
-        );
+        return new GoodsReceiptResponse(gr.getReceiptId(), gr.getPoId(), gr.getReceivedBy(), gr.getReceiptRefNumber(),
+                gr.getDocumentUrl(), gr.getActualReceivedDate(), gr.getDelayDays(), gr.getRemarks(), gr.getCreatedAt(),
+                itemResponses);
     }
 
     public UUID getReceiptId() {

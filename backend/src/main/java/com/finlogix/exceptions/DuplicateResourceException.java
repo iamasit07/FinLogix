@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown when a unique constraint is violated (e.g., duplicate SKU, email, GSTIN, or display code).
+ * Thrown when a unique constraint is violated (e.g., duplicate SKU, email,
+ * GSTIN, or display code).
  */
 public class DuplicateResourceException extends FinLogixException {
 

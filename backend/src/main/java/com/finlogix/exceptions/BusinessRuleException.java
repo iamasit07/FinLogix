@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown on domain invariant breaches or PostgreSQL CHECK constraint violations (SQLState 23514).
+ * Thrown on domain invariant breaches or PostgreSQL CHECK constraint violations
+ * (SQLState 23514).
  */
 public class BusinessRuleException extends FinLogixException {
 

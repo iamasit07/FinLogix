@@ -2,7 +2,6 @@ package com.finlogix.dto;
 
 import com.finlogix.enums.RoleCode;
 import com.finlogix.enums.UserStatus;
-
 import java.util.List;
 
 /**
@@ -20,12 +19,8 @@ public class UpdateUserRequest {
     public UpdateUserRequest() {
     }
 
-    public UpdateUserRequest(String fullName,
-                             String email,
-                             String phone,
-                             String rawPassword,
-                             UserStatus status,
-                             List<RoleCode> roleCodes) {
+    public UpdateUserRequest(String fullName, String email, String phone, String rawPassword, UserStatus status,
+            List<RoleCode> roleCodes) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;

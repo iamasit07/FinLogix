@@ -15,13 +15,8 @@ public class CategoryValuationDto {
     private final BigDecimal embeddedProfit;
     private final BigDecimal categoryMarginPct;
 
-    public CategoryValuationDto(String sportCategory,
-                                long productCount,
-                                long totalUnits,
-                                BigDecimal landedValue,
-                                BigDecimal catalogValue,
-                                BigDecimal embeddedProfit,
-                                BigDecimal categoryMarginPct) {
+    public CategoryValuationDto(String sportCategory, long productCount, long totalUnits, BigDecimal landedValue,
+            BigDecimal catalogValue, BigDecimal embeddedProfit, BigDecimal categoryMarginPct) {
         this.sportCategory = sportCategory;
         this.productCount = productCount;
         this.totalUnits = totalUnits;

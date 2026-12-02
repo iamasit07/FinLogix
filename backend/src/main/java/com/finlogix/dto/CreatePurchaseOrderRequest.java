@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Request DTO for creating a Purchase Order with automatic guardrail evaluation.
+ * Request DTO for creating a Purchase Order with automatic guardrail
+ * evaluation.
  */
 public class CreatePurchaseOrderRequest {
 
@@ -17,10 +18,8 @@ public class CreatePurchaseOrderRequest {
     public CreatePurchaseOrderRequest() {
     }
 
-    public CreatePurchaseOrderRequest(String poNumber,
-                                      UUID vendorId,
-                                      LocalDate expectedDeliveryDate,
-                                      List<CreatePurchaseOrderItemRequest> items) {
+    public CreatePurchaseOrderRequest(String poNumber, UUID vendorId, LocalDate expectedDeliveryDate,
+            List<CreatePurchaseOrderItemRequest> items) {
         this.poNumber = poNumber;
         this.vendorId = vendorId;
         this.expectedDeliveryDate = expectedDeliveryDate;

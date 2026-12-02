@@ -1,5 +1,10 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Role;
 import com.finlogix.beans.ShopPolicy;
 import com.finlogix.beans.User;
@@ -13,19 +18,13 @@ import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class ShopPolicyDaoTest extends TestDbSupport {
 
@@ -103,11 +102,9 @@ class ShopPolicyDaoTest extends TestDbSupport {
             User owner = createActingOwner(roleDao, userDao);
             ensureSingletonPolicy(policyDao, owner.getUserId());
 
-            ShopPolicy duplicate = new ShopPolicy(
-                    null, true, "Dup Shop", "09AABCV4821M1Z5", null, "INR",
+            ShopPolicy duplicate = new ShopPolicy(null, true, "Dup Shop", "09AABCV4821M1Z5", null, "INR",
                     BigDecimal.TEN, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.TEN,
-                    owner.getUserId(), OffsetDateTime.now()
-            );
+                    owner.getUserId(), OffsetDateTime.now());
             assertThrows(DuplicateResourceException.class, () -> policyDao.save(duplicate));
         }
 

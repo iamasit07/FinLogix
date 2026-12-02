@@ -16,7 +16,6 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.VendorProductQuoteService;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -33,11 +32,8 @@ public class VendorProductQuoteServiceImpl implements VendorProductQuoteService 
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public VendorProductQuoteServiceImpl(VendorProductQuoteDao quoteDao,
-                                         VendorDao vendorDao,
-                                         ProductDao productDao,
-                                         UserDao userDao,
-                                         TransactionManager transactionManager) {
+    public VendorProductQuoteServiceImpl(VendorProductQuoteDao quoteDao, VendorDao vendorDao, ProductDao productDao,
+            UserDao userDao, TransactionManager transactionManager) {
         this.quoteDao = Objects.requireNonNull(quoteDao, "quoteDao must not be null");
         this.vendorDao = Objects.requireNonNull(vendorDao, "vendorDao must not be null");
         this.productDao = Objects.requireNonNull(productDao, "productDao must not be null");
@@ -55,19 +51,18 @@ public class VendorProductQuoteServiceImpl implements VendorProductQuoteService 
         return saveQuote(request, actingUserId, true);
     }
 
-    private VendorProductQuoteResponse saveQuote(UpsertVendorQuoteRequest request,
-                                                 UUID actingUserId,
-                                                 boolean allowUpsert) {
+    private VendorProductQuoteResponse saveQuote(UpsertVendorQuoteRequest request, UUID actingUserId,
+            boolean allowUpsert) {
         ValidationUtils.requireNonNull(request, "quoteRequest");
         UUID vendorId = ValidationUtils.requireNonNull(request.getVendorId(), "vendorId");
         UUID productId = ValidationUtils.requireNonNull(request.getProductId(), "productId");
-        BigDecimal quotedUnitPrice = MoneyUtils.scale(
-                ValidationUtils.requirePositive(request.getQuotedUnitPrice(), "quotedUnitPrice"));
+        BigDecimal quotedUnitPrice = MoneyUtils
+                .scale(ValidationUtils.requirePositive(request.getQuotedUnitPrice(), "quotedUnitPrice"));
         int leadTimeDays = ValidationUtils.requireNonNegative(request.getLeadTimeDays(), "leadTimeDays");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_PROCUREMENT_CLERK);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_PROCUREMENT_CLERK);
 
             Vendor vendor = vendorDao.findById(vendorId)
                     .orElseThrow(() -> new ResourceNotFoundException("Vendor not found: " + vendorId));
@@ -95,8 +90,7 @@ public class VendorProductQuoteServiceImpl implements VendorProductQuoteService 
     @Override
     public VendorProductQuoteResponse getQuoteById(UUID quoteId) {
         ValidationUtils.requireNonNull(quoteId, "quoteId");
-        return quoteDao.findById(quoteId)
-                .map(VendorProductQuoteResponse::from)
+        return quoteDao.findById(quoteId).map(VendorProductQuoteResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Quote not found: " + quoteId));
     }
 
@@ -104,8 +98,7 @@ public class VendorProductQuoteServiceImpl implements VendorProductQuoteService 
     public VendorProductQuoteResponse getQuote(UUID vendorId, UUID productId) {
         ValidationUtils.requireNonNull(vendorId, "vendorId");
         ValidationUtils.requireNonNull(productId, "productId");
-        return quoteDao.findByVendorAndProduct(vendorId, productId)
-                .map(VendorProductQuoteResponse::from)
+        return quoteDao.findByVendorAndProduct(vendorId, productId).map(VendorProductQuoteResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Quote not found for vendor " + vendorId + " and product " + productId));
     }
@@ -113,16 +106,12 @@ public class VendorProductQuoteServiceImpl implements VendorProductQuoteService 
     @Override
     public List<VendorProductQuoteResponse> getQuotesByProduct(UUID productId) {
         ValidationUtils.requireNonNull(productId, "productId");
-        return quoteDao.findByProductId(productId).stream()
-                .map(VendorProductQuoteResponse::from)
-                .toList();
+        return quoteDao.findByProductId(productId).stream().map(VendorProductQuoteResponse::from).toList();
     }
 
     @Override
     public List<VendorProductQuoteResponse> getQuotesByVendor(UUID vendorId) {
         ValidationUtils.requireNonNull(vendorId, "vendorId");
-        return quoteDao.findByVendorId(vendorId).stream()
-                .map(VendorProductQuoteResponse::from)
-                .toList();
+        return quoteDao.findByVendorId(vendorId).stream().map(VendorProductQuoteResponse::from).toList();
     }
 }

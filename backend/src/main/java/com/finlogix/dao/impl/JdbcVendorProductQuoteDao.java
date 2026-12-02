@@ -4,7 +4,6 @@ import com.finlogix.beans.VendorProductQuote;
 import com.finlogix.config.TransactionManager;
 import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.VendorProductQuoteDao;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,7 +13,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link VendorProductQuoteDao} using PostgreSQL native upsert.
+ * Plain JDBC implementation of {@link VendorProductQuoteDao} using PostgreSQL
+ * native upsert.
  */
 public class JdbcVendorProductQuoteDao extends BaseDao implements VendorProductQuoteDao {
 
@@ -136,13 +136,8 @@ public class JdbcVendorProductQuoteDao extends BaseDao implements VendorProductQ
     }
 
     private VendorProductQuote mapRow(ResultSet rs) throws SQLException {
-        return new VendorProductQuote(
-                getUuid(rs, "quote_id"),
-                getUuid(rs, "vendor_id"),
-                getUuid(rs, "product_id"),
-                getBigDecimal(rs, "quoted_unit_price"),
-                rs.getInt("lead_time_days"),
-                getOffsetDateTime(rs, "updated_at")
-        );
+        return new VendorProductQuote(getUuid(rs, "quote_id"), getUuid(rs, "vendor_id"), getUuid(rs, "product_id"),
+                getBigDecimal(rs, "quoted_unit_price"), rs.getInt("lead_time_days"),
+                getOffsetDateTime(rs, "updated_at"));
     }
 }

@@ -4,7 +4,8 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Read-only SKU-level unit economics and locked working-capital metrics (also backing CSV export).
+ * Read-only SKU-level unit economics and locked working-capital metrics (also
+ * backing CSV export).
  */
 public class SkuUnitEconomicsDto {
 
@@ -22,19 +23,10 @@ public class SkuUnitEconomicsDto {
     private final boolean lowStock;
     private final boolean active;
 
-    public SkuUnitEconomicsDto(UUID productId,
-                               String skuCode,
-                               String productName,
-                               String sportCategory,
-                               int availableQty,
-                               int reorderPoint,
-                               BigDecimal landedCost,
-                               BigDecimal sellingPrice,
-                               BigDecimal unitMarginPct,
-                               BigDecimal lockedCapital,
-                               BigDecimal catalogValue,
-                               boolean lowStock,
-                               boolean active) {
+    public SkuUnitEconomicsDto(UUID productId, String skuCode, String productName, String sportCategory,
+            int availableQty, int reorderPoint, BigDecimal landedCost, BigDecimal sellingPrice,
+            BigDecimal unitMarginPct, BigDecimal lockedCapital, BigDecimal catalogValue, boolean lowStock,
+            boolean active) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;

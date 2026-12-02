@@ -22,17 +22,9 @@ public class UpdateProductRequest {
     public UpdateProductRequest() {
     }
 
-    public UpdateProductRequest(String skuCode,
-                                String productName,
-                                String brand,
-                                String sportCategory,
-                                String sizeSpec,
-                                String unitOfMeasure,
-                                int safetyBuffer,
-                                int reorderPoint,
-                                BigDecimal landedCost,
-                                BigDecimal sellingPrice,
-                                long expectedVersion) {
+    public UpdateProductRequest(String skuCode, String productName, String brand, String sportCategory, String sizeSpec,
+            String unitOfMeasure, int safetyBuffer, int reorderPoint, BigDecimal landedCost, BigDecimal sellingPrice,
+            long expectedVersion) {
         this.skuCode = skuCode;
         this.productName = productName;
         this.brand = brand;

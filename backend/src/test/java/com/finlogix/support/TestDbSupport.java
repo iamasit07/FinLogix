@@ -6,9 +6,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 /**
- * Base support class for PostgreSQL DAO and integration tests.
- * Opens a transaction on {@code db-test.properties} before each test and unconditionally
- * rolls it back after each test so {@code finlogix_test} stays clean.
+ * Base support class for PostgreSQL DAO and integration tests. Opens a
+ * transaction on {@code db-test.properties} before each test and
+ * unconditionally rolls it back after each test so {@code finlogix_test} stays
+ * clean.
  */
 public abstract class TestDbSupport {
 

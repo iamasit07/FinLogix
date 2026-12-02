@@ -5,14 +5,14 @@ import com.finlogix.config.TransactionManager;
 import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.ShopPolicyDao;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
 /**
- * Plain JDBC implementation of {@link ShopPolicyDao} for the singleton {@code shop_policies} table.
+ * Plain JDBC implementation of {@link ShopPolicyDao} for the singleton
+ * {@code shop_policies} table.
  */
 public class JdbcShopPolicyDao extends BaseDao implements ShopPolicyDao {
 
@@ -31,8 +31,7 @@ public class JdbcShopPolicyDao extends BaseDao implements ShopPolicyDao {
     public Optional<ShopPolicy> findSingleton() {
         String sql = "SELECT " + POLICY_COLUMNS + " FROM shop_policies WHERE is_singleton = TRUE";
         return withConnection(conn -> {
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
             }
         });
@@ -121,21 +120,11 @@ public class JdbcShopPolicyDao extends BaseDao implements ShopPolicyDao {
     }
 
     private ShopPolicy mapRow(ResultSet rs) throws SQLException {
-        return new ShopPolicy(
-                getUuid(rs, "policy_id"),
-                rs.getBoolean("is_singleton"),
-                rs.getString("shop_name"),
-                rs.getString("shop_gstin"),
-                rs.getString("shop_address"),
-                rs.getString("currency"),
-                getBigDecimal(rs, "po_approval_limit"),
-                getBigDecimal(rs, "max_discount_pct"),
-                getBigDecimal(rs, "price_spike_alert_pct"),
-                getBigDecimal(rs, "min_acceptable_margin_pct"),
-                getBigDecimal(rs, "max_vendor_defect_pct"),
-                getBigDecimal(rs, "min_vendor_ontime_pct"),
-                getUuid(rs, "updated_by"),
-                getOffsetDateTime(rs, "updated_at")
-        );
+        return new ShopPolicy(getUuid(rs, "policy_id"), rs.getBoolean("is_singleton"), rs.getString("shop_name"),
+                rs.getString("shop_gstin"), rs.getString("shop_address"), rs.getString("currency"),
+                getBigDecimal(rs, "po_approval_limit"), getBigDecimal(rs, "max_discount_pct"),
+                getBigDecimal(rs, "price_spike_alert_pct"), getBigDecimal(rs, "min_acceptable_margin_pct"),
+                getBigDecimal(rs, "max_vendor_defect_pct"), getBigDecimal(rs, "min_vendor_ontime_pct"),
+                getUuid(rs, "updated_by"), getOffsetDateTime(rs, "updated_at"));
     }
 }

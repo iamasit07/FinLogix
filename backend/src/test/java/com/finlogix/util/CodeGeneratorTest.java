@@ -1,14 +1,13 @@
 package com.finlogix.util;
 
-import com.finlogix.exceptions.ValidationException;
-import org.junit.jupiter.api.Test;
-
-import java.time.Year;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.finlogix.exceptions.ValidationException;
+import java.time.Year;
+import org.junit.jupiter.api.Test;
 
 class CodeGeneratorTest {
 
@@ -40,6 +39,7 @@ class CodeGeneratorTest {
     @Test
     void rejectsBlankOrOversizedProvidedCode() {
         assertThrows(ValidationException.class, () -> CodeGenerator.resolveOrGeneratePurchaseOrderNumber("   "));
-        assertThrows(ValidationException.class, () -> CodeGenerator.resolveOrGenerateSalesOrderNumber("SO-" + "X".repeat(30)));
+        assertThrows(ValidationException.class,
+                () -> CodeGenerator.resolveOrGenerateSalesOrderNumber("SO-" + "X".repeat(30)));
     }
 }

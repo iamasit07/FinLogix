@@ -7,7 +7,6 @@ import com.finlogix.dao.CustomerDao;
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -182,17 +181,9 @@ public class JdbcCustomerDao extends BaseDao implements CustomerDao {
     }
 
     private Customer mapRow(ResultSet rs) throws SQLException {
-        return new Customer(
-                getUuid(rs, "customer_id"),
-                getEnum(rs, "customer_type", CustomerType.class),
-                rs.getString("company_name"),
-                rs.getString("contact_person"),
-                rs.getString("phone"),
-                rs.getString("city"),
-                rs.getString("gstin"),
-                getBigDecimal(rs, "credit_limit"),
-                getEnum(rs, "status", CustomerStatus.class),
-                getOffsetDateTime(rs, "created_at")
-        );
+        return new Customer(getUuid(rs, "customer_id"), getEnum(rs, "customer_type", CustomerType.class),
+                rs.getString("company_name"), rs.getString("contact_person"), rs.getString("phone"),
+                rs.getString("city"), rs.getString("gstin"), getBigDecimal(rs, "credit_limit"),
+                getEnum(rs, "status", CustomerStatus.class), getOffsetDateTime(rs, "created_at"));
     }
 }

@@ -1,5 +1,10 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.finlogix.beans.ApprovalRequest;
 import com.finlogix.beans.PurchaseOrder;
 import com.finlogix.beans.Role;
@@ -28,20 +33,14 @@ import com.finlogix.stub.InMemorySalesOrderDao;
 import com.finlogix.stub.InMemoryUserDao;
 import com.finlogix.stub.NoOpTransactionManager;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class ApprovalServiceTest {
 
@@ -62,8 +61,7 @@ class ApprovalServiceTest {
         approvalDao = new InMemoryApprovalRequestDao();
         poDao = new InMemoryPurchaseOrderDao();
         soDao = new InMemorySalesOrderDao();
-        approvalService = new ApprovalServiceImpl(
-                approvalDao, poDao, soDao, userDao, new NoOpTransactionManager());
+        approvalService = new ApprovalServiceImpl(approvalDao, poDao, soDao, userDao, new NoOpTransactionManager());
 
         ownerId = createUser(userDao, roleDao, "owner@vse.in", "9811045201", RoleCode.ROLE_SHOP_OWNER);
         accountantId = createUser(userDao, roleDao, "acct@vse.in", "9811045202", RoleCode.ROLE_ACCOUNTANT);
@@ -71,7 +69,8 @@ class ApprovalServiceTest {
         salesOfficerId = createUser(userDao, roleDao, "sales@vse.in", "9811045205", RoleCode.ROLE_SALES_OFFICER);
     }
 
-    private UUID createUser(InMemoryUserDao userDao, InMemoryRoleDao roleDao, String email, String phone, RoleCode code) {
+    private UUID createUser(InMemoryUserDao userDao, InMemoryRoleDao roleDao, String email, String phone,
+            RoleCode code) {
         Role role = roleDao.findByCode(code).orElseThrow();
         User u = new User();
         u.setFullName(code.getDisplayName());
@@ -139,11 +138,11 @@ class ApprovalServiceTest {
             ApprovalRequest soReq = seedSoApproval(salesOfficerId);
 
             assertEquals(2, approvalService.getPendingApprovals().size());
-            assertEquals(1, approvalService.getApprovals(
-                    ApprovalStatus.PENDING, ApprovalEntityType.SALES_ORDER, null).size());
+            assertEquals(1,
+                    approvalService.getApprovals(ApprovalStatus.PENDING, ApprovalEntityType.SALES_ORDER, null).size());
 
-            ApprovalRequestResponse approvedPo = approvalService.processDecision(
-                    poReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "OK"), ownerId);
+            ApprovalRequestResponse approvedPo = approvalService.processDecision(poReq.getApprovalId(),
+                    new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "OK"), ownerId);
             assertEquals(ApprovalStatus.APPROVED, approvedPo.getStatus());
             assertEquals(ownerId, approvedPo.getReviewedBy());
             assertNotNull(approvedPo.getReviewedAt());
@@ -151,8 +150,8 @@ class ApprovalServiceTest {
             assertEquals(PurchaseOrderStatus.APPROVED, linkedPo.getStatus());
             assertEquals(ownerId, linkedPo.getApprovedBy());
 
-            ApprovalRequestResponse rejectedSo = approvalService.processDecision(
-                    soReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Too high"), accountantId);
+            ApprovalRequestResponse rejectedSo = approvalService.processDecision(soReq.getApprovalId(),
+                    new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Too high"), accountantId);
             assertEquals(ApprovalStatus.REJECTED, rejectedSo.getStatus());
             SalesOrder linkedSo = soDao.findById(soReq.getEntityId()).orElseThrow();
             assertEquals(SalesOrderStatus.REJECTED, linkedSo.getStatus());
@@ -169,28 +168,31 @@ class ApprovalServiceTest {
             ApprovalRequest ownerPoReq = seedPoApproval(ownerId);
             ApprovalRequest ownerSoReq = seedSoApproval(ownerId);
 
-            assertThrows(SelfApprovalForbiddenException.class, () -> approvalService.processDecision(
-                    ownerPoReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "Self"), ownerId));
-            assertThrows(SelfApprovalForbiddenException.class, () -> approvalService.processDecision(
-                    ownerSoReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Self"), ownerId));
+            assertThrows(SelfApprovalForbiddenException.class,
+                    () -> approvalService.processDecision(ownerPoReq.getApprovalId(),
+                            new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "Self"), ownerId));
+            assertThrows(SelfApprovalForbiddenException.class,
+                    () -> approvalService.processDecision(ownerSoReq.getApprovalId(),
+                            new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Self"), ownerId));
         }
 
         @Test
         void rejectsDoubleReviewInvalidDecisionMissingRequestAndL3Reviewer() {
             ApprovalRequest poReq = seedPoApproval(procurementClerkId);
 
-            assertThrows(ValidationException.class, () -> approvalService.processDecision(
-                    poReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.PENDING, "Bad"), ownerId));
-            assertThrows(BusinessRuleException.class, () -> approvalService.processDecision(
-                    poReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "L3"), salesOfficerId));
-            assertThrows(ResourceNotFoundException.class, () -> approvalService.processDecision(
-                    UUID.randomUUID(), new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "Missing"), ownerId));
+            assertThrows(ValidationException.class, () -> approvalService.processDecision(poReq.getApprovalId(),
+                    new ApprovalDecisionRequest(ApprovalStatus.PENDING, "Bad"), ownerId));
+            assertThrows(BusinessRuleException.class, () -> approvalService.processDecision(poReq.getApprovalId(),
+                    new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "L3"), salesOfficerId));
+            assertThrows(ResourceNotFoundException.class, () -> approvalService.processDecision(UUID.randomUUID(),
+                    new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "Missing"), ownerId));
 
-            approvalService.processDecision(
-                    poReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "First"), ownerId);
+            approvalService.processDecision(poReq.getApprovalId(),
+                    new ApprovalDecisionRequest(ApprovalStatus.APPROVED, "First"), ownerId);
 
-            assertThrows(InvalidStateTransitionException.class, () -> approvalService.processDecision(
-                    poReq.getApprovalId(), new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Second"), accountantId));
+            assertThrows(InvalidStateTransitionException.class,
+                    () -> approvalService.processDecision(poReq.getApprovalId(),
+                            new ApprovalDecisionRequest(ApprovalStatus.REJECTED, "Second"), accountantId));
         }
     }
 }

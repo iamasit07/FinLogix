@@ -4,7 +4,6 @@ import com.finlogix.beans.ApprovalRequest;
 import com.finlogix.enums.ApprovalEntityType;
 import com.finlogix.enums.ApprovalStatus;
 import com.finlogix.enums.ApprovalTriggerReason;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -28,19 +27,10 @@ public class ApprovalRequestResponse {
     private final OffsetDateTime createdAt;
     private final OffsetDateTime reviewedAt;
 
-    public ApprovalRequestResponse(UUID approvalId,
-                                   ApprovalEntityType entityType,
-                                   UUID entityId,
-                                   String displayRef,
-                                   ApprovalTriggerReason triggerReason,
-                                   String thresholdText,
-                                   BigDecimal amountValue,
-                                   UUID requestedBy,
-                                   UUID reviewedBy,
-                                   ApprovalStatus status,
-                                   String remarks,
-                                   OffsetDateTime createdAt,
-                                   OffsetDateTime reviewedAt) {
+    public ApprovalRequestResponse(UUID approvalId, ApprovalEntityType entityType, UUID entityId, String displayRef,
+            ApprovalTriggerReason triggerReason, String thresholdText, BigDecimal amountValue, UUID requestedBy,
+            UUID reviewedBy, ApprovalStatus status, String remarks, OffsetDateTime createdAt,
+            OffsetDateTime reviewedAt) {
         this.approvalId = approvalId;
         this.entityType = entityType;
         this.entityId = entityId;
@@ -57,21 +47,10 @@ public class ApprovalRequestResponse {
     }
 
     public static ApprovalRequestResponse from(ApprovalRequest req) {
-        return new ApprovalRequestResponse(
-                req.getApprovalId(),
-                req.getEntityType(),
-                req.getEntityId(),
-                req.getDisplayRef(),
-                req.getTriggerReason(),
-                req.getThresholdText(),
-                req.getAmountValue(),
-                req.getRequestedBy(),
-                req.getReviewedBy(),
-                req.getStatus(),
-                req.getRemarks(),
-                req.getCreatedAt(),
-                req.getReviewedAt()
-        );
+        return new ApprovalRequestResponse(req.getApprovalId(), req.getEntityType(), req.getEntityId(),
+                req.getDisplayRef(), req.getTriggerReason(), req.getThresholdText(), req.getAmountValue(),
+                req.getRequestedBy(), req.getReviewedBy(), req.getStatus(), req.getRemarks(), req.getCreatedAt(),
+                req.getReviewedAt());
     }
 
     public UUID getApprovalId() {

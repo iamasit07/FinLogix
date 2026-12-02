@@ -20,12 +20,8 @@ public class VendorProductQuote {
     public VendorProductQuote() {
     }
 
-    public VendorProductQuote(UUID quoteId,
-                              UUID vendorId,
-                              UUID productId,
-                              BigDecimal quotedUnitPrice,
-                              int leadTimeDays,
-                              OffsetDateTime updatedAt) {
+    public VendorProductQuote(UUID quoteId, UUID vendorId, UUID productId, BigDecimal quotedUnitPrice, int leadTimeDays,
+            OffsetDateTime updatedAt) {
         this.quoteId = quoteId;
         this.vendorId = vendorId;
         this.productId = productId;
@@ -100,13 +96,8 @@ public class VendorProductQuote {
 
     @Override
     public String toString() {
-        return "VendorProductQuote{" +
-                "quoteId=" + quoteId +
-                ", vendorId=" + vendorId +
-                ", productId=" + productId +
-                ", quotedUnitPrice=" + quotedUnitPrice +
-                ", leadTimeDays=" + leadTimeDays +
-                ", updatedAt=" + updatedAt +
-                '}';
+        return "VendorProductQuote{" + "quoteId=" + quoteId + ", vendorId=" + vendorId + ", productId=" + productId
+                + ", quotedUnitPrice=" + quotedUnitPrice + ", leadTimeDays=" + leadTimeDays + ", updatedAt=" + updatedAt
+                + '}';
     }
 }

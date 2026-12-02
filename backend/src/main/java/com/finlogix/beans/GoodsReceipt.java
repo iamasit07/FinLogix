@@ -8,7 +8,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code goods_receipts} and its {@code goods_receipt_items}.
+ * Domain entity mapped to {@code goods_receipts} and its
+ * {@code goods_receipt_items}.
  */
 public class GoodsReceipt {
 
@@ -26,16 +27,9 @@ public class GoodsReceipt {
     public GoodsReceipt() {
     }
 
-    public GoodsReceipt(UUID receiptId,
-                        UUID poId,
-                        UUID receivedBy,
-                        String receiptRefNumber,
-                        String documentUrl,
-                        LocalDate actualReceivedDate,
-                        int delayDays,
-                        String remarks,
-                        OffsetDateTime createdAt,
-                        List<GoodsReceiptItem> items) {
+    public GoodsReceipt(UUID receiptId, UUID poId, UUID receivedBy, String receiptRefNumber, String documentUrl,
+            LocalDate actualReceivedDate, int delayDays, String remarks, OffsetDateTime createdAt,
+            List<GoodsReceiptItem> items) {
         this.receiptId = receiptId;
         this.poId = poId;
         this.receivedBy = receivedBy;

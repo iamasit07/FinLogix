@@ -1,7 +1,6 @@
 package com.finlogix.dao;
 
 import com.finlogix.beans.ShopPolicy;
-
 import java.util.Optional;
 
 /**

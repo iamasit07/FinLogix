@@ -8,7 +8,6 @@ import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -43,40 +42,25 @@ public class InMemoryPurchaseOrderDao implements PurchaseOrderDao {
         }
 
         UUID poId = purchaseOrder.getPoId() != null ? purchaseOrder.getPoId() : UUID.randomUUID();
-        OffsetDateTime createdAt = purchaseOrder.getCreatedAt() != null ? purchaseOrder.getCreatedAt() : OffsetDateTime.now();
+        OffsetDateTime createdAt = purchaseOrder.getCreatedAt() != null
+                ? purchaseOrder.getCreatedAt()
+                : OffsetDateTime.now();
 
         List<PurchaseOrderItem> storedItems = new ArrayList<>();
         if (purchaseOrder.getItems() != null) {
             for (PurchaseOrderItem item : purchaseOrder.getItems()) {
                 UUID itemId = item.getPoItemId() != null ? item.getPoItemId() : UUID.randomUUID();
-                BigDecimal computedLineTotal = MoneyUtils.multiply(
-                        item.getUnitPrice(), BigDecimal.valueOf(item.getOrderedQty()));
-                storedItems.add(new PurchaseOrderItem(
-                        itemId,
-                        poId,
-                        item.getProductId(),
-                        item.getOrderedQty(),
-                        item.getUnitPrice(),
-                        item.getBaselinePrice(),
-                        computedLineTotal
-                ));
+                BigDecimal computedLineTotal = MoneyUtils.multiply(item.getUnitPrice(),
+                        BigDecimal.valueOf(item.getOrderedQty()));
+                storedItems.add(new PurchaseOrderItem(itemId, poId, item.getProductId(), item.getOrderedQty(),
+                        item.getUnitPrice(), item.getBaselinePrice(), computedLineTotal));
             }
         }
 
-        PurchaseOrder stored = new PurchaseOrder(
-                poId,
-                purchaseOrder.getPoNumber(),
-                purchaseOrder.getVendorId(),
-                purchaseOrder.getCreatedBy(),
-                purchaseOrder.getApprovedBy(),
-                purchaseOrder.getStatus(),
-                purchaseOrder.getTotalAmount(),
-                purchaseOrder.getExpectedDeliveryDate(),
-                purchaseOrder.isRiskyVendorOrder(),
-                purchaseOrder.getCancelReason(),
-                createdAt,
-                storedItems
-        );
+        PurchaseOrder stored = new PurchaseOrder(poId, purchaseOrder.getPoNumber(), purchaseOrder.getVendorId(),
+                purchaseOrder.getCreatedBy(), purchaseOrder.getApprovedBy(), purchaseOrder.getStatus(),
+                purchaseOrder.getTotalAmount(), purchaseOrder.getExpectedDeliveryDate(),
+                purchaseOrder.isRiskyVendorOrder(), purchaseOrder.getCancelReason(), createdAt, storedItems);
         store.put(poId, stored);
         return copy(stored);
     }
@@ -94,26 +78,19 @@ public class InMemoryPurchaseOrderDao implements PurchaseOrderDao {
 
     @Override
     public Optional<PurchaseOrder> findByPoNumber(String poNumber) {
-        return store.values().stream()
-                .filter(po -> po.getPoNumber().equals(poNumber))
-                .findFirst()
+        return store.values().stream().filter(po -> po.getPoNumber().equals(poNumber)).findFirst()
                 .map(InMemoryPurchaseOrderDao::copy);
     }
 
     @Override
     public List<PurchaseOrder> findAll(PurchaseOrderStatus statusFilter) {
-        return store.values().stream()
-                .filter(po -> statusFilter == null || po.getStatus() == statusFilter)
+        return store.values().stream().filter(po -> statusFilter == null || po.getStatus() == statusFilter)
                 .sorted(Comparator.comparing(PurchaseOrder::getCreatedAt).reversed())
-                .map(InMemoryPurchaseOrderDao::copy)
-                .toList();
+                .map(InMemoryPurchaseOrderDao::copy).toList();
     }
 
     @Override
-    public PurchaseOrder updateStatus(UUID poId,
-                                      PurchaseOrderStatus status,
-                                      UUID approvedBy,
-                                      String cancelReason) {
+    public PurchaseOrder updateStatus(UUID poId, PurchaseOrderStatus status, UUID approvedBy, String cancelReason) {
         PurchaseOrder existing = store.get(poId);
         if (existing == null) {
             throw new ResourceNotFoundException("PurchaseOrder not found: " + poId);
@@ -129,28 +106,11 @@ public class InMemoryPurchaseOrderDao implements PurchaseOrderDao {
 
     private static PurchaseOrder copy(PurchaseOrder po) {
         List<PurchaseOrderItem> copiedItems = po.getItems().stream()
-                .map(i -> new PurchaseOrderItem(
-                        i.getPoItemId(),
-                        i.getPoId(),
-                        i.getProductId(),
-                        i.getOrderedQty(),
-                        i.getUnitPrice(),
-                        i.getBaselinePrice(),
-                        i.getLineTotal()))
+                .map(i -> new PurchaseOrderItem(i.getPoItemId(), i.getPoId(), i.getProductId(), i.getOrderedQty(),
+                        i.getUnitPrice(), i.getBaselinePrice(), i.getLineTotal()))
                 .toList();
-        return new PurchaseOrder(
-                po.getPoId(),
-                po.getPoNumber(),
-                po.getVendorId(),
-                po.getCreatedBy(),
-                po.getApprovedBy(),
-                po.getStatus(),
-                po.getTotalAmount(),
-                po.getExpectedDeliveryDate(),
-                po.isRiskyVendorOrder(),
-                po.getCancelReason(),
-                po.getCreatedAt(),
-                copiedItems
-        );
+        return new PurchaseOrder(po.getPoId(), po.getPoNumber(), po.getVendorId(), po.getCreatedBy(),
+                po.getApprovedBy(), po.getStatus(), po.getTotalAmount(), po.getExpectedDeliveryDate(),
+                po.isRiskyVendorOrder(), po.getCancelReason(), po.getCreatedAt(), copiedItems);
     }
 }

@@ -3,7 +3,6 @@ package com.finlogix.dto;
 import com.finlogix.beans.FinancialAlert;
 import com.finlogix.enums.AlertStatus;
 import com.finlogix.enums.AlertType;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -26,18 +25,9 @@ public class FinancialAlertResponse {
     private final UUID resolvedBy;
     private final OffsetDateTime createdAt;
 
-    public FinancialAlertResponse(UUID alertId,
-                                  AlertType alertType,
-                                  UUID productId,
-                                  UUID vendorId,
-                                  UUID referenceId,
-                                  String title,
-                                  String message,
-                                  BigDecimal oldValue,
-                                  BigDecimal newValue,
-                                  AlertStatus status,
-                                  UUID resolvedBy,
-                                  OffsetDateTime createdAt) {
+    public FinancialAlertResponse(UUID alertId, AlertType alertType, UUID productId, UUID vendorId, UUID referenceId,
+            String title, String message, BigDecimal oldValue, BigDecimal newValue, AlertStatus status, UUID resolvedBy,
+            OffsetDateTime createdAt) {
         this.alertId = alertId;
         this.alertType = alertType;
         this.productId = productId;
@@ -53,20 +43,9 @@ public class FinancialAlertResponse {
     }
 
     public static FinancialAlertResponse from(FinancialAlert alert) {
-        return new FinancialAlertResponse(
-                alert.getAlertId(),
-                alert.getAlertType(),
-                alert.getProductId(),
-                alert.getVendorId(),
-                alert.getReferenceId(),
-                alert.getTitle(),
-                alert.getMessage(),
-                alert.getOldValue(),
-                alert.getNewValue(),
-                alert.getStatus(),
-                alert.getResolvedBy(),
-                alert.getCreatedAt()
-        );
+        return new FinancialAlertResponse(alert.getAlertId(), alert.getAlertType(), alert.getProductId(),
+                alert.getVendorId(), alert.getReferenceId(), alert.getTitle(), alert.getMessage(), alert.getOldValue(),
+                alert.getNewValue(), alert.getStatus(), alert.getResolvedBy(), alert.getCreatedAt());
     }
 
     public UUID getAlertId() {

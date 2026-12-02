@@ -6,7 +6,6 @@ import com.finlogix.enums.RoleCode;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.RoleService;
 import com.finlogix.util.ValidationUtils;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -30,8 +29,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public Role getRoleById(UUID roleId) {
         ValidationUtils.requireNonNull(roleId, "roleId");
-        return roleDao.findById(roleId)
-                .orElseThrow(() -> new ResourceNotFoundException("Role not found: " + roleId));
+        return roleDao.findById(roleId).orElseThrow(() -> new ResourceNotFoundException("Role not found: " + roleId));
     }
 
     @Override

@@ -7,7 +7,6 @@ import com.finlogix.dao.VendorProductQuoteDao;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ValidationException;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Comparator;
@@ -39,18 +38,12 @@ public class InMemoryVendorProductQuoteDao implements VendorProductQuoteDao {
     public VendorProductQuote create(VendorProductQuote quote) {
         validateReferencesAndConstraints(quote);
         if (findByVendorAndProduct(quote.getVendorId(), quote.getProductId()).isPresent()) {
-            throw new DuplicateResourceException("Duplicate quote for vendor " + quote.getVendorId()
-                    + " and product " + quote.getProductId());
+            throw new DuplicateResourceException(
+                    "Duplicate quote for vendor " + quote.getVendorId() + " and product " + quote.getProductId());
         }
         UUID id = quote.getQuoteId() != null ? quote.getQuoteId() : UUID.randomUUID();
-        VendorProductQuote stored = new VendorProductQuote(
-                id,
-                quote.getVendorId(),
-                quote.getProductId(),
-                quote.getQuotedUnitPrice(),
-                quote.getLeadTimeDays(),
-                OffsetDateTime.now()
-        );
+        VendorProductQuote stored = new VendorProductQuote(id, quote.getVendorId(), quote.getProductId(),
+                quote.getQuotedUnitPrice(), quote.getLeadTimeDays(), OffsetDateTime.now());
         quotesById.put(id, stored);
         return copy(stored);
     }
@@ -61,14 +54,8 @@ public class InMemoryVendorProductQuoteDao implements VendorProductQuoteDao {
         Optional<VendorProductQuote> existing = findByVendorAndProduct(quote.getVendorId(), quote.getProductId());
         UUID id = existing.map(VendorProductQuote::getQuoteId)
                 .orElseGet(() -> quote.getQuoteId() != null ? quote.getQuoteId() : UUID.randomUUID());
-        VendorProductQuote stored = new VendorProductQuote(
-                id,
-                quote.getVendorId(),
-                quote.getProductId(),
-                quote.getQuotedUnitPrice(),
-                quote.getLeadTimeDays(),
-                OffsetDateTime.now()
-        );
+        VendorProductQuote stored = new VendorProductQuote(id, quote.getVendorId(), quote.getProductId(),
+                quote.getQuotedUnitPrice(), quote.getLeadTimeDays(), OffsetDateTime.now());
         quotesById.put(id, stored);
         return copy(stored);
     }
@@ -82,28 +69,23 @@ public class InMemoryVendorProductQuoteDao implements VendorProductQuoteDao {
     @Override
     public Optional<VendorProductQuote> findByVendorAndProduct(UUID vendorId, UUID productId) {
         return quotesById.values().stream()
-                .filter(q -> q.getVendorId().equals(vendorId) && q.getProductId().equals(productId))
-                .findFirst()
+                .filter(q -> q.getVendorId().equals(vendorId) && q.getProductId().equals(productId)).findFirst()
                 .map(InMemoryVendorProductQuoteDao::copy);
     }
 
     @Override
     public List<VendorProductQuote> findByProductId(UUID productId) {
-        return quotesById.values().stream()
-                .filter(q -> q.getProductId().equals(productId))
+        return quotesById.values().stream().filter(q -> q.getProductId().equals(productId))
                 .sorted(Comparator.comparing(VendorProductQuote::getQuotedUnitPrice)
                         .thenComparingInt(VendorProductQuote::getLeadTimeDays))
-                .map(InMemoryVendorProductQuoteDao::copy)
-                .toList();
+                .map(InMemoryVendorProductQuoteDao::copy).toList();
     }
 
     @Override
     public List<VendorProductQuote> findByVendorId(UUID vendorId) {
-        return quotesById.values().stream()
-                .filter(q -> q.getVendorId().equals(vendorId))
+        return quotesById.values().stream().filter(q -> q.getVendorId().equals(vendorId))
                 .sorted(Comparator.comparing(VendorProductQuote::getUpdatedAt).reversed())
-                .map(InMemoryVendorProductQuoteDao::copy)
-                .toList();
+                .map(InMemoryVendorProductQuoteDao::copy).toList();
     }
 
     private void validateReferencesAndConstraints(VendorProductQuote quote) {
@@ -120,13 +102,7 @@ public class InMemoryVendorProductQuoteDao implements VendorProductQuoteDao {
     }
 
     private static VendorProductQuote copy(VendorProductQuote q) {
-        return new VendorProductQuote(
-                q.getQuoteId(),
-                q.getVendorId(),
-                q.getProductId(),
-                q.getQuotedUnitPrice(),
-                q.getLeadTimeDays(),
-                q.getUpdatedAt()
-        );
+        return new VendorProductQuote(q.getQuoteId(), q.getVendorId(), q.getProductId(), q.getQuotedUnitPrice(),
+                q.getLeadTimeDays(), q.getUpdatedAt());
     }
 }

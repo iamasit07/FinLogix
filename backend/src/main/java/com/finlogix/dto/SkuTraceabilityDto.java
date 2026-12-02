@@ -3,7 +3,6 @@ package com.finlogix.dto;
 import com.finlogix.enums.GoodsReceiptIssueTag;
 import com.finlogix.enums.PurchaseOrderStatus;
 import com.finlogix.enums.SalesOrderStatus;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -11,7 +10,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * End-to-end SKU traceability ledger across Purchase Orders, Goods Receipts, and Sales Orders.
+ * End-to-end SKU traceability ledger across Purchase Orders, Goods Receipts,
+ * and Sales Orders.
  */
 public class SkuTraceabilityDto {
 
@@ -35,25 +35,11 @@ public class SkuTraceabilityDto {
     private final List<GoodsReceiptTraceEntry> goodsReceiptHistory;
     private final List<SalesTraceEntry> salesHistory;
 
-    public SkuTraceabilityDto(UUID productId,
-                              String skuCode,
-                              String productName,
-                              String brand,
-                              String sportCategory,
-                              String sizeSpec,
-                              String unitOfMeasure,
-                              int availableQty,
-                              int safetyBuffer,
-                              int reorderPoint,
-                              BigDecimal landedCost,
-                              BigDecimal sellingPrice,
-                              BigDecimal unitMarginPct,
-                              BigDecimal lockedCapital,
-                              boolean lowStock,
-                              boolean active,
-                              List<PurchaseTraceEntry> purchaseHistory,
-                              List<GoodsReceiptTraceEntry> goodsReceiptHistory,
-                              List<SalesTraceEntry> salesHistory) {
+    public SkuTraceabilityDto(UUID productId, String skuCode, String productName, String brand, String sportCategory,
+            String sizeSpec, String unitOfMeasure, int availableQty, int safetyBuffer, int reorderPoint,
+            BigDecimal landedCost, BigDecimal sellingPrice, BigDecimal unitMarginPct, BigDecimal lockedCapital,
+            boolean lowStock, boolean active, List<PurchaseTraceEntry> purchaseHistory,
+            List<GoodsReceiptTraceEntry> goodsReceiptHistory, List<SalesTraceEntry> salesHistory) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;
@@ -163,16 +149,9 @@ public class SkuTraceabilityDto {
         private final BigDecimal lineTotal;
         private final OffsetDateTime createdAt;
 
-        public PurchaseTraceEntry(UUID poId,
-                                  String poNumber,
-                                  PurchaseOrderStatus status,
-                                  UUID vendorId,
-                                  String vendorName,
-                                  int orderedQty,
-                                  BigDecimal unitPrice,
-                                  BigDecimal baselinePrice,
-                                  BigDecimal lineTotal,
-                                  OffsetDateTime createdAt) {
+        public PurchaseTraceEntry(UUID poId, String poNumber, PurchaseOrderStatus status, UUID vendorId,
+                String vendorName, int orderedQty, BigDecimal unitPrice, BigDecimal baselinePrice, BigDecimal lineTotal,
+                OffsetDateTime createdAt) {
             this.poId = poId;
             this.poNumber = poNumber;
             this.status = status;
@@ -240,18 +219,9 @@ public class SkuTraceabilityDto {
         private final GoodsReceiptIssueTag issueTag;
         private final OffsetDateTime createdAt;
 
-        public GoodsReceiptTraceEntry(UUID receiptId,
-                                      String receiptRefNumber,
-                                      UUID poId,
-                                      String poNumber,
-                                      String vendorName,
-                                      LocalDate actualReceivedDate,
-                                      int delayDays,
-                                      int receivedQty,
-                                      int damagedQty,
-                                      int usableQty,
-                                      GoodsReceiptIssueTag issueTag,
-                                      OffsetDateTime createdAt) {
+        public GoodsReceiptTraceEntry(UUID receiptId, String receiptRefNumber, UUID poId, String poNumber,
+                String vendorName, LocalDate actualReceivedDate, int delayDays, int receivedQty, int damagedQty,
+                int usableQty, GoodsReceiptIssueTag issueTag, OffsetDateTime createdAt) {
             this.receiptId = receiptId;
             this.receiptRefNumber = receiptRefNumber;
             this.poId = poId;
@@ -327,16 +297,9 @@ public class SkuTraceabilityDto {
         private final BigDecimal lineTotal;
         private final OffsetDateTime createdAt;
 
-        public SalesTraceEntry(UUID orderId,
-                               String orderNumber,
-                               SalesOrderStatus status,
-                               UUID customerId,
-                               String customerName,
-                               int quantity,
-                               BigDecimal unitSellingPrice,
-                               BigDecimal unitCostSnapshot,
-                               BigDecimal lineTotal,
-                               OffsetDateTime createdAt) {
+        public SalesTraceEntry(UUID orderId, String orderNumber, SalesOrderStatus status, UUID customerId,
+                String customerName, int quantity, BigDecimal unitSellingPrice, BigDecimal unitCostSnapshot,
+                BigDecimal lineTotal, OffsetDateTime createdAt) {
             this.orderId = orderId;
             this.orderNumber = orderNumber;
             this.status = status;

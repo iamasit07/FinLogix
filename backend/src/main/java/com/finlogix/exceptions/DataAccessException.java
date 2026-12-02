@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown for unmapped JDBC or PostgreSQL connectivity and query execution failures.
+ * Thrown for unmapped JDBC or PostgreSQL connectivity and query execution
+ * failures.
  */
 public class DataAccessException extends FinLogixException {
 

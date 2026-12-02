@@ -22,17 +22,9 @@ public class CreateProductRequest {
     public CreateProductRequest() {
     }
 
-    public CreateProductRequest(String skuCode,
-                                String productName,
-                                String brand,
-                                String sportCategory,
-                                String sizeSpec,
-                                String unitOfMeasure,
-                                int availableQty,
-                                int safetyBuffer,
-                                int reorderPoint,
-                                BigDecimal landedCost,
-                                BigDecimal sellingPrice) {
+    public CreateProductRequest(String skuCode, String productName, String brand, String sportCategory, String sizeSpec,
+            String unitOfMeasure, int availableQty, int safetyBuffer, int reorderPoint, BigDecimal landedCost,
+            BigDecimal sellingPrice) {
         this.skuCode = skuCode;
         this.productName = productName;
         this.brand = brand;

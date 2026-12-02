@@ -6,7 +6,6 @@ import com.finlogix.dto.UpdateUserRequest;
 import com.finlogix.dto.UserResponse;
 import com.finlogix.enums.RoleCode;
 import com.finlogix.enums.UserStatus;
-
 import java.util.List;
 import java.util.UUID;
 

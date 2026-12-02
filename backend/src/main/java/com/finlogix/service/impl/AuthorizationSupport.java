@@ -7,13 +7,13 @@ import com.finlogix.enums.UserStatus;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.util.ValidationUtils;
-
 import java.util.EnumSet;
 import java.util.Set;
 import java.util.UUID;
 
 /**
- * Shared package-private RBAC and active-actor verification helper for service implementations.
+ * Shared package-private RBAC and active-actor verification helper for service
+ * implementations.
  */
 final class AuthorizationSupport {
 
@@ -32,8 +32,7 @@ final class AuthorizationSupport {
         for (RoleCode role : allowedRoles) {
             allowed.add(role);
         }
-        boolean authorized = actor.getRoles().stream()
-                .anyMatch(role -> allowed.contains(role.getRoleCode()));
+        boolean authorized = actor.getRoles().stream().anyMatch(role -> allowed.contains(role.getRoleCode()));
         if (!authorized) {
             throw new BusinessRuleException("User " + actingUserId + " lacks required authority for this operation.");
         }

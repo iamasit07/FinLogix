@@ -1,5 +1,9 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.GoodsReceipt;
 import com.finlogix.beans.GoodsReceiptItem;
 import com.finlogix.beans.Product;
@@ -28,18 +32,13 @@ import com.finlogix.enums.RoleCode;
 import com.finlogix.enums.UserStatus;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class VendorReliabilityDaoTest extends TestDbSupport {
 
@@ -96,14 +95,15 @@ class VendorReliabilityDaoTest extends TestDbSupport {
         bat = productDao.create(bat);
 
         VendorDao vendorDao = new JdbcVendorDao(transactionManager());
-        Vendor reliableVendor = vendorDao.create(new Vendor(
-                null, "Reliable Sports", "09AABCV1001K1Z5", null, "9811066602", null, "Net 15 Days", true, null));
-        Vendor riskyVendor = vendorDao.create(new Vendor(
-                null, "Risky Sports", "09AABCV1002K1Z5", null, "9811066603", null, "Net 15 Days", true, null));
-        Vendor newVendor = vendorDao.create(new Vendor(
-                null, "New Sports", "09AABCV1003K1Z5", null, "9811066604", null, "Net 15 Days", true, null));
+        Vendor reliableVendor = vendorDao.create(new Vendor(null, "Reliable Sports", "09AABCV1001K1Z5", null,
+                "9811066602", null, "Net 15 Days", true, null));
+        Vendor riskyVendor = vendorDao.create(new Vendor(null, "Risky Sports", "09AABCV1002K1Z5", null, "9811066603",
+                null, "Net 15 Days", true, null));
+        Vendor newVendor = vendorDao.create(
+                new Vendor(null, "New Sports", "09AABCV1003K1Z5", null, "9811066604", null, "Net 15 Days", true, null));
 
-        // Risky vendor: 1 delivered order, 3 days late, 20/100 damaged (20% defect, 0% on-time)
+        // Risky vendor: 1 delivered order, 3 days late, 20/100 damaged (20% defect, 0%
+        // on-time)
         PurchaseOrderDao poDao = new JdbcPurchaseOrderDao(transactionManager());
         GoodsReceiptDao grDao = new JdbcGoodsReceiptDao(transactionManager());
 
@@ -168,7 +168,8 @@ class VendorReliabilityDaoTest extends TestDbSupport {
         relGr.setItems(List.of(relGrItem));
         grDao.create(relGr);
 
-        // Quotes: risky quotes 1000 (effective = 1000 / 0.8 = 1250.00), reliable quotes 1100 (effective = 1100.00)
+        // Quotes: risky quotes 1000 (effective = 1000 / 0.8 = 1250.00), reliable quotes
+        // 1100 (effective = 1100.00)
         VendorProductQuoteDao quoteDao = new JdbcVendorProductQuoteDao(transactionManager());
         quoteDao.upsert(new VendorProductQuote(null, riskyVendor.getVendorId(), bat.getProductId(),
                 new BigDecimal("1000.00"), 3, null));

@@ -1,12 +1,12 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.ReliabilityStatus;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Ranked supplier quote option for a shortfall product with quality-adjusted effective unit cost.
+ * Ranked supplier quote option for a shortfall product with quality-adjusted
+ * effective unit cost.
  */
 public class VendorComparisonOptionDto {
 
@@ -25,20 +25,10 @@ public class VendorComparisonOptionDto {
     private boolean recommended;
     private boolean requiresOwnerApproval;
 
-    public VendorComparisonOptionDto(UUID productId,
-                                     String skuCode,
-                                     String productName,
-                                     UUID vendorId,
-                                     String legalName,
-                                     BigDecimal quotedUnitPrice,
-                                     int leadTimeDays,
-                                     BigDecimal onTimeRatePct,
-                                     BigDecimal defectRatePct,
-                                     BigDecimal avgLateDays,
-                                     ReliabilityStatus reliabilityStatus,
-                                     BigDecimal effectiveUnitCost,
-                                     boolean recommended,
-                                     boolean requiresOwnerApproval) {
+    public VendorComparisonOptionDto(UUID productId, String skuCode, String productName, UUID vendorId,
+            String legalName, BigDecimal quotedUnitPrice, int leadTimeDays, BigDecimal onTimeRatePct,
+            BigDecimal defectRatePct, BigDecimal avgLateDays, ReliabilityStatus reliabilityStatus,
+            BigDecimal effectiveUnitCost, boolean recommended, boolean requiresOwnerApproval) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.productName = productName;

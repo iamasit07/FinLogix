@@ -1,7 +1,6 @@
 package com.finlogix.config;
 
 import com.finlogix.exceptions.DataAccessException;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -11,8 +10,7 @@ import java.util.Properties;
 
 /**
  * Loads JDBC connection settings from a classpath properties file with support
- * for
- * system property ({@code -Dfinlogix.db.*}) and environment variable
+ * for system property ({@code -Dfinlogix.db.*}) and environment variable
  * ({@code FINLOGIX_DB_*}) overrides.
  */
 public class DatabaseConfig {

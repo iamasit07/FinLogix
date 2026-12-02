@@ -1,5 +1,11 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.ApprovalRequest;
 import com.finlogix.beans.FinancialAlert;
 import com.finlogix.beans.GoodsReceipt;
@@ -48,11 +54,6 @@ import com.finlogix.stub.InMemoryVendorProductQuoteDao;
 import com.finlogix.stub.InMemoryVendorReliabilityDao;
 import com.finlogix.stub.NoOpTransactionManager;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.lang.reflect.Proxy;
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -62,12 +63,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class ProcurementServiceTest {
 
@@ -102,11 +101,9 @@ class ProcurementServiceTest {
         approvalDao = new InMemoryApprovalRequestDao();
         alertDao = new InMemoryFinancialAlertDao();
         InMemoryVendorProductQuoteDao quoteDao = new InMemoryVendorProductQuoteDao(vendorDao, productDao);
-        reliabilityDao = new InMemoryVendorReliabilityDao(
-                vendorDao, policyDao, poDao, grDao, quoteDao, productDao);
+        reliabilityDao = new InMemoryVendorReliabilityDao(vendorDao, policyDao, poDao, grDao, quoteDao, productDao);
 
-        procurementService = new ProcurementServiceImpl(
-                poDao, grDao, vendorDao, productDao, policyDao, reliabilityDao,
+        procurementService = new ProcurementServiceImpl(poDao, grDao, vendorDao, productDao, policyDao, reliabilityDao,
                 approvalDao, alertDao, userDao, new NoOpTransactionManager());
 
         ownerId = createUser(roleDao, "owner@vse.in", "9811045201", RoleCode.ROLE_SHOP_OWNER);
@@ -115,18 +112,15 @@ class ProcurementServiceTest {
         procurementClerkId = createUser(roleDao, "proc@vse.in", "9811045204", RoleCode.ROLE_PROCUREMENT_CLERK);
         salesOfficerId = createUser(roleDao, "sales@vse.in", "9811045205", RoleCode.ROLE_SALES_OFFICER);
 
-        policyDao.save(new ShopPolicy(
-                UUID.randomUUID(), true, "Victory Sports Emporium", "09AABCV4821M1Z5", "Meerut", "INR",
-                new BigDecimal("50000.00"), new BigDecimal("5.00"), new BigDecimal("10.00"),
-                new BigDecimal("15.00"), new BigDecimal("5.00"), new BigDecimal("80.00"),
-                ownerId, OffsetDateTime.now()
-        ));
+        policyDao.save(new ShopPolicy(UUID.randomUUID(), true, "Victory Sports Emporium", "09AABCV4821M1Z5", "Meerut",
+                "INR", new BigDecimal("50000.00"), new BigDecimal("5.00"), new BigDecimal("10.00"),
+                new BigDecimal("15.00"), new BigDecimal("5.00"), new BigDecimal("80.00"), ownerId,
+                OffsetDateTime.now()));
 
-        cleanVendor = vendorDao.create(new Vendor(
-                null, "SG Sports India", "09AABCS1234K1Z5", "Amit", "9811055501", null, "Net 15 Days", true, null));
-        batProduct = productDao.create(new Product(
-                null, "SPT-BAT-KW01", "Kashmir Willow Bat", "SG", "Cricket", "SH", "PCS",
-                10, 15, 30, new BigDecimal("1000.00"), new BigDecimal("2000.00"), 0L, true, null));
+        cleanVendor = vendorDao.create(new Vendor(null, "SG Sports India", "09AABCS1234K1Z5", "Amit", "9811055501",
+                null, "Net 15 Days", true, null));
+        batProduct = productDao.create(new Product(null, "SPT-BAT-KW01", "Kashmir Willow Bat", "SG", "Cricket", "SH",
+                "PCS", 10, 15, 30, new BigDecimal("1000.00"), new BigDecimal("2000.00"), 0L, true, null));
     }
 
     private UUID createUser(InMemoryRoleDao roleDao, String email, String phone, RoleCode code) {
@@ -141,8 +135,8 @@ class ProcurementServiceTest {
     }
 
     private Vendor seedHighRiskVendor() {
-        Vendor risky = vendorDao.create(new Vendor(
-                null, "Risky Supplier", "09AABCR9999K1Z5", "Bob", "9811055599", null, "Net 15 Days", true, null));
+        Vendor risky = vendorDao.create(new Vendor(null, "Risky Supplier", "09AABCR9999K1Z5", "Bob", "9811055599", null,
+                "Net 15 Days", true, null));
         PurchaseOrderItem poItem = new PurchaseOrderItem();
         poItem.setProductId(batProduct.getProductId());
         poItem.setOrderedQty(100);
@@ -183,14 +177,13 @@ class ProcurementServiceTest {
 
         @Test
         void autoApprovesCleanPoWithNullApprovedByAndReceivesUsableStock() {
-            // total = 20 * 1050 = 21000 <= 50000, spike = 5% <= 10%, NEW_VENDOR != HIGH_RISK
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    null,
-                    cleanVendor.getVendorId(),
-                    LocalDate.now().plusDays(3),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 20, new BigDecimal("1050.00"), null))
-            ), procurementClerkId);
+            // total = 20 * 1050 = 21000 <= 50000, spike = 5% <= 10%, NEW_VENDOR !=
+            // HIGH_RISK
+            PurchaseOrderResponse po = procurementService.createPurchaseOrder(
+                    new CreatePurchaseOrderRequest(null, cleanVendor.getVendorId(), LocalDate.now().plusDays(3),
+                            List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 20,
+                                    new BigDecimal("1050.00"), null))),
+                    procurementClerkId);
 
             assertTrue(po.getPoNumber().startsWith("PO-"));
             assertEquals(PurchaseOrderStatus.APPROVED, po.getStatus());
@@ -200,16 +193,15 @@ class ProcurementServiceTest {
             assertTrue(approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER, po.getPoId()).isEmpty());
             assertTrue(alertDao.findByStatus(AlertStatus.OPEN).isEmpty());
 
-            // Storekeeper receives 20 units with 4 damaged -> only 16 usable added (10 + 16 = 26)
+            // Storekeeper receives 20 units with 4 damaged -> only 16 usable added (10 + 16
+            // = 26)
             GoodsReceiptResponse grn = procurementService.receivePurchaseOrder(po.getPoId(),
-                    new ReceivePurchaseOrderRequest(
-                            "GRN-2026-001",
-                            "https://docs.vse.in/grn/001.pdf",
+                    new ReceivePurchaseOrderRequest("GRN-2026-001", "https://docs.vse.in/grn/001.pdf",
                             LocalDate.now().plusDays(5), // 2 days late
                             "Broken bats",
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    po.getItems().get(0).getPoItemId(), 20, 4, GoodsReceiptIssueTag.BROKEN_IN_TRANSIT))
-                    ), storekeeperId);
+                            List.of(new ReceivePurchaseOrderItemRequest(po.getItems().get(0).getPoItemId(), 20, 4,
+                                    GoodsReceiptIssueTag.BROKEN_IN_TRANSIT))),
+                    storekeeperId);
 
             assertEquals(2, grn.getDelayDays());
             assertEquals(16, grn.getItems().get(0).getUsableQty());
@@ -225,37 +217,48 @@ class ProcurementServiceTest {
         @Test
         void evaluatesSingleGuardrailsAndCombinedPrecedenceWithSingleApprovalRequest() {
             // 1) PO_LIMIT_EXCEEDED only
-            PurchaseOrderResponse limitPo = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-LIMIT-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 60, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse limitPo = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-LIMIT-1", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 60,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
             assertEquals(PurchaseOrderStatus.PENDING_APPROVAL, limitPo.getStatus());
-            List<ApprovalRequest> limitApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER, limitPo.getPoId());
+            List<ApprovalRequest> limitApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER,
+                    limitPo.getPoId());
             assertEquals(1, limitApprovals.size());
             assertEquals(ApprovalTriggerReason.PO_LIMIT_EXCEEDED, limitApprovals.get(0).getTriggerReason());
 
-            // 2) PRICE_SPIKE only (baseline 1000 -> 1200 = +20% > 10%, total 12000 <= 50000)
-            PurchaseOrderResponse spikePo = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-SPIKE-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 10, new BigDecimal("1200.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
-            List<ApprovalRequest> spikeApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER, spikePo.getPoId());
+            // 2) PRICE_SPIKE only (baseline 1000 -> 1200 = +20% > 10%, total 12000 <=
+            // 50000)
+            PurchaseOrderResponse spikePo = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-SPIKE-1", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 10,
+                                            new BigDecimal("1200.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
+            List<ApprovalRequest> spikeApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER,
+                    spikePo.getPoId());
             assertEquals(1, spikeApprovals.size());
             assertEquals(ApprovalTriggerReason.PRICE_SPIKE, spikeApprovals.get(0).getTriggerReason());
             assertEquals(1, alertDao.findByReferenceId(spikePo.getPoId()).size());
 
-            // 3) All 3 guardrails tripped -> RISKY_VENDOR > PRICE_SPIKE > PO_LIMIT_EXCEEDED, single approval with " & "
+            // 3) All 3 guardrails tripped -> RISKY_VENDOR > PRICE_SPIKE >
+            // PO_LIMIT_EXCEEDED, single approval with " & "
             Vendor riskyVendor = seedHighRiskVendor();
-            PurchaseOrderResponse triplePo = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-TRIPLE-1", riskyVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 50, new BigDecimal("1250.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse triplePo = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-TRIPLE-1", riskyVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 50,
+                                            new BigDecimal("1250.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
             assertTrue(triplePo.isRiskyVendorOrder());
-            List<ApprovalRequest> tripleApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER, triplePo.getPoId());
+            List<ApprovalRequest> tripleApprovals = approvalDao.findByEntity(ApprovalEntityType.PURCHASE_ORDER,
+                    triplePo.getPoId());
             assertEquals(1, tripleApprovals.size());
             ApprovalRequest singleApproval = tripleApprovals.get(0);
             assertEquals(ApprovalTriggerReason.RISKY_VENDOR, singleApproval.getTriggerReason());
@@ -265,8 +268,8 @@ class ProcurementServiceTest {
             assertTrue(singleApproval.getThresholdText().contains("Limit"));
 
             // Owner approves PO (Maker != Checker)
-            PurchaseOrderResponse approved = procurementService.approvePurchaseOrder(
-                    triplePo.getPoId(), new PoDecisionRequest("Approved for urgent stock"), ownerId);
+            PurchaseOrderResponse approved = procurementService.approvePurchaseOrder(triplePo.getPoId(),
+                    new PoDecisionRequest("Approved for urgent stock"), ownerId);
             assertEquals(PurchaseOrderStatus.APPROVED, approved.getStatus());
             assertEquals(ownerId, approved.getApprovedBy());
             assertEquals(ApprovalStatus.APPROVED,
@@ -275,14 +278,16 @@ class ProcurementServiceTest {
 
         @Test
         void cancelsPendingPoAndCascadesRejectionToPendingApproval() {
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-CANCEL-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(3),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 60, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse po = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-CANCEL-1", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(3),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 60,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
-            PurchaseOrderResponse cancelled = procurementService.cancelPurchaseOrder(
-                    po.getPoId(), new CancelPurchaseOrderRequest("Vendor closed"), procurementClerkId);
+            PurchaseOrderResponse cancelled = procurementService.cancelPurchaseOrder(po.getPoId(),
+                    new CancelPurchaseOrderRequest("Vendor closed"), procurementClerkId);
             assertEquals(PurchaseOrderStatus.CANCELLED, cancelled.getStatus());
             assertEquals("Vendor closed", cancelled.getCancelReason());
 
@@ -298,84 +303,93 @@ class ProcurementServiceTest {
 
         @Test
         void enforcesMakerCheckerOnApproveAndRejectAndRbacPermissions() {
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-MC-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 60, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), ownerId);
+            PurchaseOrderResponse po = procurementService.createPurchaseOrder(
+                    new CreatePurchaseOrderRequest("PO-MC-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
+                            List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 60,
+                                    new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                    ownerId);
 
             // Creator (ownerId) cannot approve or reject their own PO
-            assertThrows(SelfApprovalForbiddenException.class,
-                    () -> procurementService.approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("Self"), ownerId));
+            assertThrows(SelfApprovalForbiddenException.class, () -> procurementService
+                    .approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("Self"), ownerId));
             assertThrows(SelfApprovalForbiddenException.class,
                     () -> procurementService.rejectPurchaseOrder(po.getPoId(), new PoDecisionRequest("Self"), ownerId));
 
             // L3 roles cannot approve/reject
-            assertThrows(BusinessRuleException.class,
-                    () -> procurementService.approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("No auth"), procurementClerkId));
+            assertThrows(BusinessRuleException.class, () -> procurementService.approvePurchaseOrder(po.getPoId(),
+                    new PoDecisionRequest("No auth"), procurementClerkId));
             // L3 sales officer cannot create PO
-            assertThrows(BusinessRuleException.class, () -> procurementService.createPurchaseOrder(
-                    new CreatePurchaseOrderRequest("PO-NO", cleanVendor.getVendorId(), LocalDate.now().plusDays(1),
-                            List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 5, BigDecimal.TEN, BigDecimal.TEN))),
-                    salesOfficerId));
+            assertThrows(BusinessRuleException.class,
+                    () -> procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest("PO-NO",
+                            cleanVendor.getVendorId(), LocalDate.now().plusDays(1),
+                            List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 5, BigDecimal.TEN,
+                                    BigDecimal.TEN))),
+                            salesOfficerId));
             // Procurement clerk cannot receive GRN (Storekeeper or Owner only)
-            PurchaseOrderResponse approvedByAcct = procurementService.approvePurchaseOrder(
-                    po.getPoId(), new PoDecisionRequest("Acct ok"), accountantId);
+            PurchaseOrderResponse approvedByAcct = procurementService.approvePurchaseOrder(po.getPoId(),
+                    new PoDecisionRequest("Acct ok"), accountantId);
             assertThrows(BusinessRuleException.class, () -> procurementService.receivePurchaseOrder(
                     approvedByAcct.getPoId(),
                     new ReceivePurchaseOrderRequest("GRN-NO", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    approvedByAcct.getItems().get(0).getPoItemId(), 60, 0, GoodsReceiptIssueTag.NONE))),
+                            List.of(new ReceivePurchaseOrderItemRequest(approvedByAcct.getItems().get(0).getPoItemId(),
+                                    60, 0, GoodsReceiptIssueTag.NONE))),
                     procurementClerkId));
         }
 
         @Test
         void rejectsIllegalStateTransitionsInvalidCancelReasonAndInvalidGrnQuantities() {
-            PurchaseOrderResponse pendingPo = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-STATE-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 60, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse pendingPo = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-STATE-1", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 60,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
             // Cannot receive PENDING_APPROVAL PO
-            assertThrows(InvalidStateTransitionException.class, () -> procurementService.receivePurchaseOrder(
-                    pendingPo.getPoId(),
-                    new ReceivePurchaseOrderRequest("GRN-1", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    pendingPo.getItems().get(0).getPoItemId(), 60, 0, GoodsReceiptIssueTag.NONE))),
-                    storekeeperId));
+            assertThrows(InvalidStateTransitionException.class,
+                    () -> procurementService.receivePurchaseOrder(pendingPo.getPoId(),
+                            new ReceivePurchaseOrderRequest("GRN-1", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
+                                    List.of(new ReceivePurchaseOrderItemRequest(
+                                            pendingPo.getItems().get(0).getPoItemId(), 60, 0,
+                                            GoodsReceiptIssueTag.NONE))),
+                            storekeeperId));
 
             // Cannot cancel without reason
-            assertThrows(ValidationException.class, () -> procurementService.cancelPurchaseOrder(
-                    pendingPo.getPoId(), new CancelPurchaseOrderRequest("   "), procurementClerkId));
+            assertThrows(ValidationException.class, () -> procurementService.cancelPurchaseOrder(pendingPo.getPoId(),
+                    new CancelPurchaseOrderRequest("   "), procurementClerkId));
 
             // Reject PO, then reject cancelling or receiving it
             procurementService.rejectPurchaseOrder(pendingPo.getPoId(), new PoDecisionRequest("Too pricey"), ownerId);
-            assertThrows(InvalidStateTransitionException.class, () -> procurementService.cancelPurchaseOrder(
-                    pendingPo.getPoId(), new CancelPurchaseOrderRequest("Cancel"), procurementClerkId));
+            assertThrows(InvalidStateTransitionException.class,
+                    () -> procurementService.cancelPurchaseOrder(pendingPo.getPoId(),
+                            new CancelPurchaseOrderRequest("Cancel"), procurementClerkId));
 
             // Approved PO: damaged > received rejected
-            PurchaseOrderResponse approvedPo = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-GRN-BAD", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 5, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse approvedPo = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-GRN-BAD", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 5,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
-            assertThrows(ValidationException.class, () -> procurementService.receivePurchaseOrder(
-                    approvedPo.getPoId(),
+            assertThrows(ValidationException.class, () -> procurementService.receivePurchaseOrder(approvedPo.getPoId(),
                     new ReceivePurchaseOrderRequest("GRN-BAD", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    approvedPo.getItems().get(0).getPoItemId(), 4, 5, GoodsReceiptIssueTag.DEFECTIVE))),
+                            List.of(new ReceivePurchaseOrderItemRequest(approvedPo.getItems().get(0).getPoItemId(), 4,
+                                    5, GoodsReceiptIssueTag.DEFECTIVE))),
                     storekeeperId));
         }
 
         @Test
         void rollsBackTransactionAndStockOnMidGrnFailure() {
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-RB-1", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 5, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse po = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-RB-1", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 5,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
             AtomicInteger commitCount = new AtomicInteger();
             AtomicInteger rollbackCount = new AtomicInteger();
@@ -384,10 +398,8 @@ class ProcurementServiceTest {
             DatabaseConfig recordingConfig = new DatabaseConfig("jdbc:postgresql://localhost:5432/unused", "u", "p") {
                 @Override
                 public Connection openConnection() {
-                    return (Connection) Proxy.newProxyInstance(
-                            Connection.class.getClassLoader(),
-                            new Class<?>[]{Connection.class},
-                            (proxy, method, args) -> switch (method.getName()) {
+                    return (Connection) Proxy.newProxyInstance(Connection.class.getClassLoader(),
+                            new Class<?>[]{Connection.class}, (proxy, method, args) -> switch (method.getName()) {
                                 case "getAutoCommit" -> autoCommit.get();
                                 case "setAutoCommit" -> {
                                     autoCommit.set((Boolean) args[0]);
@@ -403,26 +415,23 @@ class ProcurementServiceTest {
                                 }
                                 case "isClosed" -> false;
                                 default -> null;
-                            }
-                    );
+                            });
                 }
             };
 
-            ProcurementService txService = new ProcurementServiceImpl(
-                    poDao, grDao, vendorDao, productDao, policyDao, reliabilityDao,
-                    approvalDao, alertDao, userDao, new TransactionManager(recordingConfig));
+            ProcurementService txService = new ProcurementServiceImpl(poDao, grDao, vendorDao, productDao, policyDao,
+                    reliabilityDao, approvalDao, alertDao, userDao, new TransactionManager(recordingConfig));
 
             int stockBefore = productDao.findById(batProduct.getProductId()).orElseThrow().getAvailableQty();
-            // Invalid second poItemId causes ValidationException inside transaction before stock adjustment or GRN insert
-            assertThrows(ValidationException.class, () -> txService.receivePurchaseOrder(
-                    po.getPoId(),
+            // Invalid second poItemId causes ValidationException inside transaction before
+            // stock adjustment or GRN
+            // insert
+            assertThrows(ValidationException.class, () -> txService.receivePurchaseOrder(po.getPoId(),
                     new ReceivePurchaseOrderRequest("GRN-RB", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
-                            List.of(
-                                    new ReceivePurchaseOrderItemRequest(
-                                            po.getItems().get(0).getPoItemId(), 5, 0, GoodsReceiptIssueTag.NONE),
-                                    new ReceivePurchaseOrderItemRequest(
-                                            UUID.randomUUID(), 1, 0, GoodsReceiptIssueTag.NONE)
-                            )),
+                            List.of(new ReceivePurchaseOrderItemRequest(po.getItems().get(0).getPoItemId(), 5, 0,
+                                    GoodsReceiptIssueTag.NONE),
+                                    new ReceivePurchaseOrderItemRequest(UUID.randomUUID(), 1, 0,
+                                            GoodsReceiptIssueTag.NONE))),
                     storekeeperId));
 
             assertEquals(0, commitCount.get());
@@ -442,21 +451,23 @@ class ProcurementServiceTest {
             policy.setPoApprovalLimit(new BigDecimal("0.00"));
             policyDao.updateSingleton(policy);
 
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-ZERO-LIMIT", cleanVendor.getVendorId(), LocalDate.now().plusDays(2),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 1, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse po = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-ZERO-LIMIT", cleanVendor.getVendorId(),
+                                    LocalDate.now().plusDays(2),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 1,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
             assertEquals(PurchaseOrderStatus.PENDING_APPROVAL, po.getStatus());
 
-            procurementService.approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("Approved at 0 limit"), ownerId);
+            procurementService.approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("Approved at 0 limit"),
+                    ownerId);
 
             // Receive all 1 unit damaged -> usable_qty = 0 -> stock stays unchanged at 10
             GoodsReceiptResponse grn = procurementService.receivePurchaseOrder(po.getPoId(),
-                    new ReceivePurchaseOrderRequest("GRN-ALL-DMG", "https://docs.vse.in/g.pdf",
-                            LocalDate.now(), null,
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    po.getItems().get(0).getPoItemId(), 1, 1, GoodsReceiptIssueTag.DEFECTIVE))),
+                    new ReceivePurchaseOrderRequest("GRN-ALL-DMG", "https://docs.vse.in/g.pdf", LocalDate.now(), null,
+                            List.of(new ReceivePurchaseOrderItemRequest(po.getItems().get(0).getPoItemId(), 1, 1,
+                                    GoodsReceiptIssueTag.DEFECTIVE))),
                     storekeeperId);
 
             assertEquals(0, grn.getItems().get(0).getUsableQty());
@@ -467,21 +478,24 @@ class ProcurementServiceTest {
         @Test
         void onTimeUndamagedReceiptFromHighRiskVendorProducesZeroAlert() {
             Vendor riskyVendor = seedHighRiskVendor();
-            PurchaseOrderResponse po = procurementService.createPurchaseOrder(new CreatePurchaseOrderRequest(
-                    "PO-RISK-CLEAN", riskyVendor.getVendorId(), LocalDate.now().plusDays(3),
-                    List.of(new CreatePurchaseOrderItemRequest(
-                            batProduct.getProductId(), 10, new BigDecimal("1000.00"), new BigDecimal("1000.00")))
-            ), procurementClerkId);
+            PurchaseOrderResponse po = procurementService
+                    .createPurchaseOrder(
+                            new CreatePurchaseOrderRequest("PO-RISK-CLEAN", riskyVendor.getVendorId(),
+                                    LocalDate.now().plusDays(3),
+                                    List.of(new CreatePurchaseOrderItemRequest(batProduct.getProductId(), 10,
+                                            new BigDecimal("1000.00"), new BigDecimal("1000.00")))),
+                            procurementClerkId);
 
             assertEquals(PurchaseOrderStatus.PENDING_APPROVAL, po.getStatus());
             procurementService.approvePurchaseOrder(po.getPoId(), new PoDecisionRequest("Allow retry"), ownerId);
 
-            // Early delivery (expected +3d, actual today) -> delay_days floored at 0, damaged = 0
+            // Early delivery (expected +3d, actual today) -> delay_days floored at 0,
+            // damaged = 0
             GoodsReceiptResponse grn = procurementService.receivePurchaseOrder(po.getPoId(),
-                    new ReceivePurchaseOrderRequest("GRN-RISK-CLEAN", "https://docs.vse.in/clean.pdf",
-                            LocalDate.now(), "Clean on-time delivery",
-                            List.of(new ReceivePurchaseOrderItemRequest(
-                                    po.getItems().get(0).getPoItemId(), 10, 0, GoodsReceiptIssueTag.NONE))),
+                    new ReceivePurchaseOrderRequest("GRN-RISK-CLEAN", "https://docs.vse.in/clean.pdf", LocalDate.now(),
+                            "Clean on-time delivery",
+                            List.of(new ReceivePurchaseOrderItemRequest(po.getItems().get(0).getPoItemId(), 10, 0,
+                                    GoodsReceiptIssueTag.NONE))),
                     storekeeperId);
 
             assertEquals(0, grn.getDelayDays());

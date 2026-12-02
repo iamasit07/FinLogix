@@ -8,7 +8,6 @@ import com.finlogix.enums.ApprovalEntityType;
 import com.finlogix.enums.ApprovalStatus;
 import com.finlogix.enums.ApprovalTriggerReason;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -157,11 +156,8 @@ public class JdbcApprovalRequestDao extends BaseDao implements ApprovalRequestDa
     }
 
     @Override
-    public ApprovalRequest updateDecision(UUID approvalId,
-                                          ApprovalStatus status,
-                                          UUID reviewedBy,
-                                          String remarks,
-                                          OffsetDateTime reviewedAt) {
+    public ApprovalRequest updateDecision(UUID approvalId, ApprovalStatus status, UUID reviewedBy, String remarks,
+            OffsetDateTime reviewedAt) {
         String sql = """
                 UPDATE approval_requests
                 SET status = ?,
@@ -218,20 +214,11 @@ public class JdbcApprovalRequestDao extends BaseDao implements ApprovalRequestDa
     }
 
     private ApprovalRequest mapRow(ResultSet rs) throws SQLException {
-        return new ApprovalRequest(
-                getUuid(rs, "approval_id"),
-                getEnum(rs, "entity_type", ApprovalEntityType.class),
-                getUuid(rs, "entity_id"),
-                rs.getString("display_ref"),
-                getEnum(rs, "trigger_reason", ApprovalTriggerReason.class),
-                rs.getString("threshold_text"),
-                getBigDecimal(rs, "amount_value"),
-                getUuid(rs, "requested_by"),
-                getUuid(rs, "reviewed_by"),
-                getEnum(rs, "status", ApprovalStatus.class),
-                rs.getString("remarks"),
-                getOffsetDateTime(rs, "created_at"),
-                getOffsetDateTime(rs, "reviewed_at")
-        );
+        return new ApprovalRequest(getUuid(rs, "approval_id"), getEnum(rs, "entity_type", ApprovalEntityType.class),
+                getUuid(rs, "entity_id"), rs.getString("display_ref"),
+                getEnum(rs, "trigger_reason", ApprovalTriggerReason.class), rs.getString("threshold_text"),
+                getBigDecimal(rs, "amount_value"), getUuid(rs, "requested_by"), getUuid(rs, "reviewed_by"),
+                getEnum(rs, "status", ApprovalStatus.class), rs.getString("remarks"),
+                getOffsetDateTime(rs, "created_at"), getOffsetDateTime(rs, "reviewed_at"));
     }
 }

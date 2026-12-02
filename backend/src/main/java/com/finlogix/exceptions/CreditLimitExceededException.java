@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown when a B2B sales order pushes customer open exposure above credit_limit.
+ * Thrown when a B2B sales order pushes customer open exposure above
+ * credit_limit.
  */
 public class CreditLimitExceededException extends FinLogixException {
 

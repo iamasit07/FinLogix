@@ -2,11 +2,11 @@ package com.finlogix.dto;
 
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
-
 import java.math.BigDecimal;
 
 /**
- * Request DTO for updating a customer's profile, credit limit, or lifecycle status.
+ * Request DTO for updating a customer's profile, credit limit, or lifecycle
+ * status.
  */
 public class UpdateCustomerRequest {
 
@@ -22,14 +22,8 @@ public class UpdateCustomerRequest {
     public UpdateCustomerRequest() {
     }
 
-    public UpdateCustomerRequest(CustomerType customerType,
-                                 String companyName,
-                                 String contactPerson,
-                                 String phone,
-                                 String city,
-                                 String gstin,
-                                 BigDecimal creditLimit,
-                                 CustomerStatus status) {
+    public UpdateCustomerRequest(CustomerType customerType, String companyName, String contactPerson, String phone,
+            String city, String gstin, BigDecimal creditLimit, CustomerStatus status) {
         this.customerType = customerType;
         this.companyName = companyName;
         this.contactPerson = contactPerson;

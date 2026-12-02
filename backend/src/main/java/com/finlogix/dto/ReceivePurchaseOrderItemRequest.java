@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.GoodsReceiptIssueTag;
-
 import java.util.UUID;
 
 /**
@@ -17,10 +16,8 @@ public class ReceivePurchaseOrderItemRequest {
     public ReceivePurchaseOrderItemRequest() {
     }
 
-    public ReceivePurchaseOrderItemRequest(UUID poItemId,
-                                           int receivedQty,
-                                           int damagedQty,
-                                           GoodsReceiptIssueTag issueTag) {
+    public ReceivePurchaseOrderItemRequest(UUID poItemId, int receivedQty, int damagedQty,
+            GoodsReceiptIssueTag issueTag) {
         this.poItemId = poItemId;
         this.receivedQty = receivedQty;
         this.damagedQty = damagedQty;

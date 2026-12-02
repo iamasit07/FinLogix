@@ -32,7 +32,6 @@ import com.finlogix.enums.PurchaseOrderStatus;
 import com.finlogix.enums.ReliabilityStatus;
 import com.finlogix.enums.SalesOrderStatus;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -43,7 +42,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Manual in-memory implementation of {@link AnalyticsDao} backed by module test stubs.
+ * Manual in-memory implementation of {@link AnalyticsDao} backed by module test
+ * stubs.
  */
 public class InMemoryAnalyticsDao implements AnalyticsDao {
 
@@ -57,15 +57,10 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
     private final ApprovalRequestDao approvalRequestDao;
     private final FinancialAlertDao financialAlertDao;
 
-    public InMemoryAnalyticsDao(ProductDao productDao,
-                                VendorDao vendorDao,
-                                InMemoryPurchaseOrderDao purchaseOrderDao,
-                                InMemoryGoodsReceiptDao goodsReceiptDao,
-                                VendorReliabilityDao vendorReliabilityDao,
-                                CustomerDao customerDao,
-                                InMemorySalesOrderDao salesOrderDao,
-                                ApprovalRequestDao approvalRequestDao,
-                                FinancialAlertDao financialAlertDao) {
+    public InMemoryAnalyticsDao(ProductDao productDao, VendorDao vendorDao, InMemoryPurchaseOrderDao purchaseOrderDao,
+            InMemoryGoodsReceiptDao goodsReceiptDao, VendorReliabilityDao vendorReliabilityDao, CustomerDao customerDao,
+            InMemorySalesOrderDao salesOrderDao, ApprovalRequestDao approvalRequestDao,
+            FinancialAlertDao financialAlertDao) {
         this.productDao = productDao;
         this.vendorDao = vendorDao;
         this.purchaseOrderDao = purchaseOrderDao;
@@ -99,15 +94,8 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
             landed = MoneyUtils.scale(landed);
             catalog = MoneyUtils.scale(catalog);
             BigDecimal embeddedProfit = MoneyUtils.max(MoneyUtils.ZERO, MoneyUtils.scale(catalog.subtract(landed)));
-            rows.add(new CategoryValuationDto(
-                    entry.getKey(),
-                    productCount,
-                    totalUnits,
-                    landed,
-                    catalog,
-                    embeddedProfit,
-                    computeMarginPct(catalog, landed)
-            ));
+            rows.add(new CategoryValuationDto(entry.getKey(), productCount, totalUnits, landed, catalog, embeddedProfit,
+                    computeMarginPct(catalog, landed)));
         }
 
         rows.sort(Comparator.comparing(CategoryValuationDto::getLandedValue, Comparator.reverseOrder())
@@ -117,37 +105,23 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
 
     @Override
     public List<SkuUnitEconomicsDto> findSkuUnitEconomics() {
-        return productDao.findAll(false, null).stream()
-                .sorted(Comparator.comparing(Product::getSkuCode))
-                .map(p -> {
-                    BigDecimal landedCost = MoneyUtils.orZero(p.getLandedCost());
-                    BigDecimal sellingPrice = MoneyUtils.orZero(p.getSellingPrice());
-                    BigDecimal qty = BigDecimal.valueOf(p.getAvailableQty());
-                    return new SkuUnitEconomicsDto(
-                            p.getProductId(),
-                            p.getSkuCode(),
-                            p.getProductName(),
-                            p.getSportCategory(),
-                            p.getAvailableQty(),
-                            p.getReorderPoint(),
-                            landedCost,
-                            sellingPrice,
-                            computeMarginPct(sellingPrice, landedCost),
-                            MoneyUtils.multiply(qty, landedCost),
-                            MoneyUtils.multiply(qty, sellingPrice),
-                            p.isActive() && p.getAvailableQty() < p.getReorderPoint(),
-                            p.isActive()
-                    );
-                })
-                .toList();
+        return productDao.findAll(false, null).stream().sorted(Comparator.comparing(Product::getSkuCode)).map(p -> {
+            BigDecimal landedCost = MoneyUtils.orZero(p.getLandedCost());
+            BigDecimal sellingPrice = MoneyUtils.orZero(p.getSellingPrice());
+            BigDecimal qty = BigDecimal.valueOf(p.getAvailableQty());
+            return new SkuUnitEconomicsDto(p.getProductId(), p.getSkuCode(), p.getProductName(), p.getSportCategory(),
+                    p.getAvailableQty(), p.getReorderPoint(), landedCost, sellingPrice,
+                    computeMarginPct(sellingPrice, landedCost), MoneyUtils.multiply(qty, landedCost),
+                    MoneyUtils.multiply(qty, sellingPrice), p.isActive() && p.getAvailableQty() < p.getReorderPoint(),
+                    p.isActive());
+        }).toList();
     }
 
     @Override
     public BigDecimal calculateDiscountLeakage() {
         BigDecimal sum = BigDecimal.ZERO;
         for (SalesOrder order : salesOrderDao.findAll(null)) {
-            if (order.getStatus() != SalesOrderStatus.CANCELLED
-                    && order.getStatus() != SalesOrderStatus.REJECTED) {
+            if (order.getStatus() != SalesOrderStatus.CANCELLED && order.getStatus() != SalesOrderStatus.REJECTED) {
                 sum = sum.add(MoneyUtils.orZero(order.getDiscountAmount()));
             }
         }
@@ -166,8 +140,7 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
             long poCount = 0L;
             BigDecimal spend = MoneyUtils.ZERO;
             for (PurchaseOrder po : allPos) {
-                if (po.getVendorId().equals(vendor.getVendorId())
-                        && po.getStatus() != PurchaseOrderStatus.CANCELLED
+                if (po.getVendorId().equals(vendor.getVendorId()) && po.getStatus() != PurchaseOrderStatus.CANCELLED
                         && po.getStatus() != PurchaseOrderStatus.REJECTED) {
                     poCount++;
                     spend = spend.add(MoneyUtils.orZero(po.getTotalAmount()));
@@ -180,26 +153,14 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
             long deliveredOrders = scorecardOpt.map(VendorReliabilityDto::getDeliveredOrders).orElse(0L);
             BigDecimal onTimePct = scorecardOpt.map(VendorReliabilityDto::getOnTimeRatePct)
                     .orElse(new BigDecimal("100.00"));
-            BigDecimal defectPct = scorecardOpt.map(VendorReliabilityDto::getDefectRatePct)
-                    .orElse(MoneyUtils.ZERO);
+            BigDecimal defectPct = scorecardOpt.map(VendorReliabilityDto::getDefectRatePct).orElse(MoneyUtils.ZERO);
             BigDecimal damageLoss = scorecardOpt.map(VendorReliabilityDto::getTotalDamageLossInr)
                     .orElse(MoneyUtils.ZERO);
             ReliabilityStatus reliabilityStatus = scorecardOpt.map(VendorReliabilityDto::getReliabilityStatus)
                     .orElse(ReliabilityStatus.RELIABLE);
 
-            rawRows.add(new VendorSpendDto(
-                    vendor.getVendorId(),
-                    vendor.getLegalName(),
-                    vendor.isActive(),
-                    poCount,
-                    spend,
-                    MoneyUtils.ZERO,
-                    deliveredOrders,
-                    onTimePct,
-                    defectPct,
-                    damageLoss,
-                    reliabilityStatus
-            ));
+            rawRows.add(new VendorSpendDto(vendor.getVendorId(), vendor.getLegalName(), vendor.isActive(), poCount,
+                    spend, MoneyUtils.ZERO, deliveredOrders, onTimePct, defectPct, damageLoss, reliabilityStatus));
         }
 
         rawRows.sort(Comparator.comparing(VendorSpendDto::getCommittedSpend, Comparator.reverseOrder())
@@ -211,21 +172,11 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
         BigDecimal finalTotalSpend = totalSpend;
         List<VendorSpendDto> withShares = new ArrayList<>(rawRows.size());
         for (VendorSpendDto row : rawRows) {
-            BigDecimal sharePct = MoneyUtils.divide(
-                    row.getCommittedSpend().multiply(MoneyUtils.ONE_HUNDRED), finalTotalSpend);
-            withShares.add(new VendorSpendDto(
-                    row.getVendorId(),
-                    row.getLegalName(),
-                    row.isActive(),
-                    row.getPoCount(),
-                    row.getCommittedSpend(),
-                    sharePct,
-                    row.getDeliveredOrders(),
-                    row.getOnTimeRatePct(),
-                    row.getDefectRatePct(),
-                    row.getTotalDamageLossInr(),
-                    row.getReliabilityStatus()
-            ));
+            BigDecimal sharePct = MoneyUtils.divide(row.getCommittedSpend().multiply(MoneyUtils.ONE_HUNDRED),
+                    finalTotalSpend);
+            withShares.add(new VendorSpendDto(row.getVendorId(), row.getLegalName(), row.isActive(), row.getPoCount(),
+                    row.getCommittedSpend(), sharePct, row.getDeliveredOrders(), row.getOnTimeRatePct(),
+                    row.getDefectRatePct(), row.getTotalDamageLossInr(), row.getReliabilityStatus()));
         }
         return withShares;
     }
@@ -246,12 +197,10 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
                 if (!order.getCustomerId().equals(customer.getCustomerId())) {
                     continue;
                 }
-                if (order.getStatus() != SalesOrderStatus.CANCELLED
-                        && order.getStatus() != SalesOrderStatus.REJECTED) {
+                if (order.getStatus() != SalesOrderStatus.CANCELLED && order.getStatus() != SalesOrderStatus.REJECTED) {
                     cumulativeDiscount = cumulativeDiscount.add(MoneyUtils.orZero(order.getDiscountAmount()));
                 }
-                if (order.getStatus() != SalesOrderStatus.COMPLETED
-                        && order.getStatus() != SalesOrderStatus.CANCELLED
+                if (order.getStatus() != SalesOrderStatus.COMPLETED && order.getStatus() != SalesOrderStatus.CANCELLED
                         && order.getStatus() != SalesOrderStatus.REJECTED) {
                     openOrderCount++;
                     openExposure = openExposure.add(MoneyUtils.orZero(order.getNetPayable()));
@@ -263,18 +212,9 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
                     ? MoneyUtils.divide(openExposure.multiply(MoneyUtils.ONE_HUNDRED), creditLimit)
                     : MoneyUtils.ZERO;
 
-            rows.add(new CustomerCreditAuditDto(
-                    customer.getCustomerId(),
-                    customer.getCompanyName(),
-                    customer.getCustomerType(),
-                    customer.getStatus(),
-                    creditLimit,
-                    openExposure,
-                    remainingHeadroom,
-                    utilizationPct,
-                    MoneyUtils.scale(cumulativeDiscount),
-                    openOrderCount
-            ));
+            rows.add(new CustomerCreditAuditDto(customer.getCustomerId(), customer.getCompanyName(),
+                    customer.getCustomerType(), customer.getStatus(), creditLimit, openExposure, remainingHeadroom,
+                    utilizationPct, MoneyUtils.scale(cumulativeDiscount), openOrderCount));
         }
 
         rows.sort(Comparator.comparing(CustomerCreditAuditDto::getOpenExposure, Comparator.reverseOrder())
@@ -328,18 +268,10 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
                 poItemById.put(item.getPoItemId(), item);
                 if (item.getProductId().equals(productId)) {
                     Vendor vendor = vendorsById.get(po.getVendorId());
-                    poHistory.add(new PurchaseTraceEntry(
-                            po.getPoId(),
-                            po.getPoNumber(),
-                            po.getStatus(),
-                            po.getVendorId(),
-                            vendor != null ? vendor.getLegalName() : "Unknown Vendor",
-                            item.getOrderedQty(),
-                            MoneyUtils.orZero(item.getUnitPrice()),
-                            item.getBaselinePrice(),
-                            MoneyUtils.orZero(item.getLineTotal()),
-                            po.getCreatedAt()
-                    ));
+                    poHistory.add(new PurchaseTraceEntry(po.getPoId(), po.getPoNumber(), po.getStatus(),
+                            po.getVendorId(), vendor != null ? vendor.getLegalName() : "Unknown Vendor",
+                            item.getOrderedQty(), MoneyUtils.orZero(item.getUnitPrice()), item.getBaselinePrice(),
+                            MoneyUtils.orZero(item.getLineTotal()), po.getCreatedAt()));
                 }
             }
         }
@@ -356,20 +288,10 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
             for (GoodsReceiptItem item : grn.getItems()) {
                 PurchaseOrderItem poItem = poItemById.get(item.getPoItemId());
                 if (poItem != null && poItem.getProductId().equals(productId)) {
-                    grnHistory.add(new GoodsReceiptTraceEntry(
-                            grn.getReceiptId(),
-                            grn.getReceiptRefNumber(),
-                            po.getPoId(),
-                            po.getPoNumber(),
-                            vendor != null ? vendor.getLegalName() : "Unknown Vendor",
-                            grn.getActualReceivedDate(),
-                            grn.getDelayDays(),
-                            item.getReceivedQty(),
-                            item.getDamagedQty(),
-                            item.getUsableQty(),
-                            item.getIssueTag(),
-                            grn.getCreatedAt()
-                    ));
+                    grnHistory.add(new GoodsReceiptTraceEntry(grn.getReceiptId(), grn.getReceiptRefNumber(),
+                            po.getPoId(), po.getPoNumber(), vendor != null ? vendor.getLegalName() : "Unknown Vendor",
+                            grn.getActualReceivedDate(), grn.getDelayDays(), item.getReceivedQty(),
+                            item.getDamagedQty(), item.getUsableQty(), item.getIssueTag(), grn.getCreatedAt()));
                 }
             }
         }
@@ -381,18 +303,11 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
             Customer customer = customersById.get(order.getCustomerId());
             for (SalesOrderItem item : order.getItems()) {
                 if (item.getProductId().equals(productId)) {
-                    salesHistory.add(new SalesTraceEntry(
-                            order.getOrderId(),
-                            order.getOrderNumber(),
-                            order.getStatus(),
-                            order.getCustomerId(),
-                            customer != null ? customer.getCompanyName() : "Unknown Customer",
-                            item.getQuantity(),
-                            MoneyUtils.orZero(item.getUnitSellingPrice()),
-                            MoneyUtils.orZero(item.getUnitCostSnapshot()),
-                            MoneyUtils.orZero(item.getLineTotal()),
-                            order.getCreatedAt()
-                    ));
+                    salesHistory.add(new SalesTraceEntry(order.getOrderId(), order.getOrderNumber(), order.getStatus(),
+                            order.getCustomerId(), customer != null ? customer.getCompanyName() : "Unknown Customer",
+                            item.getQuantity(), MoneyUtils.orZero(item.getUnitSellingPrice()),
+                            MoneyUtils.orZero(item.getUnitCostSnapshot()), MoneyUtils.orZero(item.getLineTotal()),
+                            order.getCreatedAt()));
                 }
             }
         }
@@ -403,27 +318,12 @@ public class InMemoryAnalyticsDao implements AnalyticsDao {
         BigDecimal sellingPrice = MoneyUtils.orZero(product.getSellingPrice());
         BigDecimal lockedCapital = MoneyUtils.multiply(BigDecimal.valueOf(product.getAvailableQty()), landedCost);
 
-        return Optional.of(new SkuTraceabilityDto(
-                product.getProductId(),
-                product.getSkuCode(),
-                product.getProductName(),
-                product.getBrand(),
-                product.getSportCategory(),
-                product.getSizeSpec(),
-                product.getUnitOfMeasure(),
-                product.getAvailableQty(),
-                product.getSafetyBuffer(),
-                product.getReorderPoint(),
-                landedCost,
-                sellingPrice,
-                computeMarginPct(sellingPrice, landedCost),
-                lockedCapital,
-                product.isActive() && product.getAvailableQty() < product.getReorderPoint(),
-                product.isActive(),
-                poHistory,
-                grnHistory,
-                salesHistory
-        ));
+        return Optional.of(new SkuTraceabilityDto(product.getProductId(), product.getSkuCode(),
+                product.getProductName(), product.getBrand(), product.getSportCategory(), product.getSizeSpec(),
+                product.getUnitOfMeasure(), product.getAvailableQty(), product.getSafetyBuffer(),
+                product.getReorderPoint(), landedCost, sellingPrice, computeMarginPct(sellingPrice, landedCost),
+                lockedCapital, product.isActive() && product.getAvailableQty() < product.getReorderPoint(),
+                product.isActive(), poHistory, grnHistory, salesHistory));
     }
 
     private static BigDecimal computeMarginPct(BigDecimal topValue, BigDecimal costValue) {

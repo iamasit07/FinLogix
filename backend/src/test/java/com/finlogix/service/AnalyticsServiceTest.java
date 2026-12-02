@@ -1,5 +1,9 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Customer;
 import com.finlogix.beans.Product;
 import com.finlogix.beans.Role;
@@ -36,18 +40,13 @@ import com.finlogix.stub.InMemoryVendorProductQuoteDao;
 import com.finlogix.stub.InMemoryVendorReliabilityDao;
 import com.finlogix.stub.NoOpTransactionManager;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class AnalyticsServiceTest {
 
@@ -74,16 +73,15 @@ class AnalyticsServiceTest {
         InMemoryPurchaseOrderDao poDao = new InMemoryPurchaseOrderDao();
         InMemoryGoodsReceiptDao grDao = new InMemoryGoodsReceiptDao();
         InMemoryVendorProductQuoteDao quoteDao = new InMemoryVendorProductQuoteDao(vendorDao, productDao);
-        InMemoryVendorReliabilityDao reliabilityDao = new InMemoryVendorReliabilityDao(
-                vendorDao, policyDao, poDao, grDao, quoteDao, productDao);
+        InMemoryVendorReliabilityDao reliabilityDao = new InMemoryVendorReliabilityDao(vendorDao, policyDao, poDao,
+                grDao, quoteDao, productDao);
         customerDao = new InMemoryCustomerDao();
         salesOrderDao = new InMemorySalesOrderDao();
         InMemoryApprovalRequestDao approvalDao = new InMemoryApprovalRequestDao();
         InMemoryFinancialAlertDao alertDao = new InMemoryFinancialAlertDao();
 
-        InMemoryAnalyticsDao analyticsDao = new InMemoryAnalyticsDao(
-                productDao, vendorDao, poDao, grDao, reliabilityDao,
-                customerDao, salesOrderDao, approvalDao, alertDao);
+        InMemoryAnalyticsDao analyticsDao = new InMemoryAnalyticsDao(productDao, vendorDao, poDao, grDao,
+                reliabilityDao, customerDao, salesOrderDao, approvalDao, alertDao);
         analyticsService = new AnalyticsServiceImpl(analyticsDao, userDao, new NoOpTransactionManager());
 
         Role ownerRole = roleDao.findByCode(RoleCode.ROLE_SHOP_OWNER).orElseThrow();
@@ -91,9 +89,11 @@ class AnalyticsServiceTest {
         Role clerkRole = roleDao.findByCode(RoleCode.ROLE_PROCUREMENT_CLERK).orElseThrow();
 
         ownerId = createUser("Owner", "owner@vse.in", "9811000001", UserStatus.ACTIVE, ownerRole.getRoleId());
-        accountantId = createUser("Accountant", "acct@vse.in", "9811000002", UserStatus.ACTIVE, accountantRole.getRoleId());
+        accountantId = createUser("Accountant", "acct@vse.in", "9811000002", UserStatus.ACTIVE,
+                accountantRole.getRoleId());
         clerkId = createUser("Clerk", "clerk@vse.in", "9811000003", UserStatus.ACTIVE, clerkRole.getRoleId());
-        inactiveOwnerId = createUser("Suspended", "susp@vse.in", "9811000004", UserStatus.SUSPENDED, ownerRole.getRoleId());
+        inactiveOwnerId = createUser("Suspended", "susp@vse.in", "9811000004", UserStatus.SUSPENDED,
+                ownerRole.getRoleId());
 
         ShopPolicy policy = new ShopPolicy();
         policy.setSingleton(true);
@@ -124,12 +124,10 @@ class AnalyticsServiceTest {
     @Test
     @DisplayName("Empty catalog and zero denominators safely yield 0.00 without ArithmeticException")
     void zeroDivisionGuardsWorkAcrossAllMetrics() {
-        customerDao.create(new Customer(
-                null, CustomerType.B2B, "Zero Credit Club", "Amit", "9811090001",
-                "Delhi", null, BigDecimal.ZERO, CustomerStatus.ACTIVE, null));
-        vendorDao.create(new Vendor(
-                null, "Zero Spend Vendor", "09AABCZ9999M1Z9", "Vijay", "9811090002",
-                "z@vendor.in", "Net 15 Days", true, null));
+        customerDao.create(new Customer(null, CustomerType.B2B, "Zero Credit Club", "Amit", "9811090001", "Delhi", null,
+                BigDecimal.ZERO, CustomerStatus.ACTIVE, null));
+        vendorDao.create(new Vendor(null, "Zero Spend Vendor", "09AABCZ9999M1Z9", "Vijay", "9811090002", "z@vendor.in",
+                "Net 15 Days", true, null));
 
         AnalyticsSummaryDto emptySummary = analyticsService.getAnalyticsSummary(accountantId);
         assertEquals(new BigDecimal("0.00"), emptySummary.getTotalLandedValue());
@@ -140,9 +138,8 @@ class AnalyticsServiceTest {
         assertEquals(new BigDecimal("0.00"), emptySummary.getVendorSpendBreakdown().get(0).getSpendSharePct());
         assertEquals(new BigDecimal("0.00"), emptySummary.getCustomerCreditAudits().get(0).getUtilizationPct());
 
-        productDao.create(new Product(
-                null, "ZERO-SP-01", "Loss Leader Promo", "SG", "Cricket", "Std", "PCS",
-                4, 2, 10, new BigDecimal("500.00"), new BigDecimal("0.00"), 0L, true, null));
+        productDao.create(new Product(null, "ZERO-SP-01", "Loss Leader Promo", "SG", "Cricket", "Std", "PCS", 4, 2, 10,
+                new BigDecimal("500.00"), new BigDecimal("0.00"), 0L, true, null));
 
         AnalyticsSummaryDto zeroSellingSummary = analyticsService.getAnalyticsSummary(ownerId);
         assertEquals(new BigDecimal("2000.00"), zeroSellingSummary.getTotalLandedValue());
@@ -156,7 +153,8 @@ class AnalyticsServiceTest {
     void enforcesExecutiveRbacAndActiveActorChecks() {
         assertThrows(BusinessRuleException.class, () -> analyticsService.getAnalyticsSummary(clerkId));
         assertThrows(BusinessRuleException.class, () -> analyticsService.exportSkuUnitEconomicsCsv(clerkId));
-        assertThrows(BusinessRuleException.class, () -> analyticsService.getSkuTraceability(UUID.randomUUID(), clerkId));
+        assertThrows(BusinessRuleException.class,
+                () -> analyticsService.getSkuTraceability(UUID.randomUUID(), clerkId));
         assertThrows(BusinessRuleException.class, () -> analyticsService.getAnalyticsSummary(inactiveOwnerId));
         assertThrows(ValidationException.class, () -> analyticsService.getAnalyticsSummary(null));
         assertThrows(ResourceNotFoundException.class,
@@ -171,13 +169,9 @@ class AnalyticsServiceTest {
                 "SKU,Product Description,Sport Category,Available Units,Landed Cost (INR),Catalog Price (INR),Unit Margin (%),Locked Capital (INR)",
                 emptyCsv);
 
-        productDao.create(new Product(
-                null, "BAT-01", "English Willow, Grade \"A\"\nPro", "SG", "Cricket, Gear",
-                "SH", "PCS", 10, 5, 20,
-                new BigDecimal("1000.00"), new BigDecimal("1500.00"), 0L, true, null));
-        productDao.create(new Product(
-                null, "ZERO-02", "Free Kit Bag", "VSE", "Fitness",
-                "L", "PCS", 3, 1, 5,
+        productDao.create(new Product(null, "BAT-01", "English Willow, Grade \"A\"\nPro", "SG", "Cricket, Gear", "SH",
+                "PCS", 10, 5, 20, new BigDecimal("1000.00"), new BigDecimal("1500.00"), 0L, true, null));
+        productDao.create(new Product(null, "ZERO-02", "Free Kit Bag", "VSE", "Fitness", "L", "PCS", 3, 1, 5,
                 new BigDecimal("250.00"), new BigDecimal("0.00"), 0L, true, null));
 
         String csv = analyticsService.exportSkuUnitEconomicsCsv(ownerId);
@@ -191,20 +185,14 @@ class AnalyticsServiceTest {
     @Test
     @DisplayName("Computes summary totals and traceability for existing SKU")
     void computesSummaryAndTraceabilityViaService() {
-        Product bat = productDao.create(new Product(
-                null, "SRV-BAT-01", "Kashmir Willow Bat", "SS", "Cricket", "SH", "PCS",
-                12, 5, 10, new BigDecimal("800.00"), new BigDecimal("1200.00"), 0L, true, null));
-        Customer club = customerDao.create(new Customer(
-                null, CustomerType.B2B, "City Club", "Rahul", "9811088888",
+        Product bat = productDao.create(new Product(null, "SRV-BAT-01", "Kashmir Willow Bat", "SS", "Cricket", "SH",
+                "PCS", 12, 5, 10, new BigDecimal("800.00"), new BigDecimal("1200.00"), 0L, true, null));
+        Customer club = customerDao.create(new Customer(null, CustomerType.B2B, "City Club", "Rahul", "9811088888",
                 "Noida", "09AABCC1111M1Z1", new BigDecimal("25000.00"), CustomerStatus.ACTIVE, null));
-        salesOrderDao.create(new SalesOrder(
-                null, "SO-SRV-01", club.getCustomerId(), clerkId, ownerId,
-                new BigDecimal("2400.00"), new BigDecimal("10.00"), new BigDecimal("240.00"),
-                DeliveryMode.SHOP_PICKUP, BigDecimal.ZERO, null,
-                SalesOrderStatus.APPROVED, OffsetDateTime.now(),
-                List.of(new SalesOrderItem(
-                        null, null, bat.getProductId(), 2, new BigDecimal("1200.00"),
-                        new BigDecimal("800.00"), null))));
+        salesOrderDao.create(new SalesOrder(null, "SO-SRV-01", club.getCustomerId(), clerkId, ownerId,
+                new BigDecimal("2400.00"), new BigDecimal("10.00"), new BigDecimal("240.00"), DeliveryMode.SHOP_PICKUP,
+                BigDecimal.ZERO, null, SalesOrderStatus.APPROVED, OffsetDateTime.now(), List.of(new SalesOrderItem(null,
+                        null, bat.getProductId(), 2, new BigDecimal("1200.00"), new BigDecimal("800.00"), null))));
 
         AnalyticsSummaryDto summary = analyticsService.getAnalyticsSummary(accountantId);
         assertEquals(new BigDecimal("9600.00"), summary.getTotalLandedValue());

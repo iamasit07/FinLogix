@@ -2,7 +2,6 @@ package com.finlogix.service;
 
 import com.finlogix.beans.Role;
 import com.finlogix.enums.RoleCode;
-
 import java.util.List;
 import java.util.UUID;
 

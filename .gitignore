@@ -1,0 +1,78 @@
+# ==============================================================================
+# FinLogix Repository Ignore Rules
+# ==============================================================================
+
+# Maven & Build Outputs
+target/
+**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Local / Jenkins CI Maven Repository Cache
+.m2/
+**/.m2/
+
+# Java Compiled & Packaged Artifacts / JVM Logs
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+hs_err_pid*
+replay_pid*
+
+# Spotless Formatter Cache
+.spotless-cache/
+
+# Test Reports & Coverage
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+*.exec
+
+# Environment & Local Secret Overrides
+.env
+.env.*
+!.env.example
+*.local.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+*.code-workspace
+
+# Node / Frontend Tooling (if run locally)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# OS & Temporary Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~

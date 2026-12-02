@@ -1,16 +1,15 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+
 import com.finlogix.config.TransactionManager;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DataAccessException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.stub.NoOpTransactionManager;
-import org.junit.jupiter.api.Test;
-
 import java.sql.SQLException;
-
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import org.junit.jupiter.api.Test;
 
 class BaseDaoTest {
 

@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown when an order or approval request cannot transition from its current status.
+ * Thrown when an order or approval request cannot transition from its current
+ * status.
  */
 public class InvalidStateTransitionException extends FinLogixException {
 

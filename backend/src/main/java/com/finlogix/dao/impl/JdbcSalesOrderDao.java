@@ -9,7 +9,6 @@ import com.finlogix.enums.DeliveryMode;
 import com.finlogix.enums.SalesOrderStatus;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,8 +22,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link SalesOrderDao}.
- * Omits PostgreSQL generated columns {@code net_payable} and {@code line_total} on {@code INSERT}.
+ * Plain JDBC implementation of {@link SalesOrderDao}. Omits PostgreSQL
+ * generated columns {@code net_payable} and {@code line_total} on
+ * {@code INSERT}.
  */
 public class JdbcSalesOrderDao extends BaseDao implements SalesOrderDao {
 
@@ -140,8 +140,7 @@ public class JdbcSalesOrderDao extends BaseDao implements SalesOrderDao {
 
         return withConnection(conn -> {
             Map<UUID, List<SalesOrderItem>> itemsByOrder = new HashMap<>();
-            try (PreparedStatement ps = conn.prepareStatement(itemsSql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(itemsSql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     SalesOrderItem item = mapItemRow(rs);
                     itemsByOrder.computeIfAbsent(item.getOrderId(), ignored -> new ArrayList<>()).add(item);
@@ -226,7 +225,8 @@ public class JdbcSalesOrderDao extends BaseDao implements SalesOrderDao {
     }
 
     private List<SalesOrderItem> fetchItemsForOrder(Connection conn, UUID orderId) throws SQLException {
-        String sql = "SELECT " + SO_ITEM_COLUMNS + " FROM sales_order_items WHERE order_id = ? ORDER BY order_item_id ASC";
+        String sql = "SELECT " + SO_ITEM_COLUMNS
+                + " FROM sales_order_items WHERE order_id = ? ORDER BY order_item_id ASC";
         List<SalesOrderItem> items = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             setUuid(ps, 1, orderId);
@@ -240,33 +240,17 @@ public class JdbcSalesOrderDao extends BaseDao implements SalesOrderDao {
     }
 
     private SalesOrder mapOrderRow(ResultSet rs) throws SQLException {
-        return new SalesOrder(
-                getUuid(rs, "order_id"),
-                rs.getString("order_number"),
-                getUuid(rs, "customer_id"),
-                getUuid(rs, "created_by"),
-                getUuid(rs, "approved_by"),
-                getBigDecimal(rs, "material_subtotal"),
-                getBigDecimal(rs, "discount_pct"),
-                getBigDecimal(rs, "discount_amount"),
-                getEnum(rs, "delivery_mode", DeliveryMode.class),
-                getBigDecimal(rs, "delivery_charge"),
-                getBigDecimal(rs, "net_payable"),
-                getEnum(rs, "status", SalesOrderStatus.class),
-                getOffsetDateTime(rs, "created_at"),
-                List.of()
-        );
+        return new SalesOrder(getUuid(rs, "order_id"), rs.getString("order_number"), getUuid(rs, "customer_id"),
+                getUuid(rs, "created_by"), getUuid(rs, "approved_by"), getBigDecimal(rs, "material_subtotal"),
+                getBigDecimal(rs, "discount_pct"), getBigDecimal(rs, "discount_amount"),
+                getEnum(rs, "delivery_mode", DeliveryMode.class), getBigDecimal(rs, "delivery_charge"),
+                getBigDecimal(rs, "net_payable"), getEnum(rs, "status", SalesOrderStatus.class),
+                getOffsetDateTime(rs, "created_at"), List.of());
     }
 
     private SalesOrderItem mapItemRow(ResultSet rs) throws SQLException {
-        return new SalesOrderItem(
-                getUuid(rs, "order_item_id"),
-                getUuid(rs, "order_id"),
-                getUuid(rs, "product_id"),
-                rs.getInt("quantity"),
-                getBigDecimal(rs, "unit_selling_price"),
-                getBigDecimal(rs, "unit_cost_snapshot"),
-                getBigDecimal(rs, "line_total")
-        );
+        return new SalesOrderItem(getUuid(rs, "order_item_id"), getUuid(rs, "order_id"), getUuid(rs, "product_id"),
+                rs.getInt("quantity"), getBigDecimal(rs, "unit_selling_price"), getBigDecimal(rs, "unit_cost_snapshot"),
+                getBigDecimal(rs, "line_total"));
     }
 }

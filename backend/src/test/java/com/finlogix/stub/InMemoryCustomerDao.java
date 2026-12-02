@@ -7,7 +7,6 @@ import com.finlogix.enums.CustomerType;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Comparator;
@@ -34,18 +33,9 @@ public class InMemoryCustomerDao implements CustomerDao {
         validateCheckConstraints(customer);
         UUID id = customer.getCustomerId() != null ? customer.getCustomerId() : UUID.randomUUID();
         OffsetDateTime createdAt = customer.getCreatedAt() != null ? customer.getCreatedAt() : OffsetDateTime.now();
-        Customer stored = new Customer(
-                id,
-                customer.getCustomerType(),
-                customer.getCompanyName(),
-                customer.getContactPerson(),
-                customer.getPhone(),
-                customer.getCity(),
-                customer.getGstin(),
-                customer.getCreditLimit(),
-                customer.getStatus(),
-                createdAt
-        );
+        Customer stored = new Customer(id, customer.getCustomerType(), customer.getCompanyName(),
+                customer.getContactPerson(), customer.getPhone(), customer.getCity(), customer.getGstin(),
+                customer.getCreditLimit(), customer.getStatus(), createdAt);
         customersById.put(id, stored);
         return copy(stored);
     }
@@ -59,18 +49,9 @@ public class InMemoryCustomerDao implements CustomerDao {
         assertUniqueGstin(customer.getGstin(), customer.getCustomerId());
         validateCheckConstraints(customer);
 
-        Customer updated = new Customer(
-                existing.getCustomerId(),
-                customer.getCustomerType(),
-                customer.getCompanyName(),
-                customer.getContactPerson(),
-                customer.getPhone(),
-                customer.getCity(),
-                customer.getGstin(),
-                customer.getCreditLimit(),
-                customer.getStatus(),
-                existing.getCreatedAt()
-        );
+        Customer updated = new Customer(existing.getCustomerId(), customer.getCustomerType(), customer.getCompanyName(),
+                customer.getContactPerson(), customer.getPhone(), customer.getCity(), customer.getGstin(),
+                customer.getCreditLimit(), customer.getStatus(), existing.getCreatedAt());
         customersById.put(existing.getCustomerId(), updated);
         return copy(updated);
     }
@@ -91,9 +72,7 @@ public class InMemoryCustomerDao implements CustomerDao {
         if (gstin == null) {
             return Optional.empty();
         }
-        return customersById.values().stream()
-                .filter(c -> gstin.equals(c.getGstin()))
-                .findFirst()
+        return customersById.values().stream().filter(c -> gstin.equals(c.getGstin())).findFirst()
                 .map(InMemoryCustomerDao::copy);
     }
 
@@ -102,20 +81,15 @@ public class InMemoryCustomerDao implements CustomerDao {
         if (phone == null) {
             return Optional.empty();
         }
-        return customersById.values().stream()
-                .filter(c -> phone.equals(c.getPhone()))
-                .findFirst()
+        return customersById.values().stream().filter(c -> phone.equals(c.getPhone())).findFirst()
                 .map(InMemoryCustomerDao::copy);
     }
 
     @Override
     public List<Customer> findAll(boolean activeOnly, CustomerType customerType) {
-        return customersById.values().stream()
-                .filter(c -> !activeOnly || c.getStatus() == CustomerStatus.ACTIVE)
+        return customersById.values().stream().filter(c -> !activeOnly || c.getStatus() == CustomerStatus.ACTIVE)
                 .filter(c -> customerType == null || c.getCustomerType() == customerType)
-                .sorted(Comparator.comparing(Customer::getCompanyName))
-                .map(InMemoryCustomerDao::copy)
-                .toList();
+                .sorted(Comparator.comparing(Customer::getCompanyName)).map(InMemoryCustomerDao::copy).toList();
     }
 
     @Override
@@ -141,17 +115,7 @@ public class InMemoryCustomerDao implements CustomerDao {
     }
 
     private static Customer copy(Customer c) {
-        return new Customer(
-                c.getCustomerId(),
-                c.getCustomerType(),
-                c.getCompanyName(),
-                c.getContactPerson(),
-                c.getPhone(),
-                c.getCity(),
-                c.getGstin(),
-                c.getCreditLimit(),
-                c.getStatus(),
-                c.getCreatedAt()
-        );
+        return new Customer(c.getCustomerId(), c.getCustomerType(), c.getCompanyName(), c.getContactPerson(),
+                c.getPhone(), c.getCity(), c.getGstin(), c.getCreditLimit(), c.getStatus(), c.getCreatedAt());
     }
 }

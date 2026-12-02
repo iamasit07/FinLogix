@@ -8,7 +8,6 @@ import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -37,8 +36,7 @@ public class InMemorySalesOrderDao implements SalesOrderDao {
         if (duplicateNumber) {
             throw new DuplicateResourceException("Duplicate order_number: " + salesOrder.getOrderNumber());
         }
-        if (salesOrder.getApprovedBy() != null
-                && salesOrder.getApprovedBy().equals(salesOrder.getCreatedBy())) {
+        if (salesOrder.getApprovedBy() != null && salesOrder.getApprovedBy().equals(salesOrder.getCreatedBy())) {
             throw new BusinessRuleException("Maker != Checker violated on SalesOrder.");
         }
 
@@ -49,42 +47,23 @@ public class InMemorySalesOrderDao implements SalesOrderDao {
         if (salesOrder.getItems() != null) {
             for (SalesOrderItem item : salesOrder.getItems()) {
                 UUID itemId = item.getOrderItemId() != null ? item.getOrderItemId() : UUID.randomUUID();
-                BigDecimal lineTotal = MoneyUtils.multiply(
-                        item.getUnitSellingPrice(), BigDecimal.valueOf(item.getQuantity()));
-                storedItems.add(new SalesOrderItem(
-                        itemId,
-                        orderId,
-                        item.getProductId(),
-                        item.getQuantity(),
-                        item.getUnitSellingPrice(),
-                        item.getUnitCostSnapshot(),
-                        lineTotal
-                ));
+                BigDecimal lineTotal = MoneyUtils.multiply(item.getUnitSellingPrice(),
+                        BigDecimal.valueOf(item.getQuantity()));
+                storedItems.add(new SalesOrderItem(itemId, orderId, item.getProductId(), item.getQuantity(),
+                        item.getUnitSellingPrice(), item.getUnitCostSnapshot(), lineTotal));
             }
         }
 
-        BigDecimal netPayable = MoneyUtils.scale(
-                MoneyUtils.orZero(salesOrder.getMaterialSubtotal())
-                        .subtract(MoneyUtils.orZero(salesOrder.getDiscountAmount()))
-                        .add(MoneyUtils.orZero(salesOrder.getDeliveryCharge()))
-        );
+        BigDecimal netPayable = MoneyUtils.scale(MoneyUtils.orZero(salesOrder.getMaterialSubtotal())
+                .subtract(MoneyUtils.orZero(salesOrder.getDiscountAmount()))
+                .add(MoneyUtils.orZero(salesOrder.getDeliveryCharge())));
 
-        SalesOrder stored = new SalesOrder(
-                orderId,
-                salesOrder.getOrderNumber(),
-                salesOrder.getCustomerId(),
-                salesOrder.getCreatedBy(),
-                salesOrder.getApprovedBy(),
-                MoneyUtils.scale(salesOrder.getMaterialSubtotal()),
-                MoneyUtils.scale(salesOrder.getDiscountPct()),
-                MoneyUtils.scale(salesOrder.getDiscountAmount()),
-                salesOrder.getDeliveryMode(),
-                MoneyUtils.scale(salesOrder.getDeliveryCharge()),
-                netPayable,
-                salesOrder.getStatus(),
-                createdAt,
-                storedItems
-        );
+        SalesOrder stored = new SalesOrder(orderId, salesOrder.getOrderNumber(), salesOrder.getCustomerId(),
+                salesOrder.getCreatedBy(), salesOrder.getApprovedBy(),
+                MoneyUtils.scale(salesOrder.getMaterialSubtotal()), MoneyUtils.scale(salesOrder.getDiscountPct()),
+                MoneyUtils.scale(salesOrder.getDiscountAmount()), salesOrder.getDeliveryMode(),
+                MoneyUtils.scale(salesOrder.getDeliveryCharge()), netPayable, salesOrder.getStatus(), createdAt,
+                storedItems);
         store.put(orderId, stored);
         return copy(stored);
     }
@@ -102,18 +81,14 @@ public class InMemorySalesOrderDao implements SalesOrderDao {
 
     @Override
     public Optional<SalesOrder> findByOrderNumber(String orderNumber) {
-        return store.values().stream()
-                .filter(o -> o.getOrderNumber().equals(orderNumber))
-                .findFirst()
+        return store.values().stream().filter(o -> o.getOrderNumber().equals(orderNumber)).findFirst()
                 .map(InMemorySalesOrderDao::copy);
     }
 
     @Override
     public List<SalesOrder> findAll(SalesOrderStatus statusFilter) {
-        return store.values().stream()
-                .filter(o -> statusFilter == null || o.getStatus() == statusFilter)
-                .sorted(Comparator.comparing(SalesOrder::getCreatedAt).reversed())
-                .map(InMemorySalesOrderDao::copy)
+        return store.values().stream().filter(o -> statusFilter == null || o.getStatus() == statusFilter)
+                .sorted(Comparator.comparing(SalesOrder::getCreatedAt).reversed()).map(InMemorySalesOrderDao::copy)
                 .toList();
     }
 
@@ -121,8 +96,7 @@ public class InMemorySalesOrderDao implements SalesOrderDao {
     public BigDecimal calculateOpenCustomerExposure(UUID customerId) {
         BigDecimal sum = BigDecimal.ZERO;
         for (SalesOrder order : store.values()) {
-            if (order.getCustomerId().equals(customerId)
-                    && order.getStatus() != SalesOrderStatus.COMPLETED
+            if (order.getCustomerId().equals(customerId) && order.getStatus() != SalesOrderStatus.COMPLETED
                     && order.getStatus() != SalesOrderStatus.CANCELLED
                     && order.getStatus() != SalesOrderStatus.REJECTED) {
                 sum = sum.add(MoneyUtils.orZero(order.getNetPayable()));
@@ -147,30 +121,12 @@ public class InMemorySalesOrderDao implements SalesOrderDao {
 
     private static SalesOrder copy(SalesOrder o) {
         List<SalesOrderItem> copiedItems = o.getItems().stream()
-                .map(i -> new SalesOrderItem(
-                        i.getOrderItemId(),
-                        i.getOrderId(),
-                        i.getProductId(),
-                        i.getQuantity(),
-                        i.getUnitSellingPrice(),
-                        i.getUnitCostSnapshot(),
-                        i.getLineTotal()))
+                .map(i -> new SalesOrderItem(i.getOrderItemId(), i.getOrderId(), i.getProductId(), i.getQuantity(),
+                        i.getUnitSellingPrice(), i.getUnitCostSnapshot(), i.getLineTotal()))
                 .toList();
-        return new SalesOrder(
-                o.getOrderId(),
-                o.getOrderNumber(),
-                o.getCustomerId(),
-                o.getCreatedBy(),
-                o.getApprovedBy(),
-                o.getMaterialSubtotal(),
-                o.getDiscountPct(),
-                o.getDiscountAmount(),
-                o.getDeliveryMode(),
-                o.getDeliveryCharge(),
-                o.getNetPayable(),
-                o.getStatus(),
-                o.getCreatedAt(),
-                copiedItems
-        );
+        return new SalesOrder(o.getOrderId(), o.getOrderNumber(), o.getCustomerId(), o.getCreatedBy(),
+                o.getApprovedBy(), o.getMaterialSubtotal(), o.getDiscountPct(), o.getDiscountAmount(),
+                o.getDeliveryMode(), o.getDeliveryCharge(), o.getNetPayable(), o.getStatus(), o.getCreatedAt(),
+                copiedItems);
     }
 }

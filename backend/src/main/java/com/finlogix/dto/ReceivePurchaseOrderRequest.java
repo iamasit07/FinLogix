@@ -17,11 +17,8 @@ public class ReceivePurchaseOrderRequest {
     public ReceivePurchaseOrderRequest() {
     }
 
-    public ReceivePurchaseOrderRequest(String receiptRefNumber,
-                                       String documentUrl,
-                                       LocalDate actualReceivedDate,
-                                       String remarks,
-                                       List<ReceivePurchaseOrderItemRequest> items) {
+    public ReceivePurchaseOrderRequest(String receiptRefNumber, String documentUrl, LocalDate actualReceivedDate,
+            String remarks, List<ReceivePurchaseOrderItemRequest> items) {
         this.receiptRefNumber = receiptRefNumber;
         this.documentUrl = documentUrl;
         this.actualReceivedDate = actualReceivedDate;

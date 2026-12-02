@@ -1,13 +1,13 @@
 package com.finlogix.beans;
 
 import com.finlogix.enums.GoodsReceiptIssueTag;
-
 import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code goods_receipt_items}.
- * Note: {@code usableQty} is PostgreSQL {@code GENERATED ALWAYS AS (received_qty - damaged_qty) STORED}.
+ * Domain entity mapped to {@code goods_receipt_items}. Note: {@code usableQty}
+ * is PostgreSQL
+ * {@code GENERATED ALWAYS AS (received_qty - damaged_qty) STORED}.
  */
 public class GoodsReceiptItem {
 
@@ -22,13 +22,8 @@ public class GoodsReceiptItem {
     public GoodsReceiptItem() {
     }
 
-    public GoodsReceiptItem(UUID receiptItemId,
-                            UUID receiptId,
-                            UUID poItemId,
-                            int receivedQty,
-                            int damagedQty,
-                            int usableQty,
-                            GoodsReceiptIssueTag issueTag) {
+    public GoodsReceiptItem(UUID receiptItemId, UUID receiptId, UUID poItemId, int receivedQty, int damagedQty,
+            int usableQty, GoodsReceiptIssueTag issueTag) {
         this.receiptItemId = receiptItemId;
         this.receiptId = receiptId;
         this.poItemId = poItemId;

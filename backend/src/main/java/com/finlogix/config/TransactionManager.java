@@ -1,17 +1,15 @@
 package com.finlogix.config;
 
 import com.finlogix.exceptions.DataAccessException;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 /**
- * Re-entrant {@link ThreadLocal}-backed JDBC transaction coordinator.
- * Nested transactional calls reuse the active thread-bound connection and let
- * the outermost
- * boundary control commit, rollback, and connection closure.
+ * Re-entrant {@link ThreadLocal}-backed JDBC transaction coordinator. Nested
+ * transactional calls reuse the active thread-bound connection and let the
+ * outermost boundary control commit, rollback, and connection closure.
  */
 public class TransactionManager {
 

@@ -1,5 +1,9 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.ApprovalRequest;
 import com.finlogix.beans.Customer;
 import com.finlogix.beans.FinancialAlert;
@@ -46,19 +50,14 @@ import com.finlogix.enums.SalesOrderStatus;
 import com.finlogix.enums.UserStatus;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class AnalyticsDaoTest extends TestDbSupport {
 
@@ -125,93 +124,68 @@ class AnalyticsDaoTest extends TestDbSupport {
         ensureSingletonPolicy(owner.getUserId());
 
         ProductDao productDao = new JdbcProductDao(transactionManager());
-        Product bat = productDao.create(new Product(
-                null, "AN-BAT-01", "English Willow Bat", "SG", "Cricket", "SH", "PCS",
-                10, 5, 20, new BigDecimal("1000.00"), new BigDecimal("1500.00"), 0L, true, null));
-        Product promoBall = productDao.create(new Product(
-                null, "AN-BALL-01", "Promo Sample Ball", "Cosco", "Football", "Size 5", "PCS",
-                5, 2, 5, new BigDecimal("200.00"), new BigDecimal("0.00"), 0L, true, null));
-        productDao.create(new Product(
-                null, "AN-OLD-01", "Discontinued Net", "Nivia", "Badminton", "Std", "PCS",
-                2, 1, 10, new BigDecimal("500.00"), new BigDecimal("800.00"), 0L, false, null));
+        Product bat = productDao.create(new Product(null, "AN-BAT-01", "English Willow Bat", "SG", "Cricket", "SH",
+                "PCS", 10, 5, 20, new BigDecimal("1000.00"), new BigDecimal("1500.00"), 0L, true, null));
+        Product promoBall = productDao.create(new Product(null, "AN-BALL-01", "Promo Sample Ball", "Cosco", "Football",
+                "Size 5", "PCS", 5, 2, 5, new BigDecimal("200.00"), new BigDecimal("0.00"), 0L, true, null));
+        productDao.create(new Product(null, "AN-OLD-01", "Discontinued Net", "Nivia", "Badminton", "Std", "PCS", 2, 1,
+                10, new BigDecimal("500.00"), new BigDecimal("800.00"), 0L, false, null));
 
         VendorDao vendorDao = new JdbcVendorDao(transactionManager());
-        Vendor vendorA = vendorDao.create(new Vendor(
-                null, "Alpha Sports Supply", "09AABCA1111M1Z1", "Ramesh", "9811011111",
-                "alpha@vendor.in", "Net 15 Days", true, null));
-        Vendor vendorB = vendorDao.create(new Vendor(
-                null, "Beta Gear Co", "09AABCB2222M1Z2", "Suresh", "9811022222",
+        Vendor vendorA = vendorDao.create(new Vendor(null, "Alpha Sports Supply", "09AABCA1111M1Z1", "Ramesh",
+                "9811011111", "alpha@vendor.in", "Net 15 Days", true, null));
+        Vendor vendorB = vendorDao.create(new Vendor(null, "Beta Gear Co", "09AABCB2222M1Z2", "Suresh", "9811022222",
                 "beta@vendor.in", "Net 30 Days", true, null));
 
         PurchaseOrderDao poDao = new JdbcPurchaseOrderDao(transactionManager());
-        PurchaseOrder approvedPo = poDao.create(new PurchaseOrder(
-                null, "PO-AN-001", vendorA.getVendorId(), clerk.getUserId(), owner.getUserId(),
-                PurchaseOrderStatus.RECEIVED, new BigDecimal("30000.00"), LocalDate.now().minusDays(2),
-                false, null, OffsetDateTime.now(),
-                List.of(new PurchaseOrderItem(
-                        null, null, bat.getProductId(), 30, new BigDecimal("1000.00"),
-                        new BigDecimal("1000.00"), null))));
-        poDao.create(new PurchaseOrder(
-                null, "PO-AN-002", vendorB.getVendorId(), clerk.getUserId(), null,
-                PurchaseOrderStatus.CANCELLED, new BigDecimal("99000.00"), LocalDate.now().plusDays(3),
-                false, "Cancelled order", OffsetDateTime.now(),
-                List.of(new PurchaseOrderItem(
-                        null, null, bat.getProductId(), 99, new BigDecimal("1000.00"),
-                        new BigDecimal("1000.00"), null))));
+        PurchaseOrder approvedPo = poDao.create(new PurchaseOrder(null, "PO-AN-001", vendorA.getVendorId(),
+                clerk.getUserId(), owner.getUserId(), PurchaseOrderStatus.RECEIVED, new BigDecimal("30000.00"),
+                LocalDate.now().minusDays(2), false, null, OffsetDateTime.now(), List.of(new PurchaseOrderItem(null,
+                        null, bat.getProductId(), 30, new BigDecimal("1000.00"), new BigDecimal("1000.00"), null))));
+        poDao.create(new PurchaseOrder(null, "PO-AN-002", vendorB.getVendorId(), clerk.getUserId(), null,
+                PurchaseOrderStatus.CANCELLED, new BigDecimal("99000.00"), LocalDate.now().plusDays(3), false,
+                "Cancelled order", OffsetDateTime.now(), List.of(new PurchaseOrderItem(null, null, bat.getProductId(),
+                        99, new BigDecimal("1000.00"), new BigDecimal("1000.00"), null))));
 
         GoodsReceiptDao grnDao = new JdbcGoodsReceiptDao(transactionManager());
         UUID poItemId = approvedPo.getItems().get(0).getPoItemId();
-        grnDao.create(new GoodsReceipt(
-                null, approvedPo.getPoId(), owner.getUserId(), "GRN-AN-001", "https://vse.in/docs/grn-an-001.pdf",
-                LocalDate.now(), 2, "2 damaged", OffsetDateTime.now(),
-                List.of(new GoodsReceiptItem(
-                        null, null, poItemId, 30, 2, 0, GoodsReceiptIssueTag.BROKEN_IN_TRANSIT))));
+        grnDao.create(new GoodsReceipt(null, approvedPo.getPoId(), owner.getUserId(), "GRN-AN-001",
+                "https://vse.in/docs/grn-an-001.pdf", LocalDate.now(), 2, "2 damaged", OffsetDateTime.now(),
+                List.of(new GoodsReceiptItem(null, null, poItemId, 30, 2, 0, GoodsReceiptIssueTag.BROKEN_IN_TRANSIT))));
 
         CustomerDao customerDao = new JdbcCustomerDao(transactionManager());
-        Customer b2bClub = customerDao.create(new Customer(
-                null, CustomerType.B2B, "Metro Cricket Academy", "Coach Vikram", "9811033333",
-                "Delhi", "07AABCM1234L1Z9", new BigDecimal("50000.00"), CustomerStatus.ACTIVE, null));
-        Customer walkIn = customerDao.create(new Customer(
-                null, CustomerType.WALK_IN, "Walk-In Counter", "Cash", "9811044444",
-                "Local", null, BigDecimal.ZERO, CustomerStatus.ACTIVE, null));
+        Customer b2bClub = customerDao
+                .create(new Customer(null, CustomerType.B2B, "Metro Cricket Academy", "Coach Vikram", "9811033333",
+                        "Delhi", "07AABCM1234L1Z9", new BigDecimal("50000.00"), CustomerStatus.ACTIVE, null));
+        Customer walkIn = customerDao.create(new Customer(null, CustomerType.WALK_IN, "Walk-In Counter", "Cash",
+                "9811044444", "Local", null, BigDecimal.ZERO, CustomerStatus.ACTIVE, null));
 
         SalesOrderDao salesOrderDao = new JdbcSalesOrderDao(transactionManager());
-        salesOrderDao.create(new SalesOrder(
-                null, "SO-AN-001", b2bClub.getCustomerId(), clerk.getUserId(), owner.getUserId(),
-                new BigDecimal("15000.00"), new BigDecimal("10.00"), new BigDecimal("1500.00"),
-                DeliveryMode.LOCAL_DELIVERY, new BigDecimal("200.00"), null,
-                SalesOrderStatus.APPROVED, OffsetDateTime.now(),
-                List.of(new SalesOrderItem(
-                        null, null, bat.getProductId(), 10, new BigDecimal("1500.00"),
+        salesOrderDao.create(new SalesOrder(null, "SO-AN-001", b2bClub.getCustomerId(), clerk.getUserId(),
+                owner.getUserId(), new BigDecimal("15000.00"), new BigDecimal("10.00"), new BigDecimal("1500.00"),
+                DeliveryMode.LOCAL_DELIVERY, new BigDecimal("200.00"), null, SalesOrderStatus.APPROVED,
+                OffsetDateTime.now(), List.of(new SalesOrderItem(null, null, bat.getProductId(), 10,
+                        new BigDecimal("1500.00"), new BigDecimal("1000.00"), null))));
+        salesOrderDao.create(new SalesOrder(null, "SO-AN-002", b2bClub.getCustomerId(), clerk.getUserId(),
+                owner.getUserId(), new BigDecimal("3000.00"), new BigDecimal("0.00"), BigDecimal.ZERO,
+                DeliveryMode.SHOP_PICKUP, BigDecimal.ZERO, null, SalesOrderStatus.COMPLETED, OffsetDateTime.now(),
+                List.of(new SalesOrderItem(null, null, bat.getProductId(), 2, new BigDecimal("1500.00"),
                         new BigDecimal("1000.00"), null))));
-        salesOrderDao.create(new SalesOrder(
-                null, "SO-AN-002", b2bClub.getCustomerId(), clerk.getUserId(), owner.getUserId(),
-                new BigDecimal("3000.00"), new BigDecimal("0.00"), BigDecimal.ZERO,
-                DeliveryMode.SHOP_PICKUP, BigDecimal.ZERO, null,
-                SalesOrderStatus.COMPLETED, OffsetDateTime.now(),
-                List.of(new SalesOrderItem(
-                        null, null, bat.getProductId(), 2, new BigDecimal("1500.00"),
-                        new BigDecimal("1000.00"), null))));
-        salesOrderDao.create(new SalesOrder(
-                null, "SO-AN-003", walkIn.getCustomerId(), clerk.getUserId(), null,
-                new BigDecimal("4500.00"), new BigDecimal("10.00"), new BigDecimal("450.00"),
-                DeliveryMode.SHOP_PICKUP, BigDecimal.ZERO, null,
-                SalesOrderStatus.CANCELLED, OffsetDateTime.now(),
-                List.of(new SalesOrderItem(
-                        null, null, bat.getProductId(), 3, new BigDecimal("1500.00"),
+        salesOrderDao.create(new SalesOrder(null, "SO-AN-003", walkIn.getCustomerId(), clerk.getUserId(), null,
+                new BigDecimal("4500.00"), new BigDecimal("10.00"), new BigDecimal("450.00"), DeliveryMode.SHOP_PICKUP,
+                BigDecimal.ZERO, null, SalesOrderStatus.CANCELLED, OffsetDateTime.now(),
+                List.of(new SalesOrderItem(null, null, bat.getProductId(), 3, new BigDecimal("1500.00"),
                         new BigDecimal("1000.00"), null))));
 
         ApprovalRequestDao approvalDao = new JdbcApprovalRequestDao(transactionManager());
-        approvalDao.create(new ApprovalRequest(
-                null, ApprovalEntityType.SALES_ORDER, UUID.randomUUID(), "SO-AN-REQ",
+        approvalDao.create(new ApprovalRequest(null, ApprovalEntityType.SALES_ORDER, UUID.randomUUID(), "SO-AN-REQ",
                 ApprovalTriggerReason.DISCOUNT_CAP_EXCEEDED, "Discount > 5%", new BigDecimal("13700.00"),
                 clerk.getUserId(), null, ApprovalStatus.PENDING, null, OffsetDateTime.now(), null));
 
         FinancialAlertDao alertDao = new JdbcFinancialAlertDao(transactionManager());
-        alertDao.create(new FinancialAlert(
-                null, AlertType.LOW_STOCK_ALERT, bat.getProductId(), null, approvedPo.getPoId(),
-                "Low Stock Alert", "Low stock alert", new BigDecimal("10.00"), new BigDecimal("20.00"),
-                AlertStatus.OPEN, null, OffsetDateTime.now()));
+        alertDao.create(new FinancialAlert(null, AlertType.LOW_STOCK_ALERT, bat.getProductId(), null,
+                approvedPo.getPoId(), "Low Stock Alert", "Low stock alert", new BigDecimal("10.00"),
+                new BigDecimal("20.00"), AlertStatus.OPEN, null, OffsetDateTime.now()));
 
         AnalyticsDao dao = analyticsDao();
 
@@ -226,9 +200,7 @@ class AnalyticsDaoTest extends TestDbSupport {
 
         List<SkuUnitEconomicsDto> skus = dao.findSkuUnitEconomics();
         assertEquals(3, skus.size());
-        SkuUnitEconomicsDto ballEconomics = skus.stream()
-                .filter(s -> s.getSkuCode().equals("AN-BALL-01"))
-                .findFirst()
+        SkuUnitEconomicsDto ballEconomics = skus.stream().filter(s -> s.getSkuCode().equals("AN-BALL-01")).findFirst()
                 .orElseThrow();
         assertEquals(new BigDecimal("0.00"), ballEconomics.getUnitMarginPct());
         assertFalse(ballEconomics.isLowStock());

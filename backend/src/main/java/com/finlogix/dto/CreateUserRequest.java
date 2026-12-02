@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.RoleCode;
-
 import java.util.List;
 
 /**
@@ -18,11 +17,8 @@ public class CreateUserRequest {
     public CreateUserRequest() {
     }
 
-    public CreateUserRequest(String fullName,
-                             String email,
-                             String phone,
-                             String rawPassword,
-                             List<RoleCode> roleCodes) {
+    public CreateUserRequest(String fullName, String email, String phone, String rawPassword,
+            List<RoleCode> roleCodes) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;

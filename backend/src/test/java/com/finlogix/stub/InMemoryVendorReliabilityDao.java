@@ -17,7 +17,6 @@ import com.finlogix.dto.VendorComparisonOptionDto;
 import com.finlogix.dto.VendorReliabilityDto;
 import com.finlogix.enums.ReliabilityStatus;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
@@ -29,8 +28,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Manual in-memory implementation mirroring the {@code v_vendor_reliability} PostgreSQL view
- * and the shortfall vendor comparison query.
+ * Manual in-memory implementation mirroring the {@code v_vendor_reliability}
+ * PostgreSQL view and the shortfall vendor comparison query.
  */
 public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
 
@@ -41,12 +40,9 @@ public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
     private final VendorProductQuoteDao quoteDao;
     private final ProductDao productDao;
 
-    public InMemoryVendorReliabilityDao(VendorDao vendorDao,
-                                        ShopPolicyDao shopPolicyDao,
-                                        InMemoryPurchaseOrderDao purchaseOrderDao,
-                                        InMemoryGoodsReceiptDao goodsReceiptDao,
-                                        VendorProductQuoteDao quoteDao,
-                                        ProductDao productDao) {
+    public InMemoryVendorReliabilityDao(VendorDao vendorDao, ShopPolicyDao shopPolicyDao,
+            InMemoryPurchaseOrderDao purchaseOrderDao, InMemoryGoodsReceiptDao goodsReceiptDao,
+            VendorProductQuoteDao quoteDao, ProductDao productDao) {
         this.vendorDao = vendorDao;
         this.shopPolicyDao = shopPolicyDao;
         this.purchaseOrderDao = purchaseOrderDao;
@@ -62,8 +58,7 @@ public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
 
     @Override
     public List<VendorReliabilityDto> findAll() {
-        return vendorDao.findAll(false).stream()
-                .map(this::computeScorecard)
+        return vendorDao.findAll(false).stream().map(this::computeScorecard)
                 .sorted(Comparator.comparing((VendorReliabilityDto v) -> v.getReliabilityStatus().name())
                         .thenComparing(VendorReliabilityDto::getOnTimeRatePct, Comparator.reverseOrder())
                         .thenComparing(VendorReliabilityDto::getLegalName))
@@ -86,7 +81,8 @@ public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
                 continue;
             }
             VendorReliabilityDto scorecard = computeScorecard(vendorOpt.get());
-            BigDecimal defectFraction = MoneyUtils.divideIntermediate(scorecard.getDefectRatePct(), MoneyUtils.ONE_HUNDRED);
+            BigDecimal defectFraction = MoneyUtils.divideIntermediate(scorecard.getDefectRatePct(),
+                    MoneyUtils.ONE_HUNDRED);
             BigDecimal divisor = BigDecimal.ONE.subtract(defectFraction);
 
             BigDecimal effectiveCost = divisor.compareTo(BigDecimal.ZERO) <= 0
@@ -95,26 +91,15 @@ public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
             boolean requiresOwnerApproval = scorecard.getReliabilityStatus() == ReliabilityStatus.HIGH_RISK
                     || effectiveCost == null;
 
-            options.add(new VendorComparisonOptionDto(
-                    product.getProductId(),
-                    product.getSkuCode(),
-                    product.getProductName(),
-                    vendorOpt.get().getVendorId(),
-                    vendorOpt.get().getLegalName(),
-                    quote.getQuotedUnitPrice(),
-                    quote.getLeadTimeDays(),
-                    scorecard.getOnTimeRatePct(),
-                    scorecard.getDefectRatePct(),
-                    scorecard.getAvgLateDays(),
-                    scorecard.getReliabilityStatus(),
-                    effectiveCost,
-                    false,
-                    requiresOwnerApproval
-            ));
+            options.add(new VendorComparisonOptionDto(product.getProductId(), product.getSkuCode(),
+                    product.getProductName(), vendorOpt.get().getVendorId(), vendorOpt.get().getLegalName(),
+                    quote.getQuotedUnitPrice(), quote.getLeadTimeDays(), scorecard.getOnTimeRatePct(),
+                    scorecard.getDefectRatePct(), scorecard.getAvgLateDays(), scorecard.getReliabilityStatus(),
+                    effectiveCost, false, requiresOwnerApproval));
         }
 
-        options.sort(Comparator.comparing(
-                        VendorComparisonOptionDto::getEffectiveUnitCost,
+        options.sort(Comparator
+                .comparing(VendorComparisonOptionDto::getEffectiveUnitCost,
                         Comparator.nullsLast(Comparator.naturalOrder()))
                 .thenComparing(VendorComparisonOptionDto::getOnTimeRatePct, Comparator.reverseOrder()));
 
@@ -193,15 +178,7 @@ public class InMemoryVendorReliabilityDao implements VendorReliabilityDao {
             status = ReliabilityStatus.RELIABLE;
         }
 
-        return new VendorReliabilityDto(
-                vendor.getVendorId(),
-                vendor.getLegalName(),
-                deliveredOrders,
-                avgLateDays,
-                onTimeRatePct,
-                defectRatePct,
-                totalDamageLoss,
-                status
-        );
+        return new VendorReliabilityDto(vendor.getVendorId(), vendor.getLegalName(), deliveredOrders, avgLateDays,
+                onTimeRatePct, defectRatePct, totalDamageLoss, status);
     }
 }

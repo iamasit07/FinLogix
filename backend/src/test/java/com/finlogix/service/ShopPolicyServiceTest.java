@@ -1,5 +1,10 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.finlogix.beans.Role;
 import com.finlogix.beans.ShopPolicy;
 import com.finlogix.beans.User;
@@ -16,20 +21,14 @@ import com.finlogix.stub.InMemoryShopPolicyDao;
 import com.finlogix.stub.InMemoryUserDao;
 import com.finlogix.stub.NoOpTransactionManager;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class ShopPolicyServiceTest {
 
@@ -56,22 +55,10 @@ class ShopPolicyServiceTest {
         owner.setStatus(UserStatus.ACTIVE);
         ownerId = userDao.create(owner, List.of(ownerRole.getRoleId())).getUserId();
 
-        policyDao.save(new ShopPolicy(
-                UUID.fromString("30000000-0000-4000-8000-000000000001"),
-                true,
-                "Victory Sports Emporium",
-                "09AABCV4821M1Z5",
-                "Plot 14, Sports Complex Road, Meerut",
-                "INR",
-                new BigDecimal("50000.00"),
-                new BigDecimal("5.00"),
-                new BigDecimal("10.00"),
-                new BigDecimal("15.00"),
-                new BigDecimal("5.00"),
-                new BigDecimal("80.00"),
-                ownerId,
-                OffsetDateTime.now()
-        ));
+        policyDao.save(new ShopPolicy(UUID.fromString("30000000-0000-4000-8000-000000000001"), true,
+                "Victory Sports Emporium", "09AABCV4821M1Z5", "Plot 14, Sports Complex Road, Meerut", "INR",
+                new BigDecimal("50000.00"), new BigDecimal("5.00"), new BigDecimal("10.00"), new BigDecimal("15.00"),
+                new BigDecimal("5.00"), new BigDecimal("80.00"), ownerId, OffsetDateTime.now()));
     }
 
     @Nested
@@ -83,18 +70,9 @@ class ShopPolicyServiceTest {
             ShopPolicyResponse current = policyService.getPolicy();
             assertEquals("Victory Sports Emporium", current.getShopName());
 
-            UpdateShopPolicyRequest req = new UpdateShopPolicyRequest(
-                    "  Victory Sports Emporium  ",
-                    "09AABCV4821M1Z5",
-                    "  New Address  ",
-                    "INR",
-                    new BigDecimal("65000.125"),
-                    new BigDecimal("7.555"),
-                    new BigDecimal("12.344"),
-                    new BigDecimal("18.00"),
-                    new BigDecimal("4.50"),
-                    new BigDecimal("85.00")
-            );
+            UpdateShopPolicyRequest req = new UpdateShopPolicyRequest("  Victory Sports Emporium  ", "09AABCV4821M1Z5",
+                    "  New Address  ", "INR", new BigDecimal("65000.125"), new BigDecimal("7.555"),
+                    new BigDecimal("12.344"), new BigDecimal("18.00"), new BigDecimal("4.50"), new BigDecimal("85.00"));
 
             ShopPolicyResponse updated = policyService.updatePolicy(req, ownerId);
 
@@ -114,7 +92,8 @@ class ShopPolicyServiceTest {
 
         @Test
         void rejectsMissingPolicyOrUnknownActingUser() {
-            assertThrows(ResourceNotFoundException.class, () -> policyService.updatePolicy(validRequest(), UUID.randomUUID()));
+            assertThrows(ResourceNotFoundException.class,
+                    () -> policyService.updatePolicy(validRequest(), UUID.randomUUID()));
 
             policyDao.clear();
             assertThrows(ResourceNotFoundException.class, () -> policyService.getPolicy());
@@ -163,20 +142,24 @@ class ShopPolicyServiceTest {
             UUID ownerRoleId = roleDao.findByCode(RoleCode.ROLE_SHOP_OWNER).orElseThrow().getRoleId();
 
             User accountant = new User(null, "Sunita Rao", "sunita@victorysports.in", "9811045202",
-                    PasswordHashUtils.hashSha256("Acct@123"), UserStatus.ACTIVE, ownerId, OffsetDateTime.now(), List.of());
+                    PasswordHashUtils.hashSha256("Acct@123"), UserStatus.ACTIVE, ownerId, OffsetDateTime.now(),
+                    List.of());
             UUID accountantId = userDao.create(accountant, List.of(accountantRoleId)).getUserId();
 
             User sales = new User(null, "Priya Sharma", "priya@victorysports.in", "9811045205",
-                    PasswordHashUtils.hashSha256("Sales@123"), UserStatus.ACTIVE, ownerId, OffsetDateTime.now(), List.of());
+                    PasswordHashUtils.hashSha256("Sales@123"), UserStatus.ACTIVE, ownerId, OffsetDateTime.now(),
+                    List.of());
             UUID salesId = userDao.create(sales, List.of(salesRoleId)).getUserId();
 
             User suspendedOwner = new User(null, "Suspended Owner", "susp@victorysports.in", "9811045209",
-                    PasswordHashUtils.hashSha256("Owner@123"), UserStatus.SUSPENDED, ownerId, OffsetDateTime.now(), List.of());
+                    PasswordHashUtils.hashSha256("Owner@123"), UserStatus.SUSPENDED, ownerId, OffsetDateTime.now(),
+                    List.of());
             UUID suspendedOwnerId = userDao.create(suspendedOwner, List.of(ownerRoleId)).getUserId();
 
             assertThrows(BusinessRuleException.class, () -> policyService.updatePolicy(validRequest(), accountantId));
             assertThrows(BusinessRuleException.class, () -> policyService.updatePolicy(validRequest(), salesId));
-            assertThrows(BusinessRuleException.class, () -> policyService.updatePolicy(validRequest(), suspendedOwnerId));
+            assertThrows(BusinessRuleException.class,
+                    () -> policyService.updatePolicy(validRequest(), suspendedOwnerId));
         }
     }
 
@@ -186,18 +169,9 @@ class ShopPolicyServiceTest {
 
         @Test
         void preservesExactZeroAndHundredBoundariesAndAllowsNullAddress() {
-            UpdateShopPolicyRequest zeroReq = new UpdateShopPolicyRequest(
-                    "Victory Sports Emporium",
-                    "09AABCV4821M1Z5",
-                    null,
-                    "INR",
-                    BigDecimal.ZERO,
-                    BigDecimal.ZERO,
-                    BigDecimal.ZERO,
-                    new BigDecimal("100"),
-                    BigDecimal.ZERO,
-                    new BigDecimal("100")
-            );
+            UpdateShopPolicyRequest zeroReq = new UpdateShopPolicyRequest("Victory Sports Emporium", "09AABCV4821M1Z5",
+                    null, "INR", BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, new BigDecimal("100"),
+                    BigDecimal.ZERO, new BigDecimal("100"));
 
             ShopPolicyResponse updated = policyService.updatePolicy(zeroReq, ownerId);
 
@@ -212,17 +186,8 @@ class ShopPolicyServiceTest {
     }
 
     private static UpdateShopPolicyRequest validRequest() {
-        return new UpdateShopPolicyRequest(
-                "Victory Sports Emporium",
-                "09AABCV4821M1Z5",
-                "Meerut, UP",
-                "INR",
-                new BigDecimal("50000.00"),
-                new BigDecimal("5.00"),
-                new BigDecimal("10.00"),
-                new BigDecimal("15.00"),
-                new BigDecimal("5.00"),
-                new BigDecimal("80.00")
-        );
+        return new UpdateShopPolicyRequest("Victory Sports Emporium", "09AABCV4821M1Z5", "Meerut, UP", "INR",
+                new BigDecimal("50000.00"), new BigDecimal("5.00"), new BigDecimal("10.00"), new BigDecimal("15.00"),
+                new BigDecimal("5.00"), new BigDecimal("80.00"));
     }
 }

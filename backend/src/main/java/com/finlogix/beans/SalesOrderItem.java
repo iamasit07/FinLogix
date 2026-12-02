@@ -5,8 +5,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code sales_order_items}.
- * Note: {@code lineTotal} is PostgreSQL {@code GENERATED ALWAYS AS (quantity * unit_selling_price) STORED}.
+ * Domain entity mapped to {@code sales_order_items}. Note: {@code lineTotal} is
+ * PostgreSQL
+ * {@code GENERATED ALWAYS AS (quantity * unit_selling_price) STORED}.
  */
 public class SalesOrderItem {
 
@@ -21,13 +22,8 @@ public class SalesOrderItem {
     public SalesOrderItem() {
     }
 
-    public SalesOrderItem(UUID orderItemId,
-                          UUID orderId,
-                          UUID productId,
-                          int quantity,
-                          BigDecimal unitSellingPrice,
-                          BigDecimal unitCostSnapshot,
-                          BigDecimal lineTotal) {
+    public SalesOrderItem(UUID orderItemId, UUID orderId, UUID productId, int quantity, BigDecimal unitSellingPrice,
+            BigDecimal unitCostSnapshot, BigDecimal lineTotal) {
         this.orderItemId = orderItemId;
         this.orderId = orderId;
         this.productId = productId;

@@ -21,7 +21,12 @@
     const createUserForm = document.getElementById("form-create-user");
     const updateUserForm = document.getElementById("form-update-user");
 
-    if (!employeeTableBody && !updateSelectEl && !createUserForm && !updateUserForm) {
+    if (
+      !employeeTableBody &&
+      !updateSelectEl &&
+      !createUserForm &&
+      !updateUserForm
+    ) {
       return;
     }
 
@@ -33,7 +38,8 @@
 
     function getUserRolesText(u) {
       if (!u) return "Staff";
-      if (Array.isArray(u.roles) && u.roles.length > 0) return u.roles.join(", ");
+      if (Array.isArray(u.roles) && u.roles.length > 0)
+        return u.roles.join(", ");
       return u.role || "Staff";
     }
 
@@ -64,11 +70,18 @@
       const selectedBadge = document.getElementById("update-selected-badge");
 
       if (emailInput) emailInput.value = u.email || "";
-      if (authInput) authInput.value = `Level ${u.level} (${getUserRolesText(u)})`;
-      if (selectedBadge) selectedBadge.textContent = `User Selected: ${u.fullName || u.name}`;
+      if (authInput)
+        authInput.value = `Level ${u.level} (${getUserRolesText(u)})`;
+      if (selectedBadge)
+        selectedBadge.textContent = `User Selected: ${u.fullName || u.name}`;
 
       if (statusSelect) {
-        statusSelect.value = u.status === "SUSPENDED" ? "SUSPENDED" : u.status === "REVOKED" ? "REVOKED" : "ACTIVE";
+        statusSelect.value =
+          u.status === "SUSPENDED"
+            ? "SUSPENDED"
+            : u.status === "REVOKED"
+              ? "REVOKED"
+              : "ACTIVE";
       }
 
       const roleCodes = u.roleCodes || [];
@@ -77,7 +90,9 @@
         return (
           roleCodes.includes(code) ||
           roles.some(function (r) {
-            return String(r).toLowerCase().includes(String(title).toLowerCase());
+            return String(r)
+              .toLowerCase()
+              .includes(String(title).toLowerCase());
           })
         );
       };
@@ -89,11 +104,15 @@
       const cbAcc = document.getElementById("cb-up-acc");
 
       if (cbInv) {
-        cbInv.checked = hasRole("ROLE_STOREKEEPER", "Storekeeper") || hasRole("ROLE_INVENTORY_MANAGER", "Inventory");
+        cbInv.checked =
+          hasRole("ROLE_STOREKEEPER", "Storekeeper") ||
+          hasRole("ROLE_INVENTORY_MANAGER", "Inventory");
         cbInv.disabled = isOwner;
       }
       if (cbProc) {
-        cbProc.checked = hasRole("ROLE_PROCUREMENT_OFFICER", "Procurement") || hasRole("ROLE_PROCUREMENT_CLERK", "Procurement");
+        cbProc.checked =
+          hasRole("ROLE_PROCUREMENT_OFFICER", "Procurement") ||
+          hasRole("ROLE_PROCUREMENT_CLERK", "Procurement");
         cbProc.disabled = isOwner;
       }
       if (cbSales) {
@@ -121,7 +140,7 @@
 
       const targetId = users.some((u) => (u.userId || u.id) === prevVal)
         ? prevVal
-        : (users[1]?.userId || users[1]?.id || users[0]?.userId || users[0]?.id);
+        : users[1]?.userId || users[1]?.id || users[0]?.userId || users[0]?.id;
 
       if (targetId) populateUpdateUserForm(targetId);
     }
@@ -138,14 +157,21 @@
       renderKPIs(users);
 
       employeeTableBody.innerHTML = users
-        .map(
-          (u) => {
-            const uid = u.userId || u.id;
-            const isOwner = u.level === 1;
-            const roleBadgeClass = u.level === 1 ? "badge-primary" : u.level === 2 ? "badge-warn" : "badge-success";
-            const statusClass = (u.status === "ACTIVE" || u.status === "Active") ? "badge-success" : "badge-danger";
+        .map((u) => {
+          const uid = u.userId || u.id;
+          const isOwner = u.level === 1;
+          const roleBadgeClass =
+            u.level === 1
+              ? "badge-primary"
+              : u.level === 2
+                ? "badge-warn"
+                : "badge-success";
+          const statusClass =
+            u.status === "ACTIVE" || u.status === "Active"
+              ? "badge-success"
+              : "badge-danger";
 
-            return `
+          return `
               <tr data-user-id="${window.escapeHTML(uid)}">
                 <td><strong>${window.escapeHTML(u.fullName || u.name)}</strong></td>
                 <td>${window.escapeHTML(u.email)}</td>
@@ -161,8 +187,7 @@
                 </td>
               </tr>
             `;
-          },
-        )
+        })
         .join("");
 
       employeeTableBody.querySelectorAll(".btn-delete-user").forEach((btn) => {
@@ -171,15 +196,26 @@
           const userId = btn.getAttribute("data-user-id");
           const u = db.getUser(userId);
           if (u && u.level === 1) {
-            if (window.showToast) window.showToast("Cannot delete the Shop Owner account.", "error");
+            if (window.showToast)
+              window.showToast(
+                "Cannot delete the Shop Owner account.",
+                "error",
+              );
             return;
           }
-          if (confirm(`Are you sure you want to remove user ${u ? (u.fullName || u.name) : userId}?`)) {
+          if (
+            confirm(
+              `Are you sure you want to remove user ${u ? u.fullName || u.name : userId}?`,
+            )
+          ) {
             if (db.deleteUser(userId)) {
               renderEmployeeTable();
               renderUpdateDropdown();
               if (window.showToast) {
-                window.showToast(`User account ${u ? (u.fullName || u.name) : userId} removed.`, "info");
+                window.showToast(
+                  `User account ${u ? u.fullName || u.name : userId} removed.`,
+                  "info",
+                );
               }
             }
           }
@@ -208,32 +244,57 @@
         const phoneInput = document.getElementById("new-user-phone");
         const deptSelect = document.getElementById("new-user-dept");
         const passwordInput = document.getElementById("new-user-password");
-        const confirmInput = document.getElementById("new-user-confirm-password");
+        const confirmInput = document.getElementById(
+          "new-user-confirm-password",
+        );
 
         if (!nameInput?.value.trim() || !emailInput?.value.includes("@")) {
           if (window.showToast) {
-            window.showToast("Please enter a valid employee name and corporate email.", "error");
+            window.showToast(
+              "Please enter a valid employee name and corporate email.",
+              "error",
+            );
           }
           return;
         }
 
         // Strict Phone Validation (if entered)
-        if (phoneInput && phoneInput.value.trim() && window.validateIndianPhone && !window.validateIndianPhone(phoneInput.value)) {
+        if (
+          phoneInput &&
+          phoneInput.value.trim() &&
+          window.validateIndianPhone &&
+          !window.validateIndianPhone(phoneInput.value)
+        ) {
           if (window.showToast) {
-            window.showToast("Invalid Phone: Must follow Indian 10-digit mobile format (starts with 6, 7, 8, or 9).", "error");
+            window.showToast(
+              "Invalid Phone: Must follow Indian 10-digit mobile format (starts with 6, 7, 8, or 9).",
+              "error",
+            );
           }
           return;
         }
 
         // Strict Password Validation
-        if (passwordInput && window.validatePassword && !window.validatePassword(passwordInput.value).isValid) {
+        if (
+          passwordInput &&
+          window.validatePassword &&
+          !window.validatePassword(passwordInput.value).isValid
+        ) {
           if (window.showToast) {
-            window.showToast("Password must be 8+ characters, contain letters & numbers, and at least 1 special character.", "error");
+            window.showToast(
+              "Password must be 8+ characters, contain letters & numbers, and at least 1 special character.",
+              "error",
+            );
           }
           return;
         }
-        if (confirmInput && passwordInput && confirmInput.value !== passwordInput.value) {
-          if (window.showToast) window.showToast("Password confirmation does not match.", "error");
+        if (
+          confirmInput &&
+          passwordInput &&
+          confirmInput.value !== passwordInput.value
+        ) {
+          if (window.showToast)
+            window.showToast("Password confirmation does not match.", "error");
           return;
         }
 
@@ -244,7 +305,10 @@
 
         if (isAcc && currentUser && currentUser.level !== 1) {
           if (window.showToast) {
-            window.showToast("Rule 7 Violation: Only Shop Owner (Level 1) can provision Level 2 Accountant.", "error");
+            window.showToast(
+              "Rule 7 Violation: Only Shop Owner (Level 1) can provision Level 2 Accountant.",
+              "error",
+            );
           }
           return;
         }
@@ -293,7 +357,10 @@
         renderEmployeeTable();
         renderUpdateDropdown();
         if (window.showToast) {
-          window.showToast(`Staff member ${newUser.fullName} onboarded as ${assignedRoles.join(", ")} (Level ${newUser.level})!`, "success");
+          window.showToast(
+            `Staff member ${newUser.fullName} onboarded as ${assignedRoles.join(", ")} (Level ${newUser.level})!`,
+            "success",
+          );
         }
 
         createUserForm.reset();
@@ -313,17 +380,25 @@
         const statusSelect = document.getElementById("update-user-status");
         const updatePassInput = document.getElementById("update-user-password");
 
-        if (updatePassInput && updatePassInput.value.trim().length > 0 && window.validatePassword) {
+        if (
+          updatePassInput &&
+          updatePassInput.value.trim().length > 0 &&
+          window.validatePassword
+        ) {
           if (!window.validatePassword(updatePassInput.value).isValid) {
             if (window.showToast) {
-              window.showToast("Reset Password failed: Must be 8+ chars with letters, numbers & symbol.", "error");
+              window.showToast(
+                "Reset Password failed: Must be 8+ chars with letters, numbers & symbol.",
+                "error",
+              );
             }
             return;
           }
         }
 
         const isOwner = existingUser.level === 1;
-        let assignedRoles = existingUser.roles || (existingUser.role ? [existingUser.role] : []);
+        let assignedRoles =
+          existingUser.roles || (existingUser.role ? [existingUser.role] : []);
         let assignedRoleCodes = existingUser.roleCodes || [];
         let assignedLevel = existingUser.level;
 
@@ -333,9 +408,17 @@
           const isSales = document.getElementById("cb-up-sales")?.checked;
           const isInv = document.getElementById("cb-up-inv")?.checked;
 
-          if (isAcc && currentUser && currentUser.level !== 1 && !assignedRoleCodes.includes("ROLE_ACCOUNTANT")) {
+          if (
+            isAcc &&
+            currentUser &&
+            currentUser.level !== 1 &&
+            !assignedRoleCodes.includes("ROLE_ACCOUNTANT")
+          ) {
             if (window.showToast) {
-              window.showToast("Rule 7 Violation: Only Shop Owner (Level 1) can provision Level 2 Accountant.", "error");
+              window.showToast(
+                "Rule 7 Violation: Only Shop Owner (Level 1) can provision Level 2 Accountant.",
+                "error",
+              );
             }
             return;
           }
@@ -383,7 +466,10 @@
           populateUpdateUserForm(saved.userId || saved.id);
           if (updatePassInput) updatePassInput.value = "";
           if (window.showToast) {
-            window.showToast(`Updated permissions for ${saved.fullName || saved.name}!`, "success");
+            window.showToast(
+              `Updated permissions for ${saved.fullName || saved.name}!`,
+              "success",
+            );
           }
         }
         window.location.hash = "";

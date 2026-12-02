@@ -2,7 +2,6 @@ package com.finlogix.dao;
 
 import com.finlogix.beans.SalesOrder;
 import com.finlogix.enums.SalesOrderStatus;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;

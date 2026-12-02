@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.DeliveryMode;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
@@ -21,12 +20,8 @@ public class CreateSalesOrderRequest {
     public CreateSalesOrderRequest() {
     }
 
-    public CreateSalesOrderRequest(String orderNumber,
-                                 UUID customerId,
-                                 BigDecimal discountPct,
-                                 DeliveryMode deliveryMode,
-                                 BigDecimal deliveryCharge,
-                                 List<CreateSalesOrderItemRequest> items) {
+    public CreateSalesOrderRequest(String orderNumber, UUID customerId, BigDecimal discountPct,
+            DeliveryMode deliveryMode, BigDecimal deliveryCharge, List<CreateSalesOrderItemRequest> items) {
         this.orderNumber = orderNumber;
         this.customerId = customerId;
         this.discountPct = discountPct;

@@ -1,14 +1,14 @@
 package com.finlogix.util;
 
 import com.finlogix.exceptions.ValidationException;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Monetary and percentage arithmetic helpers enforcing {@link BigDecimal} precision.
- * Final persisted/returned values use scale 2 ({@link RoundingMode#HALF_UP});
- * intermediate division uses scale 6 ({@link RoundingMode#HALF_UP}).
+ * Monetary and percentage arithmetic helpers enforcing {@link BigDecimal}
+ * precision. Final persisted/returned values use scale 2
+ * ({@link RoundingMode#HALF_UP}); intermediate division uses scale 6
+ * ({@link RoundingMode#HALF_UP}).
  */
 public final class MoneyUtils {
 
@@ -22,29 +22,33 @@ public final class MoneyUtils {
     }
 
     /**
-     * Rounds a non-null {@link BigDecimal} to scale 2 using {@link RoundingMode#HALF_UP}.
-     * Returns {@code null} when input is {@code null}.
+     * Rounds a non-null {@link BigDecimal} to scale 2 using
+     * {@link RoundingMode#HALF_UP}. Returns {@code null} when input is
+     * {@code null}.
      */
     public static BigDecimal scale(BigDecimal value) {
         return value == null ? null : value.setScale(MONEY_SCALE, ROUNDING);
     }
 
     /**
-     * Returns {@link #ZERO} (`0.00`) when {@code value} is {@code null}, otherwise scales to 2 decimals.
+     * Returns {@link #ZERO} (`0.00`) when {@code value} is {@code null}, otherwise
+     * scales to 2 decimals.
      */
     public static BigDecimal orZero(BigDecimal value) {
         return value == null ? ZERO : value.setScale(MONEY_SCALE, ROUNDING);
     }
 
     /**
-     * Rounds a non-null {@link BigDecimal} to intermediate scale 6 using {@link RoundingMode#HALF_UP}.
+     * Rounds a non-null {@link BigDecimal} to intermediate scale 6 using
+     * {@link RoundingMode#HALF_UP}.
      */
     public static BigDecimal scaleIntermediate(BigDecimal value) {
         return value == null ? null : value.setScale(INTERMEDIATE_SCALE, ROUNDING);
     }
 
     /**
-     * Divides {@code numerator} by {@code denominator} at intermediate scale 6 (`HALF_UP`).
+     * Divides {@code numerator} by {@code denominator} at intermediate scale 6
+     * (`HALF_UP`).
      */
     public static BigDecimal divideIntermediate(BigDecimal numerator, BigDecimal denominator) {
         if (numerator == null) {
@@ -57,8 +61,8 @@ public final class MoneyUtils {
     }
 
     /**
-     * Divides {@code numerator} by {@code denominator} using scale 6 intermediate precision,
-     * then rounds the final result to scale 2 (`HALF_UP`).
+     * Divides {@code numerator} by {@code denominator} using scale 6 intermediate
+     * precision, then rounds the final result to scale 2 (`HALF_UP`).
      */
     public static BigDecimal divide(BigDecimal numerator, BigDecimal denominator) {
         return divideIntermediate(numerator, denominator).setScale(MONEY_SCALE, ROUNDING);
@@ -75,7 +79,8 @@ public final class MoneyUtils {
     }
 
     /**
-     * Computes {@code (base * pct) / 100} via intermediate scale 6 and returns scale 2 (`HALF_UP`).
+     * Computes {@code (base * pct) / 100} via intermediate scale 6 and returns
+     * scale 2 (`HALF_UP`).
      */
     public static BigDecimal percentageOf(BigDecimal base, BigDecimal pct) {
         if (base == null || pct == null) {

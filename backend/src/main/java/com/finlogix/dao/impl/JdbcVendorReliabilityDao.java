@@ -6,7 +6,6 @@ import com.finlogix.dao.VendorReliabilityDao;
 import com.finlogix.dto.VendorComparisonOptionDto;
 import com.finlogix.dto.VendorReliabilityDto;
 import com.finlogix.enums.ReliabilityStatus;
-
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,7 +16,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation querying the PostgreSQL {@code v_vendor_reliability} view.
+ * Plain JDBC implementation querying the PostgreSQL
+ * {@code v_vendor_reliability} view.
  */
 public class JdbcVendorReliabilityDao extends BaseDao implements VendorReliabilityDao {
 
@@ -51,8 +51,7 @@ public class JdbcVendorReliabilityDao extends BaseDao implements VendorReliabili
                 """;
         return withConnection(conn -> {
             List<VendorReliabilityDto> results = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     results.add(mapScorecardRow(rs));
                 }
@@ -97,22 +96,12 @@ public class JdbcVendorReliabilityDao extends BaseDao implements VendorReliabili
                         ReliabilityStatus status = getEnum(rs, "reliability_status", ReliabilityStatus.class);
                         BigDecimal effectiveCost = getBigDecimal(rs, "effective_unit_cost");
                         boolean requiresOwnerApproval = status == ReliabilityStatus.HIGH_RISK || effectiveCost == null;
-                        results.add(new VendorComparisonOptionDto(
-                                getUuid(rs, "product_id"),
-                                rs.getString("sku_code"),
-                                rs.getString("product_name"),
-                                getUuid(rs, "vendor_id"),
-                                rs.getString("legal_name"),
-                                getBigDecimal(rs, "quoted_unit_price"),
-                                rs.getInt("lead_time_days"),
-                                getBigDecimal(rs, "on_time_rate_pct"),
-                                getBigDecimal(rs, "defect_rate_pct"),
-                                getBigDecimal(rs, "avg_late_days"),
-                                status,
-                                effectiveCost,
-                                false,
-                                requiresOwnerApproval
-                        ));
+                        results.add(new VendorComparisonOptionDto(getUuid(rs, "product_id"), rs.getString("sku_code"),
+                                rs.getString("product_name"), getUuid(rs, "vendor_id"), rs.getString("legal_name"),
+                                getBigDecimal(rs, "quoted_unit_price"), rs.getInt("lead_time_days"),
+                                getBigDecimal(rs, "on_time_rate_pct"), getBigDecimal(rs, "defect_rate_pct"),
+                                getBigDecimal(rs, "avg_late_days"), status, effectiveCost, false,
+                                requiresOwnerApproval));
                     }
                 }
             }
@@ -127,15 +116,9 @@ public class JdbcVendorReliabilityDao extends BaseDao implements VendorReliabili
     }
 
     private VendorReliabilityDto mapScorecardRow(ResultSet rs) throws SQLException {
-        return new VendorReliabilityDto(
-                getUuid(rs, "vendor_id"),
-                rs.getString("legal_name"),
-                rs.getLong("delivered_orders"),
-                getBigDecimal(rs, "avg_late_days"),
-                getBigDecimal(rs, "on_time_rate_pct"),
-                getBigDecimal(rs, "defect_rate_pct"),
-                getBigDecimal(rs, "total_damage_loss_inr"),
-                getEnum(rs, "reliability_status", ReliabilityStatus.class)
-        );
+        return new VendorReliabilityDto(getUuid(rs, "vendor_id"), rs.getString("legal_name"),
+                rs.getLong("delivered_orders"), getBigDecimal(rs, "avg_late_days"),
+                getBigDecimal(rs, "on_time_rate_pct"), getBigDecimal(rs, "defect_rate_pct"),
+                getBigDecimal(rs, "total_damage_loss_inr"), getEnum(rs, "reliability_status", ReliabilityStatus.class));
     }
 }

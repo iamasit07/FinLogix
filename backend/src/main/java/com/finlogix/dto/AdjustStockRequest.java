@@ -1,7 +1,8 @@
 package com.finlogix.dto;
 
 /**
- * Request DTO for adjusting single-shop inventory quantity by a signed {@code delta}.
+ * Request DTO for adjusting single-shop inventory quantity by a signed
+ * {@code delta}.
  */
 public class AdjustStockRequest {
 

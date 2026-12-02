@@ -5,7 +5,6 @@ import com.finlogix.config.TransactionManager;
 import com.finlogix.dao.BaseDao;
 import com.finlogix.dao.VendorDao;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -120,8 +119,7 @@ public class JdbcVendorDao extends BaseDao implements VendorDao {
                 : "SELECT " + VENDOR_COLUMNS + " FROM vendors ORDER BY legal_name ASC";
         return withConnection(conn -> {
             List<Vendor> results = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     results.add(mapRow(rs));
                 }
@@ -155,16 +153,8 @@ public class JdbcVendorDao extends BaseDao implements VendorDao {
     }
 
     private Vendor mapRow(ResultSet rs) throws SQLException {
-        return new Vendor(
-                getUuid(rs, "vendor_id"),
-                rs.getString("legal_name"),
-                rs.getString("gstin"),
-                rs.getString("contact_person"),
-                rs.getString("phone"),
-                rs.getString("email"),
-                rs.getString("payment_terms"),
-                rs.getBoolean("is_active"),
-                getOffsetDateTime(rs, "created_at")
-        );
+        return new Vendor(getUuid(rs, "vendor_id"), rs.getString("legal_name"), rs.getString("gstin"),
+                rs.getString("contact_person"), rs.getString("phone"), rs.getString("email"),
+                rs.getString("payment_terms"), rs.getBoolean("is_active"), getOffsetDateTime(rs, "created_at"));
     }
 }

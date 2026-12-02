@@ -13,7 +13,6 @@ import com.finlogix.exceptions.InvalidStateTransitionException;
 import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.VendorService;
 import com.finlogix.util.ValidationUtils;
-
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -51,8 +50,8 @@ public class VendorServiceImpl implements VendorService {
                 : ValidationUtils.requireNonBlank(request.getPaymentTerms(), "paymentTerms");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_PROCUREMENT_CLERK);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_PROCUREMENT_CLERK);
 
             if (vendorDao.findByGstin(gstin).isPresent()) {
                 throw new DuplicateResourceException("A vendor already exists with GSTIN: " + gstin);
@@ -91,8 +90,8 @@ public class VendorServiceImpl implements VendorService {
                 : ValidationUtils.requireNonBlank(request.getPaymentTerms(), "paymentTerms");
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_PROCUREMENT_CLERK);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_PROCUREMENT_CLERK);
 
             Vendor existing = vendorDao.findById(vendorId)
                     .orElseThrow(() -> new ResourceNotFoundException("Vendor not found: " + vendorId));
@@ -146,24 +145,20 @@ public class VendorServiceImpl implements VendorService {
     @Override
     public VendorResponse getVendorById(UUID vendorId) {
         ValidationUtils.requireNonNull(vendorId, "vendorId");
-        return vendorDao.findById(vendorId)
-                .map(VendorResponse::from)
+        return vendorDao.findById(vendorId).map(VendorResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Vendor not found: " + vendorId));
     }
 
     @Override
     public VendorResponse getVendorByGstin(String gstin) {
         String valid = ValidationUtils.requireValidGstin(gstin, "gstin");
-        return vendorDao.findByGstin(valid)
-                .map(VendorResponse::from)
+        return vendorDao.findByGstin(valid).map(VendorResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Vendor not found for GSTIN: " + valid));
     }
 
     @Override
     public List<VendorResponse> getVendors(boolean activeOnly) {
-        return vendorDao.findAll(activeOnly).stream()
-                .map(VendorResponse::from)
-                .toList();
+        return vendorDao.findAll(activeOnly).stream().map(VendorResponse::from).toList();
     }
 
     private static String normalizeOptionalText(String value) {

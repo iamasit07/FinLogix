@@ -5,7 +5,6 @@ import com.finlogix.dao.ShopPolicyDao;
 import com.finlogix.exceptions.BusinessRuleException;
 import com.finlogix.exceptions.DuplicateResourceException;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Optional;
@@ -47,22 +46,10 @@ public class InMemoryShopPolicyDao implements ShopPolicyDao {
         validateCheckConstraints(policy);
         UUID id = policy.getPolicyId() != null ? policy.getPolicyId() : UUID.randomUUID();
         OffsetDateTime updatedAt = policy.getUpdatedAt() != null ? policy.getUpdatedAt() : OffsetDateTime.now();
-        singleton = new ShopPolicy(
-                id,
-                true,
-                policy.getShopName(),
-                policy.getShopGstin(),
-                policy.getShopAddress(),
-                policy.getCurrency(),
-                policy.getPoApprovalLimit(),
-                policy.getMaxDiscountPct(),
-                policy.getPriceSpikeAlertPct(),
-                policy.getMinAcceptableMarginPct(),
-                policy.getMaxVendorDefectPct(),
-                policy.getMinVendorOntimePct(),
-                policy.getUpdatedBy(),
-                updatedAt
-        );
+        singleton = new ShopPolicy(id, true, policy.getShopName(), policy.getShopGstin(), policy.getShopAddress(),
+                policy.getCurrency(), policy.getPoApprovalLimit(), policy.getMaxDiscountPct(),
+                policy.getPriceSpikeAlertPct(), policy.getMinAcceptableMarginPct(), policy.getMaxVendorDefectPct(),
+                policy.getMinVendorOntimePct(), policy.getUpdatedBy(), updatedAt);
         return copy(singleton);
     }
 
@@ -73,22 +60,10 @@ public class InMemoryShopPolicyDao implements ShopPolicyDao {
         }
         validateCheckConstraints(policy);
         OffsetDateTime updatedAt = policy.getUpdatedAt() != null ? policy.getUpdatedAt() : OffsetDateTime.now();
-        singleton = new ShopPolicy(
-                singleton.getPolicyId(),
-                true,
-                policy.getShopName(),
-                policy.getShopGstin(),
-                policy.getShopAddress(),
-                policy.getCurrency(),
-                policy.getPoApprovalLimit(),
-                policy.getMaxDiscountPct(),
-                policy.getPriceSpikeAlertPct(),
-                policy.getMinAcceptableMarginPct(),
-                policy.getMaxVendorDefectPct(),
-                policy.getMinVendorOntimePct(),
-                policy.getUpdatedBy(),
-                updatedAt
-        );
+        singleton = new ShopPolicy(singleton.getPolicyId(), true, policy.getShopName(), policy.getShopGstin(),
+                policy.getShopAddress(), policy.getCurrency(), policy.getPoApprovalLimit(), policy.getMaxDiscountPct(),
+                policy.getPriceSpikeAlertPct(), policy.getMinAcceptableMarginPct(), policy.getMaxVendorDefectPct(),
+                policy.getMinVendorOntimePct(), policy.getUpdatedBy(), updatedAt);
         return copy(singleton);
     }
 
@@ -109,21 +84,9 @@ public class InMemoryShopPolicyDao implements ShopPolicyDao {
     }
 
     private static ShopPolicy copy(ShopPolicy p) {
-        return new ShopPolicy(
-                p.getPolicyId(),
-                p.isSingleton(),
-                p.getShopName(),
-                p.getShopGstin(),
-                p.getShopAddress(),
-                p.getCurrency(),
-                p.getPoApprovalLimit(),
-                p.getMaxDiscountPct(),
-                p.getPriceSpikeAlertPct(),
-                p.getMinAcceptableMarginPct(),
-                p.getMaxVendorDefectPct(),
-                p.getMinVendorOntimePct(),
-                p.getUpdatedBy(),
-                p.getUpdatedAt()
-        );
+        return new ShopPolicy(p.getPolicyId(), p.isSingleton(), p.getShopName(), p.getShopGstin(), p.getShopAddress(),
+                p.getCurrency(), p.getPoApprovalLimit(), p.getMaxDiscountPct(), p.getPriceSpikeAlertPct(),
+                p.getMinAcceptableMarginPct(), p.getMaxVendorDefectPct(), p.getMinVendorOntimePct(), p.getUpdatedBy(),
+                p.getUpdatedAt());
     }
 }

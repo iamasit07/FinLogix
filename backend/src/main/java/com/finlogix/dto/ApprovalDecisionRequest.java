@@ -3,7 +3,8 @@ package com.finlogix.dto;
 import com.finlogix.enums.ApprovalStatus;
 
 /**
- * Request DTO for approving or rejecting an {@code approval_requests} queue item.
+ * Request DTO for approving or rejecting an {@code approval_requests} queue
+ * item.
  */
 public class ApprovalDecisionRequest {
 

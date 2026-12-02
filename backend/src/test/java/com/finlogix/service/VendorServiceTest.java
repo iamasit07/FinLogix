@@ -1,5 +1,11 @@
 package com.finlogix.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Role;
 import com.finlogix.beans.User;
 import com.finlogix.dto.CreateVendorRequest;
@@ -18,19 +24,12 @@ import com.finlogix.stub.InMemoryUserDao;
 import com.finlogix.stub.InMemoryVendorDao;
 import com.finlogix.stub.NoOpTransactionManager;
 import com.finlogix.util.PasswordHashUtils;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class VendorServiceTest {
 
@@ -51,7 +50,8 @@ class VendorServiceTest {
         salesId = createUser(userDao, roleDao, "sales@vse.in", "9811045205", RoleCode.ROLE_SALES_OFFICER);
     }
 
-    private UUID createUser(InMemoryUserDao userDao, InMemoryRoleDao roleDao, String email, String phone, RoleCode code) {
+    private UUID createUser(InMemoryUserDao userDao, InMemoryRoleDao roleDao, String email, String phone,
+            RoleCode code) {
         Role role = roleDao.findByCode(code).orElseThrow();
         User u = new User();
         u.setFullName(code.getDisplayName());
@@ -68,27 +68,17 @@ class VendorServiceTest {
 
         @Test
         void createsUpdatesAndDeactivatesVendor() {
-            VendorResponse created = vendorService.createVendor(new CreateVendorRequest(
-                    "Meerut Willow Works",
-                    "09AABCM1234F1Z5",
-                    "Ramesh",
-                    "9811011101",
-                    "ORDERS@MEERUTWILLOW.IN",
-                    null
-            ), procurementId);
+            VendorResponse created = vendorService.createVendor(new CreateVendorRequest("Meerut Willow Works",
+                    "09AABCM1234F1Z5", "Ramesh", "9811011101", "ORDERS@MEERUTWILLOW.IN", null), procurementId);
 
             assertEquals("Net 15 Days", created.getPaymentTerms());
             assertEquals("orders@meerutwillow.in", created.getEmail());
             assertTrue(created.isActive());
 
-            VendorResponse updated = vendorService.updateVendor(created.getVendorId(), new UpdateVendorRequest(
-                    "Meerut Willow Works Pvt Ltd",
-                    "09AABCM1234F1Z5",
-                    "Ramesh Kumar",
-                    "9811011101",
-                    "orders@meerutwillow.in",
-                    "Net 30 Days"
-            ), procurementId);
+            VendorResponse updated = vendorService.updateVendor(created.getVendorId(),
+                    new UpdateVendorRequest("Meerut Willow Works Pvt Ltd", "09AABCM1234F1Z5", "Ramesh Kumar",
+                            "9811011101", "orders@meerutwillow.in", "Net 30 Days"),
+                    procurementId);
             assertEquals("Net 30 Days", updated.getPaymentTerms());
 
             VendorResponse deactivated = vendorService.deactivateVendor(created.getVendorId(), ownerId);
@@ -107,43 +97,47 @@ class VendorServiceTest {
 
         @Test
         void rejectsInvalidFormatsAndDuplicateGstinOrPhone() {
-            assertThrows(ValidationException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "Bad GSTIN", "INVALID", null, "9811011101", null, "Net 15 Days"
-            ), ownerId));
-            assertThrows(ValidationException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "Bad Phone", "09AABCM1234F1Z5", null, "1234567890", null, "Net 15 Days"
-            ), ownerId));
-            assertThrows(ValidationException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "Bad Email", "09AABCM1234F1Z5", null, "9811011101", "not-an-email", "Net 15 Days"
-            ), ownerId));
+            assertThrows(ValidationException.class,
+                    () -> vendorService.createVendor(
+                            new CreateVendorRequest("Bad GSTIN", "INVALID", null, "9811011101", null, "Net 15 Days"),
+                            ownerId));
+            assertThrows(ValidationException.class, () -> vendorService.createVendor(
+                    new CreateVendorRequest("Bad Phone", "09AABCM1234F1Z5", null, "1234567890", null, "Net 15 Days"),
+                    ownerId));
+            assertThrows(ValidationException.class,
+                    () -> vendorService.createVendor(new CreateVendorRequest("Bad Email", "09AABCM1234F1Z5", null,
+                            "9811011101", "not-an-email", "Net 15 Days"), ownerId));
 
-            vendorService.createVendor(new CreateVendorRequest(
-                    "V1", "09AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"
-            ), ownerId);
+            vendorService.createVendor(
+                    new CreateVendorRequest("V1", "09AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"), ownerId);
 
-            assertThrows(DuplicateResourceException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "V2", "09AABCM1234F1Z5", null, "9811011102", null, "Net 15 Days"
-            ), ownerId));
-            assertThrows(DuplicateResourceException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "V3", "27AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"
-            ), ownerId));
+            assertThrows(DuplicateResourceException.class,
+                    () -> vendorService.createVendor(
+                            new CreateVendorRequest("V2", "09AABCM1234F1Z5", null, "9811011102", null, "Net 15 Days"),
+                            ownerId));
+            assertThrows(DuplicateResourceException.class,
+                    () -> vendorService.createVendor(
+                            new CreateVendorRequest("V3", "27AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"),
+                            ownerId));
         }
 
         @Test
         void rejectsUnauthorizedRbacAndInvalidDeactivation() {
-            VendorResponse v = vendorService.createVendor(new CreateVendorRequest(
-                    "V1", "09AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"
-            ), ownerId);
+            VendorResponse v = vendorService.createVendor(
+                    new CreateVendorRequest("V1", "09AABCM1234F1Z5", null, "9811011101", null, "Net 15 Days"), ownerId);
 
-            assertThrows(BusinessRuleException.class, () -> vendorService.createVendor(new CreateVendorRequest(
-                    "V2", "27AABCM1234F1Z5", null, "9811011102", null, "Net 15 Days"
-            ), salesId));
+            assertThrows(BusinessRuleException.class,
+                    () -> vendorService.createVendor(
+                            new CreateVendorRequest("V2", "27AABCM1234F1Z5", null, "9811011102", null, "Net 15 Days"),
+                            salesId));
 
             // Procurement Clerk cannot deactivate vendor (L1 only)
-            assertThrows(BusinessRuleException.class, () -> vendorService.deactivateVendor(v.getVendorId(), procurementId));
+            assertThrows(BusinessRuleException.class,
+                    () -> vendorService.deactivateVendor(v.getVendorId(), procurementId));
 
             vendorService.deactivateVendor(v.getVendorId(), ownerId);
-            assertThrows(InvalidStateTransitionException.class, () -> vendorService.deactivateVendor(v.getVendorId(), ownerId));
+            assertThrows(InvalidStateTransitionException.class,
+                    () -> vendorService.deactivateVendor(v.getVendorId(), ownerId));
             assertThrows(ResourceNotFoundException.class, () -> vendorService.getVendorById(UUID.randomUUID()));
         }
     }
@@ -154,9 +148,9 @@ class VendorServiceTest {
 
         @Test
         void acceptsNullEmailAndBlankOptionalContactPersonNormalizedToNull() {
-            VendorResponse created = vendorService.createVendor(new CreateVendorRequest(
-                    "Minimal Vendor", "09AABCM9999F1Z5", "   ", "9811011999", null, "Advance"
-            ), ownerId);
+            VendorResponse created = vendorService.createVendor(
+                    new CreateVendorRequest("Minimal Vendor", "09AABCM9999F1Z5", "   ", "9811011999", null, "Advance"),
+                    ownerId);
             assertNull(created.getContactPerson());
             assertNull(created.getEmail());
             assertEquals(created.getVendorId(), vendorService.getVendorByGstin("09AABCM9999F1Z5").getVendorId());

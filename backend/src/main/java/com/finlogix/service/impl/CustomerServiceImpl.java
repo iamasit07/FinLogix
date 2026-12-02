@@ -18,7 +18,6 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.service.CustomerService;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -34,9 +33,7 @@ public class CustomerServiceImpl implements CustomerService {
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public CustomerServiceImpl(CustomerDao customerDao,
-                               UserDao userDao,
-                               TransactionManager transactionManager) {
+    public CustomerServiceImpl(CustomerDao customerDao, UserDao userDao, TransactionManager transactionManager) {
         this.customerDao = Objects.requireNonNull(customerDao, "customerDao must not be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao must not be null");
         this.transactionManager = Objects.requireNonNull(transactionManager, "transactionManager must not be null");
@@ -52,9 +49,7 @@ public class CustomerServiceImpl implements CustomerService {
         String phone = request.getPhone() == null
                 ? null
                 : ValidationUtils.requireValidIndianPhone(request.getPhone(), "phone");
-        String city = request.getCity() == null
-                ? "Local"
-                : ValidationUtils.requireNonBlank(request.getCity(), "city");
+        String city = request.getCity() == null ? "Local" : ValidationUtils.requireNonBlank(request.getCity(), "city");
 
         String normalizedGstin;
         BigDecimal normalizedCreditLimit;
@@ -64,18 +59,16 @@ public class CustomerServiceImpl implements CustomerService {
         } else {
             normalizedGstin = ValidationUtils.requireValidGstin(request.getGstin(), "gstin");
             BigDecimal rawCredit = request.getCreditLimit() == null ? MoneyUtils.ZERO : request.getCreditLimit();
-            normalizedCreditLimit = MoneyUtils.scale(
-                    ValidationUtils.requireNonNegative(rawCredit, "creditLimit"));
+            normalizedCreditLimit = MoneyUtils.scale(ValidationUtils.requireNonNegative(rawCredit, "creditLimit"));
         }
 
         return transactionManager.executeInTransaction(() -> {
             if (customerType == CustomerType.B2B && normalizedCreditLimit.compareTo(BigDecimal.ZERO) > 0) {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT);
             } else {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId,
-                        RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
             }
 
             if (normalizedGstin != null && customerDao.findByGstin(normalizedGstin).isPresent()) {
@@ -110,9 +103,7 @@ public class CustomerServiceImpl implements CustomerService {
         String phone = request.getPhone() == null
                 ? null
                 : ValidationUtils.requireValidIndianPhone(request.getPhone(), "phone");
-        String city = request.getCity() == null
-                ? "Local"
-                : ValidationUtils.requireNonBlank(request.getCity(), "city");
+        String city = request.getCity() == null ? "Local" : ValidationUtils.requireNonBlank(request.getCity(), "city");
         CustomerStatus nextStatus = ValidationUtils.requireNonNull(request.getStatus(), "status");
 
         String normalizedGstin;
@@ -123,8 +114,7 @@ public class CustomerServiceImpl implements CustomerService {
         } else {
             normalizedGstin = ValidationUtils.requireValidGstin(request.getGstin(), "gstin");
             BigDecimal rawCredit = request.getCreditLimit() == null ? MoneyUtils.ZERO : request.getCreditLimit();
-            normalizedCreditLimit = MoneyUtils.scale(
-                    ValidationUtils.requireNonNegative(rawCredit, "creditLimit"));
+            normalizedCreditLimit = MoneyUtils.scale(ValidationUtils.requireNonNegative(rawCredit, "creditLimit"));
         }
 
         return transactionManager.executeInTransaction(() -> {
@@ -134,14 +124,14 @@ public class CustomerServiceImpl implements CustomerService {
             validateStatusTransition(existing.getStatus(), nextStatus);
 
             boolean creditLimitChanged = existing.getCreditLimit().compareTo(normalizedCreditLimit) != 0;
-            boolean deactivating = nextStatus == CustomerStatus.INACTIVE && existing.getStatus() != CustomerStatus.INACTIVE;
+            boolean deactivating = nextStatus == CustomerStatus.INACTIVE
+                    && existing.getStatus() != CustomerStatus.INACTIVE;
             if (creditLimitChanged || deactivating) {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT);
             } else {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId,
-                        RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
             }
 
             if (normalizedGstin != null) {
@@ -171,17 +161,16 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public CustomerResponse updateCreditLimit(UUID customerId,
-                                              UpdateCustomerCreditLimitRequest request,
-                                              UUID actingUserId) {
+    public CustomerResponse updateCreditLimit(UUID customerId, UpdateCustomerCreditLimitRequest request,
+            UUID actingUserId) {
         ValidationUtils.requireNonNull(customerId, "customerId");
         ValidationUtils.requireNonNull(request, "updateCustomerCreditLimitRequest");
-        BigDecimal nextCreditLimit = MoneyUtils.scale(
-                ValidationUtils.requireNonNegative(request.getCreditLimit(), "creditLimit"));
+        BigDecimal nextCreditLimit = MoneyUtils
+                .scale(ValidationUtils.requireNonNegative(request.getCreditLimit(), "creditLimit"));
 
         return transactionManager.executeInTransaction(() -> {
-            AuthorizationSupport.requireActiveActorWithAnyRole(
-                    userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+            AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                    RoleCode.ROLE_ACCOUNTANT);
 
             Customer existing = customerDao.findById(customerId)
                     .orElseThrow(() -> new ResourceNotFoundException("Customer not found: " + customerId));
@@ -205,12 +194,11 @@ public class CustomerServiceImpl implements CustomerService {
             validateStatusTransition(existing.getStatus(), newStatus);
 
             if (newStatus == CustomerStatus.INACTIVE) {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT);
             } else {
-                AuthorizationSupport.requireActiveActorWithAnyRole(
-                        userDao, actingUserId,
-                        RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
+                AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                        RoleCode.ROLE_ACCOUNTANT, RoleCode.ROLE_SALES_OFFICER);
             }
 
             existing.setStatus(newStatus);
@@ -221,16 +209,13 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public CustomerResponse getCustomerById(UUID customerId) {
         ValidationUtils.requireNonNull(customerId, "customerId");
-        return customerDao.findById(customerId)
-                .map(CustomerResponse::from)
+        return customerDao.findById(customerId).map(CustomerResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Customer not found: " + customerId));
     }
 
     @Override
     public List<CustomerResponse> getCustomers(boolean activeOnly, CustomerType customerType) {
-        return customerDao.findAll(activeOnly, customerType).stream()
-                .map(CustomerResponse::from)
-                .toList();
+        return customerDao.findAll(activeOnly, customerType).stream().map(CustomerResponse::from).toList();
     }
 
     private static void validateStatusTransition(CustomerStatus currentStatus, CustomerStatus nextStatus) {

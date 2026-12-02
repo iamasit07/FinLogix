@@ -15,12 +15,8 @@ public class UpdateVendorRequest {
     public UpdateVendorRequest() {
     }
 
-    public UpdateVendorRequest(String legalName,
-                               String gstin,
-                               String contactPerson,
-                               String phone,
-                               String email,
-                               String paymentTerms) {
+    public UpdateVendorRequest(String legalName, String gstin, String contactPerson, String phone, String email,
+            String paymentTerms) {
         this.legalName = legalName;
         this.gstin = gstin;
         this.contactPerson = contactPerson;

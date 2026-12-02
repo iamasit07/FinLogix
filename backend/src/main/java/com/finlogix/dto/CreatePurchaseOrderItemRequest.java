@@ -16,10 +16,8 @@ public class CreatePurchaseOrderItemRequest {
     public CreatePurchaseOrderItemRequest() {
     }
 
-    public CreatePurchaseOrderItemRequest(UUID productId,
-                                          int orderedQty,
-                                          BigDecimal unitPrice,
-                                          BigDecimal baselinePrice) {
+    public CreatePurchaseOrderItemRequest(UUID productId, int orderedQty, BigDecimal unitPrice,
+            BigDecimal baselinePrice) {
         this.productId = productId;
         this.orderedQty = orderedQty;
         this.unitPrice = unitPrice;

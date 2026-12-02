@@ -4,7 +4,8 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Output metrics from simulating supply-chain cost inflation and defect erosion.
+ * Output metrics from simulating supply-chain cost inflation and defect
+ * erosion.
  */
 public class SupplyChainShockResponse {
 
@@ -17,14 +18,9 @@ public class SupplyChainShockResponse {
     private final BigDecimal erodedMarginPct;
     private final BigDecimal recommendedSellingPrice;
 
-    public SupplyChainShockResponse(UUID productId,
-                                    String skuCode,
-                                    BigDecimal currentLandedCost,
-                                    BigDecimal currentSellingPrice,
-                                    BigDecimal inflatedCost,
-                                    BigDecimal effectiveUnitCost,
-                                    BigDecimal erodedMarginPct,
-                                    BigDecimal recommendedSellingPrice) {
+    public SupplyChainShockResponse(UUID productId, String skuCode, BigDecimal currentLandedCost,
+            BigDecimal currentSellingPrice, BigDecimal inflatedCost, BigDecimal effectiveUnitCost,
+            BigDecimal erodedMarginPct, BigDecimal recommendedSellingPrice) {
         this.productId = productId;
         this.skuCode = skuCode;
         this.currentLandedCost = currentLandedCost;

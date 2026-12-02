@@ -1,11 +1,10 @@
 package com.finlogix.util;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class CsvUtilsTest {
 
@@ -23,13 +22,7 @@ class CsvUtilsTest {
     @Test
     @DisplayName("Formats complete multi-column RFC-4180 rows")
     void formatsCompleteRows() {
-        String row = CsvUtils.formatRow(List.of(
-                "SKU-100",
-                "Bat, \"Pro\" Series\n2026",
-                "Cricket",
-                "12",
-                "1000.00"
-        ));
+        String row = CsvUtils.formatRow(List.of("SKU-100", "Bat, \"Pro\" Series\n2026", "Cricket", "12", "1000.00"));
         assertEquals("SKU-100,\"Bat, \"\"Pro\"\" Series\n2026\",Cricket,12,1000.00", row);
     }
 }

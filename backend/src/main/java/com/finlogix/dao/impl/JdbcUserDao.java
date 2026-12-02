@@ -8,7 +8,6 @@ import com.finlogix.dao.UserDao;
 import com.finlogix.enums.RoleCode;
 import com.finlogix.enums.UserStatus;
 import com.finlogix.exceptions.ResourceNotFoundException;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,7 +20,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link UserDao} managing {@code users} and {@code user_roles}.
+ * Plain JDBC implementation of {@link UserDao} managing {@code users} and
+ * {@code user_roles}.
  */
 public class JdbcUserDao extends BaseDao implements UserDao {
 
@@ -181,16 +181,14 @@ public class JdbcUserDao extends BaseDao implements UserDao {
             List<User> users = new ArrayList<>();
             Map<UUID, List<Role>> rolesByUser = new HashMap<>();
 
-            try (PreparedStatement ps = conn.prepareStatement(rolesSql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(rolesSql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     UUID userId = getUuid(rs, "user_id");
                     rolesByUser.computeIfAbsent(userId, ignored -> new ArrayList<>()).add(mapRoleRow(rs));
                 }
             }
 
-            try (PreparedStatement ps = conn.prepareStatement(usersSql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(usersSql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     User user = mapUserRow(rs);
                     user.setRoles(rolesByUser.getOrDefault(user.getUserId(), List.of()));
@@ -279,25 +277,13 @@ public class JdbcUserDao extends BaseDao implements UserDao {
     }
 
     private User mapUserRow(ResultSet rs) throws SQLException {
-        return new User(
-                getUuid(rs, "user_id"),
-                rs.getString("full_name"),
-                rs.getString("email"),
-                rs.getString("phone"),
-                rs.getString("password_hash"),
-                getEnum(rs, "status", UserStatus.class),
-                getUuid(rs, "created_by"),
-                getOffsetDateTime(rs, "created_at"),
-                List.of()
-        );
+        return new User(getUuid(rs, "user_id"), rs.getString("full_name"), rs.getString("email"), rs.getString("phone"),
+                rs.getString("password_hash"), getEnum(rs, "status", UserStatus.class), getUuid(rs, "created_by"),
+                getOffsetDateTime(rs, "created_at"), List.of());
     }
 
     private Role mapRoleRow(ResultSet rs) throws SQLException {
-        return new Role(
-                getUuid(rs, "role_id"),
-                getEnum(rs, "role_code", RoleCode.class),
-                rs.getString("display_name"),
-                rs.getInt("authority_level")
-        );
+        return new Role(getUuid(rs, "role_id"), getEnum(rs, "role_code", RoleCode.class), rs.getString("display_name"),
+                rs.getInt("authority_level"));
     }
 }

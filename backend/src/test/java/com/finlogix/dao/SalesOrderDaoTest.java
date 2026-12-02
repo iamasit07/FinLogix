@@ -1,5 +1,10 @@
 package com.finlogix.dao;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.finlogix.beans.Customer;
 import com.finlogix.beans.Product;
 import com.finlogix.beans.Role;
@@ -23,27 +28,20 @@ import com.finlogix.exceptions.ResourceNotFoundException;
 import com.finlogix.exceptions.ValidationException;
 import com.finlogix.support.TestDbSupport;
 import com.finlogix.util.PasswordHashUtils;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 class SalesOrderDaoTest extends TestDbSupport {
 
     private User seedUser(String email, RoleCode code) {
         RoleDao roleDao = new JdbcRoleDao(transactionManager());
         UserDao userDao = new JdbcUserDao(transactionManager());
-        Role role = roleDao.findByCode(code)
-                .orElseGet(() -> roleDao.save(new Role(null, code, code.getDisplayName(),
-                        code == RoleCode.ROLE_SHOP_OWNER ? 1 : 3)));
+        Role role = roleDao.findByCode(code).orElseGet(() -> roleDao
+                .save(new Role(null, code, code.getDisplayName(), code == RoleCode.ROLE_SHOP_OWNER ? 1 : 3)));
         User u = new User();
         u.setFullName(code.getDisplayName());
         u.setEmail(email);
@@ -83,7 +81,8 @@ class SalesOrderDaoTest extends TestDbSupport {
         return productDao.create(p);
     }
 
-    private SalesOrder buildOrder(String orderNumber, UUID customerId, UUID createdBy, UUID productId, SalesOrderStatus status) {
+    private SalesOrder buildOrder(String orderNumber, UUID customerId, UUID createdBy, UUID productId,
+            SalesOrderStatus status) {
         SalesOrderItem item = new SalesOrderItem();
         item.setProductId(productId);
         item.setQuantity(4);
@@ -117,12 +116,12 @@ class SalesOrderDaoTest extends TestDbSupport {
             Product product = seedProduct("SO-SKU-" + UUID.randomUUID().toString().substring(0, 8));
 
             String orderNum = "SO-2026-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-            SalesOrder openOrder = soDao.create(buildOrder(
-                    orderNum, customer.getCustomerId(), salesOfficer.getUserId(), product.getProductId(),
-                    SalesOrderStatus.AUTO_APPROVED));
+            SalesOrder openOrder = soDao.create(buildOrder(orderNum, customer.getCustomerId(), salesOfficer.getUserId(),
+                    product.getProductId(), SalesOrderStatus.AUTO_APPROVED));
 
             assertNotNull(openOrder.getOrderId());
-            // net_payable = 10000 - 500 + 250 = 9750.00 (computed by PostgreSQL GENERATED column)
+            // net_payable = 10000 - 500 + 250 = 9750.00 (computed by PostgreSQL GENERATED
+            // column)
             assertEquals(new BigDecimal("9750.00"), openOrder.getNetPayable());
             assertEquals(1, openOrder.getItems().size());
             assertEquals(new BigDecimal("10000.00"), openOrder.getItems().get(0).getLineTotal());
@@ -131,13 +130,16 @@ class SalesOrderDaoTest extends TestDbSupport {
             assertEquals(new BigDecimal("9750.00"), soDao.calculateOpenCustomerExposure(customer.getCustomerId()));
 
             // Completed, Rejected, Cancelled orders do NOT count toward open exposure
-            soDao.create(buildOrder("SO-2026-COMP-" + UUID.randomUUID().toString().substring(0, 4),
-                    customer.getCustomerId(), salesOfficer.getUserId(), product.getProductId(), SalesOrderStatus.COMPLETED));
-            soDao.create(buildOrder("SO-2026-REJ-" + UUID.randomUUID().toString().substring(0, 4),
-                    customer.getCustomerId(), salesOfficer.getUserId(), product.getProductId(), SalesOrderStatus.REJECTED));
+            soDao.create(
+                    buildOrder("SO-2026-COMP-" + UUID.randomUUID().toString().substring(0, 4), customer.getCustomerId(),
+                            salesOfficer.getUserId(), product.getProductId(), SalesOrderStatus.COMPLETED));
+            soDao.create(
+                    buildOrder("SO-2026-REJ-" + UUID.randomUUID().toString().substring(0, 4), customer.getCustomerId(),
+                            salesOfficer.getUserId(), product.getProductId(), SalesOrderStatus.REJECTED));
             assertEquals(new BigDecimal("9750.00"), soDao.calculateOpenCustomerExposure(customer.getCustomerId()));
 
-            SalesOrder approved = soDao.updateStatus(openOrder.getOrderId(), SalesOrderStatus.APPROVED, owner.getUserId());
+            SalesOrder approved = soDao.updateStatus(openOrder.getOrderId(), SalesOrderStatus.APPROVED,
+                    owner.getUserId());
             assertEquals(SalesOrderStatus.APPROVED, approved.getStatus());
             assertEquals(owner.getUserId(), approved.getApprovedBy());
             assertTrue(soDao.findAll(SalesOrderStatus.APPROVED).stream()
@@ -160,9 +162,8 @@ class SalesOrderDaoTest extends TestDbSupport {
             soDao.create(buildOrder(num, customer.getCustomerId(), sales.getUserId(), product.getProductId(),
                     SalesOrderStatus.AUTO_APPROVED));
 
-            assertThrows(DuplicateResourceException.class, () -> soDao.create(buildOrder(
-                    num, customer.getCustomerId(), sales.getUserId(), product.getProductId(),
-                    SalesOrderStatus.AUTO_APPROVED)));
+            assertThrows(DuplicateResourceException.class, () -> soDao.create(buildOrder(num, customer.getCustomerId(),
+                    sales.getUserId(), product.getProductId(), SalesOrderStatus.AUTO_APPROVED)));
         }
 
         @Test
@@ -172,12 +173,11 @@ class SalesOrderDaoTest extends TestDbSupport {
             Customer customer = seedCustomer("09AABCS3333K1Z5");
             Product product = seedProduct("SO-SELF-" + UUID.randomUUID().toString().substring(0, 8));
 
-            SalesOrder created = soDao.create(buildOrder(
-                    "SO-2026-SELF0001", customer.getCustomerId(), owner.getUserId(), product.getProductId(),
-                    SalesOrderStatus.PENDING_APPROVAL));
+            SalesOrder created = soDao.create(buildOrder("SO-2026-SELF0001", customer.getCustomerId(),
+                    owner.getUserId(), product.getProductId(), SalesOrderStatus.PENDING_APPROVAL));
 
-            assertThrows(BusinessRuleException.class, () -> soDao.updateStatus(
-                    created.getOrderId(), SalesOrderStatus.APPROVED, owner.getUserId()));
+            assertThrows(BusinessRuleException.class,
+                    () -> soDao.updateStatus(created.getOrderId(), SalesOrderStatus.APPROVED, owner.getUserId()));
         }
 
         @Test
@@ -186,16 +186,15 @@ class SalesOrderDaoTest extends TestDbSupport {
             User sales = seedUser("so-fk-" + UUID.randomUUID() + "@vse.in", RoleCode.ROLE_SALES_OFFICER);
             Product product = seedProduct("SO-FK-" + UUID.randomUUID().toString().substring(0, 8));
 
-            assertThrows(ValidationException.class, () -> soDao.create(buildOrder(
-                    "SO-2026-FK000001", UUID.randomUUID(), sales.getUserId(), product.getProductId(),
-                    SalesOrderStatus.AUTO_APPROVED)));
+            assertThrows(ValidationException.class, () -> soDao.create(buildOrder("SO-2026-FK000001", UUID.randomUUID(),
+                    sales.getUserId(), product.getProductId(), SalesOrderStatus.AUTO_APPROVED)));
         }
 
         @Test
         void rejectsMissingOrderStatusUpdate() {
             SalesOrderDao soDao = new JdbcSalesOrderDao(transactionManager());
-            assertThrows(ResourceNotFoundException.class, () -> soDao.updateStatus(
-                    UUID.randomUUID(), SalesOrderStatus.COMPLETED, null));
+            assertThrows(ResourceNotFoundException.class,
+                    () -> soDao.updateStatus(UUID.randomUUID(), SalesOrderStatus.COMPLETED, null));
         }
     }
 

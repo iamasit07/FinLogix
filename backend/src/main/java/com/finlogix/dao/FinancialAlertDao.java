@@ -3,7 +3,6 @@ package com.finlogix.dao;
 import com.finlogix.beans.FinancialAlert;
 import com.finlogix.enums.AlertStatus;
 import com.finlogix.enums.AlertType;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;

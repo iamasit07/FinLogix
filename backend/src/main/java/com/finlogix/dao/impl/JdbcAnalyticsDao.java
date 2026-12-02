@@ -18,7 +18,6 @@ import com.finlogix.enums.PurchaseOrderStatus;
 import com.finlogix.enums.ReliabilityStatus;
 import com.finlogix.enums.SalesOrderStatus;
 import com.finlogix.util.MoneyUtils;
-
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -30,7 +29,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Plain JDBC implementation of {@link AnalyticsDao} querying PostgreSQL cross-table aggregations.
+ * Plain JDBC implementation of {@link AnalyticsDao} querying PostgreSQL
+ * cross-table aggregations.
  */
 public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
 
@@ -53,22 +53,15 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                 """;
         return withConnection(conn -> {
             List<CategoryValuationDto> rows = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     BigDecimal landed = MoneyUtils.orZero(getBigDecimal(rs, "landed_value"));
                     BigDecimal catalog = MoneyUtils.orZero(getBigDecimal(rs, "catalog_value"));
-                    BigDecimal embeddedProfit = MoneyUtils.max(MoneyUtils.ZERO, MoneyUtils.scale(catalog.subtract(landed)));
+                    BigDecimal embeddedProfit = MoneyUtils.max(MoneyUtils.ZERO,
+                            MoneyUtils.scale(catalog.subtract(landed)));
                     BigDecimal marginPct = computeMarginPct(catalog, landed);
-                    rows.add(new CategoryValuationDto(
-                            rs.getString("sport_category"),
-                            rs.getLong("product_count"),
-                            rs.getLong("total_units"),
-                            landed,
-                            catalog,
-                            embeddedProfit,
-                            marginPct
-                    ));
+                    rows.add(new CategoryValuationDto(rs.getString("sport_category"), rs.getLong("product_count"),
+                            rs.getLong("total_units"), landed, catalog, embeddedProfit, marginPct));
                 }
             }
             return rows;
@@ -93,8 +86,7 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                 """;
         return withConnection(conn -> {
             List<SkuUnitEconomicsDto> rows = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     int availableQty = rs.getInt("available_qty");
                     int reorderPoint = rs.getInt("reorder_point");
@@ -102,21 +94,11 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                     BigDecimal landedCost = MoneyUtils.orZero(getBigDecimal(rs, "landed_cost"));
                     BigDecimal sellingPrice = MoneyUtils.orZero(getBigDecimal(rs, "selling_price"));
                     BigDecimal qty = BigDecimal.valueOf(availableQty);
-                    rows.add(new SkuUnitEconomicsDto(
-                            getUuid(rs, "product_id"),
-                            rs.getString("sku_code"),
-                            rs.getString("product_name"),
-                            rs.getString("sport_category"),
-                            availableQty,
-                            reorderPoint,
-                            landedCost,
-                            sellingPrice,
-                            computeMarginPct(sellingPrice, landedCost),
-                            MoneyUtils.multiply(qty, landedCost),
-                            MoneyUtils.multiply(qty, sellingPrice),
-                            active && availableQty < reorderPoint,
-                            active
-                    ));
+                    rows.add(new SkuUnitEconomicsDto(getUuid(rs, "product_id"), rs.getString("sku_code"),
+                            rs.getString("product_name"), rs.getString("sport_category"), availableQty, reorderPoint,
+                            landedCost, sellingPrice, computeMarginPct(sellingPrice, landedCost),
+                            MoneyUtils.multiply(qty, landedCost), MoneyUtils.multiply(qty, sellingPrice),
+                            active && availableQty < reorderPoint, active));
                 }
             }
             return rows;
@@ -131,8 +113,7 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                 WHERE status NOT IN ('CANCELLED', 'REJECTED')
                 """;
         return withConnection(conn -> {
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? MoneyUtils.orZero(getBigDecimal(rs, "discount_leakage")) : MoneyUtils.ZERO;
             }
         });
@@ -168,24 +149,16 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
         return withConnection(conn -> {
             List<VendorSpendDto> rawRows = new ArrayList<>();
             BigDecimal totalSpend = MoneyUtils.ZERO;
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     BigDecimal committedSpend = MoneyUtils.orZero(getBigDecimal(rs, "committed_spend"));
                     totalSpend = totalSpend.add(committedSpend);
-                    rawRows.add(new VendorSpendDto(
-                            getUuid(rs, "vendor_id"),
-                            rs.getString("legal_name"),
-                            rs.getBoolean("is_active"),
-                            rs.getLong("po_count"),
-                            committedSpend,
-                            MoneyUtils.ZERO,
-                            rs.getLong("delivered_orders"),
-                            MoneyUtils.orZero(getBigDecimal(rs, "on_time_rate_pct")),
+                    rawRows.add(new VendorSpendDto(getUuid(rs, "vendor_id"), rs.getString("legal_name"),
+                            rs.getBoolean("is_active"), rs.getLong("po_count"), committedSpend, MoneyUtils.ZERO,
+                            rs.getLong("delivered_orders"), MoneyUtils.orZero(getBigDecimal(rs, "on_time_rate_pct")),
                             MoneyUtils.orZero(getBigDecimal(rs, "defect_rate_pct")),
                             MoneyUtils.orZero(getBigDecimal(rs, "total_damage_loss_inr")),
-                            getEnum(rs, "reliability_status", ReliabilityStatus.class)
-                    ));
+                            getEnum(rs, "reliability_status", ReliabilityStatus.class)));
                 }
             }
             if (MoneyUtils.isZero(totalSpend)) {
@@ -193,21 +166,12 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
             }
             List<VendorSpendDto> withShares = new ArrayList<>(rawRows.size());
             for (VendorSpendDto row : rawRows) {
-                BigDecimal sharePct = MoneyUtils.divide(
-                        row.getCommittedSpend().multiply(MoneyUtils.ONE_HUNDRED), totalSpend);
-                withShares.add(new VendorSpendDto(
-                        row.getVendorId(),
-                        row.getLegalName(),
-                        row.isActive(),
-                        row.getPoCount(),
-                        row.getCommittedSpend(),
-                        sharePct,
-                        row.getDeliveredOrders(),
-                        row.getOnTimeRatePct(),
-                        row.getDefectRatePct(),
-                        row.getTotalDamageLossInr(),
-                        row.getReliabilityStatus()
-                ));
+                BigDecimal sharePct = MoneyUtils.divide(row.getCommittedSpend().multiply(MoneyUtils.ONE_HUNDRED),
+                        totalSpend);
+                withShares
+                        .add(new VendorSpendDto(row.getVendorId(), row.getLegalName(), row.isActive(), row.getPoCount(),
+                                row.getCommittedSpend(), sharePct, row.getDeliveredOrders(), row.getOnTimeRatePct(),
+                                row.getDefectRatePct(), row.getTotalDamageLossInr(), row.getReliabilityStatus()));
             }
             return withShares;
         });
@@ -249,8 +213,7 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                 """;
         return withConnection(conn -> {
             List<CustomerCreditAuditDto> rows = new ArrayList<>();
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     BigDecimal creditLimit = MoneyUtils.orZero(getBigDecimal(rs, "credit_limit"));
                     BigDecimal openExposure = MoneyUtils.orZero(getBigDecimal(rs, "open_exposure"));
@@ -258,18 +221,11 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                     BigDecimal utilizationPct = MoneyUtils.isPositive(creditLimit)
                             ? MoneyUtils.divide(openExposure.multiply(MoneyUtils.ONE_HUNDRED), creditLimit)
                             : MoneyUtils.ZERO;
-                    rows.add(new CustomerCreditAuditDto(
-                            getUuid(rs, "customer_id"),
-                            rs.getString("company_name"),
+                    rows.add(new CustomerCreditAuditDto(getUuid(rs, "customer_id"), rs.getString("company_name"),
                             getEnum(rs, "customer_type", CustomerType.class),
-                            getEnum(rs, "status", CustomerStatus.class),
-                            creditLimit,
-                            openExposure,
-                            remainingHeadroom,
-                            utilizationPct,
-                            MoneyUtils.orZero(getBigDecimal(rs, "cumulative_discount_granted")),
-                            rs.getLong("open_order_count")
-                    ));
+                            getEnum(rs, "status", CustomerStatus.class), creditLimit, openExposure, remainingHeadroom,
+                            utilizationPct, MoneyUtils.orZero(getBigDecimal(rs, "cumulative_discount_granted")),
+                            rs.getLong("open_order_count")));
                 }
             }
             return rows;
@@ -283,7 +239,8 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
 
     @Override
     public long countLowStockProducts() {
-        return queryCount("SELECT COUNT(*) AS cnt FROM products WHERE is_active = TRUE AND available_qty < reorder_point");
+        return queryCount(
+                "SELECT COUNT(*) AS cnt FROM products WHERE is_active = TRUE AND available_qty < reorder_point");
     }
 
     @Override
@@ -325,27 +282,11 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
                     List<GoodsReceiptTraceEntry> grnHistory = loadGrnTrace(conn, productId);
                     List<SalesTraceEntry> salesHistory = loadSalesTrace(conn, productId);
 
-                    return Optional.of(new SkuTraceabilityDto(
-                            getUuid(rs, "product_id"),
-                            rs.getString("sku_code"),
-                            rs.getString("product_name"),
-                            rs.getString("brand"),
-                            rs.getString("sport_category"),
-                            rs.getString("size_spec"),
-                            rs.getString("unit_of_measure"),
-                            availableQty,
-                            safetyBuffer,
-                            reorderPoint,
-                            landedCost,
-                            sellingPrice,
-                            unitMarginPct,
-                            lockedCapital,
-                            active && availableQty < reorderPoint,
-                            active,
-                            poHistory,
-                            grnHistory,
-                            salesHistory
-                    ));
+                    return Optional.of(new SkuTraceabilityDto(getUuid(rs, "product_id"), rs.getString("sku_code"),
+                            rs.getString("product_name"), rs.getString("brand"), rs.getString("sport_category"),
+                            rs.getString("size_spec"), rs.getString("unit_of_measure"), availableQty, safetyBuffer,
+                            reorderPoint, landedCost, sellingPrice, unitMarginPct, lockedCapital,
+                            active && availableQty < reorderPoint, active, poHistory, grnHistory, salesHistory));
                 }
             }
         });
@@ -375,18 +316,11 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
             setUuid(ps, 1, productId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    rows.add(new PurchaseTraceEntry(
-                            getUuid(rs, "po_id"),
-                            rs.getString("po_number"),
-                            getEnum(rs, "status", PurchaseOrderStatus.class),
-                            getUuid(rs, "vendor_id"),
-                            rs.getString("vendor_name"),
-                            rs.getInt("ordered_qty"),
-                            MoneyUtils.orZero(getBigDecimal(rs, "unit_price")),
-                            getBigDecimal(rs, "baseline_price"),
-                            MoneyUtils.orZero(getBigDecimal(rs, "line_total")),
-                            getOffsetDateTime(rs, "created_at")
-                    ));
+                    rows.add(new PurchaseTraceEntry(getUuid(rs, "po_id"), rs.getString("po_number"),
+                            getEnum(rs, "status", PurchaseOrderStatus.class), getUuid(rs, "vendor_id"),
+                            rs.getString("vendor_name"), rs.getInt("ordered_qty"),
+                            MoneyUtils.orZero(getBigDecimal(rs, "unit_price")), getBigDecimal(rs, "baseline_price"),
+                            MoneyUtils.orZero(getBigDecimal(rs, "line_total")), getOffsetDateTime(rs, "created_at")));
                 }
             }
         }
@@ -421,20 +355,11 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
             setUuid(ps, 1, productId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    rows.add(new GoodsReceiptTraceEntry(
-                            getUuid(rs, "receipt_id"),
-                            rs.getString("receipt_ref_number"),
-                            getUuid(rs, "po_id"),
-                            rs.getString("po_number"),
-                            rs.getString("vendor_name"),
-                            getLocalDate(rs, "actual_received_date"),
-                            rs.getInt("delay_days"),
-                            rs.getInt("received_qty"),
-                            rs.getInt("damaged_qty"),
-                            rs.getInt("usable_qty"),
-                            getEnum(rs, "issue_tag", GoodsReceiptIssueTag.class),
-                            getOffsetDateTime(rs, "created_at")
-                    ));
+                    rows.add(new GoodsReceiptTraceEntry(getUuid(rs, "receipt_id"), rs.getString("receipt_ref_number"),
+                            getUuid(rs, "po_id"), rs.getString("po_number"), rs.getString("vendor_name"),
+                            getLocalDate(rs, "actual_received_date"), rs.getInt("delay_days"),
+                            rs.getInt("received_qty"), rs.getInt("damaged_qty"), rs.getInt("usable_qty"),
+                            getEnum(rs, "issue_tag", GoodsReceiptIssueTag.class), getOffsetDateTime(rs, "created_at")));
                 }
             }
         }
@@ -465,18 +390,12 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
             setUuid(ps, 1, productId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    rows.add(new SalesTraceEntry(
-                            getUuid(rs, "order_id"),
-                            rs.getString("order_number"),
-                            getEnum(rs, "status", SalesOrderStatus.class),
-                            getUuid(rs, "customer_id"),
-                            rs.getString("customer_name"),
-                            rs.getInt("quantity"),
+                    rows.add(new SalesTraceEntry(getUuid(rs, "order_id"), rs.getString("order_number"),
+                            getEnum(rs, "status", SalesOrderStatus.class), getUuid(rs, "customer_id"),
+                            rs.getString("customer_name"), rs.getInt("quantity"),
                             MoneyUtils.orZero(getBigDecimal(rs, "unit_selling_price")),
                             MoneyUtils.orZero(getBigDecimal(rs, "unit_cost_snapshot")),
-                            MoneyUtils.orZero(getBigDecimal(rs, "line_total")),
-                            getOffsetDateTime(rs, "created_at")
-                    ));
+                            MoneyUtils.orZero(getBigDecimal(rs, "line_total")), getOffsetDateTime(rs, "created_at")));
                 }
             }
         }
@@ -485,8 +404,7 @@ public class JdbcAnalyticsDao extends BaseDao implements AnalyticsDao {
 
     private long queryCount(String sql) {
         return withConnection(conn -> {
-            try (PreparedStatement ps = conn.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getLong("cnt") : 0L;
             }
         });

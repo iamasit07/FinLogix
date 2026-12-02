@@ -1,30 +1,28 @@
 package com.finlogix.dao;
 
-import com.finlogix.beans.Role;
-import com.finlogix.dao.impl.JdbcRoleDao;
-import com.finlogix.enums.RoleCode;
-import com.finlogix.exceptions.BusinessRuleException;
-import com.finlogix.exceptions.DuplicateResourceException;
-import com.finlogix.support.TestDbSupport;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.finlogix.beans.Role;
+import com.finlogix.dao.impl.JdbcRoleDao;
+import com.finlogix.enums.RoleCode;
+import com.finlogix.exceptions.BusinessRuleException;
+import com.finlogix.exceptions.DuplicateResourceException;
+import com.finlogix.support.TestDbSupport;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
 class RoleDaoTest extends TestDbSupport {
 
     private Role ensureRole(RoleDao roleDao, RoleCode code, String displayName, int level) {
-        return roleDao.findByCode(code)
-                .orElseGet(() -> roleDao.save(new Role(null, code, displayName, level)));
+        return roleDao.findByCode(code).orElseGet(() -> roleDao.save(new Role(null, code, displayName, level)));
     }
 
     @Nested
@@ -64,16 +62,16 @@ class RoleDaoTest extends TestDbSupport {
             RoleDao roleDao = new JdbcRoleDao(transactionManager());
             ensureRole(roleDao, RoleCode.ROLE_STOREKEEPER, "Storekeeper", 3);
 
-            assertThrows(DuplicateResourceException.class, () ->
-                    roleDao.save(new Role(null, RoleCode.ROLE_STOREKEEPER, "Duplicate Storekeeper", 3)));
+            assertThrows(DuplicateResourceException.class,
+                    () -> roleDao.save(new Role(null, RoleCode.ROLE_STOREKEEPER, "Duplicate Storekeeper", 3)));
         }
 
         @Test
         void rejectsOutOfRangeAuthorityLevelCheckConstraint() {
             RoleDao roleDao = new JdbcRoleDao(transactionManager());
 
-            assertThrows(BusinessRuleException.class, () ->
-                    roleDao.save(new Role(null, RoleCode.ROLE_PROCUREMENT_CLERK, "Invalid Level", 4)));
+            assertThrows(BusinessRuleException.class,
+                    () -> roleDao.save(new Role(null, RoleCode.ROLE_PROCUREMENT_CLERK, "Invalid Level", 4)));
         }
     }
 

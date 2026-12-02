@@ -1,20 +1,19 @@
 package com.finlogix.config;
 
-import com.finlogix.stub.NoOpTransactionManager;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import java.lang.reflect.Proxy;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.finlogix.stub.NoOpTransactionManager;
+import java.lang.reflect.Proxy;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class TransactionManagerTest {
 
@@ -59,13 +58,12 @@ class TransactionManagerTest {
         DatabaseConfig stubConfig = new StubDatabaseConfig(state);
         TransactionManager txManager = new TransactionManager(stubConfig);
 
-        IllegalStateException thrown = assertThrows(IllegalStateException.class, () ->
-                txManager.executeInTransactionVoid(() -> {
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> txManager.executeInTransactionVoid(() -> {
                     txManager.executeInTransactionVoid(() -> {
                         throw new IllegalStateException("boom");
                     });
-                })
-        );
+                }));
 
         assertEquals("boom", thrown.getMessage());
         assertFalse(txManager.isTransactionActive());
@@ -133,10 +131,8 @@ class TransactionManagerTest {
             state.openCount.incrementAndGet();
             state.closed.set(false);
             state.autoCommit.set(true);
-            return (Connection) Proxy.newProxyInstance(
-                    Connection.class.getClassLoader(),
-                    new Class<?>[]{Connection.class},
-                    (proxy, method, args) -> switch (method.getName()) {
+            return (Connection) Proxy.newProxyInstance(Connection.class.getClassLoader(),
+                    new Class<?>[]{Connection.class}, (proxy, method, args) -> switch (method.getName()) {
                         case "getAutoCommit" -> state.autoCommit.get();
                         case "setAutoCommit" -> {
                             state.autoCommit.set((Boolean) args[0]);
@@ -156,8 +152,7 @@ class TransactionManagerTest {
                             yield null;
                         }
                         default -> null;
-                    }
-            );
+                    });
         }
     }
 }

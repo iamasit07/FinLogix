@@ -1,7 +1,6 @@
 package com.finlogix.dto;
 
 import com.finlogix.beans.VendorProductQuote;
-
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -18,12 +17,8 @@ public class VendorProductQuoteResponse {
     private final int leadTimeDays;
     private final OffsetDateTime updatedAt;
 
-    public VendorProductQuoteResponse(UUID quoteId,
-                                      UUID vendorId,
-                                      UUID productId,
-                                      BigDecimal quotedUnitPrice,
-                                      int leadTimeDays,
-                                      OffsetDateTime updatedAt) {
+    public VendorProductQuoteResponse(UUID quoteId, UUID vendorId, UUID productId, BigDecimal quotedUnitPrice,
+            int leadTimeDays, OffsetDateTime updatedAt) {
         this.quoteId = quoteId;
         this.vendorId = vendorId;
         this.productId = productId;
@@ -33,14 +28,8 @@ public class VendorProductQuoteResponse {
     }
 
     public static VendorProductQuoteResponse from(VendorProductQuote quote) {
-        return new VendorProductQuoteResponse(
-                quote.getQuoteId(),
-                quote.getVendorId(),
-                quote.getProductId(),
-                quote.getQuotedUnitPrice(),
-                quote.getLeadTimeDays(),
-                quote.getUpdatedAt()
-        );
+        return new VendorProductQuoteResponse(quote.getQuoteId(), quote.getVendorId(), quote.getProductId(),
+                quote.getQuotedUnitPrice(), quote.getLeadTimeDays(), quote.getUpdatedAt());
     }
 
     public UUID getQuoteId() {

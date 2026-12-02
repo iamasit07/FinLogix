@@ -15,7 +15,6 @@ import com.finlogix.service.AnalyticsService;
 import com.finlogix.util.CsvUtils;
 import com.finlogix.util.MoneyUtils;
 import com.finlogix.util.ValidationUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,24 +27,14 @@ import java.util.UUID;
  */
 public class AnalyticsServiceImpl implements AnalyticsService {
 
-    private static final List<String> SKU_CSV_HEADERS = List.of(
-            "SKU",
-            "Product Description",
-            "Sport Category",
-            "Available Units",
-            "Landed Cost (INR)",
-            "Catalog Price (INR)",
-            "Unit Margin (%)",
-            "Locked Capital (INR)"
-    );
+    private static final List<String> SKU_CSV_HEADERS = List.of("SKU", "Product Description", "Sport Category",
+            "Available Units", "Landed Cost (INR)", "Catalog Price (INR)", "Unit Margin (%)", "Locked Capital (INR)");
 
     private final AnalyticsDao analyticsDao;
     private final UserDao userDao;
     private final TransactionManager transactionManager;
 
-    public AnalyticsServiceImpl(AnalyticsDao analyticsDao,
-                                UserDao userDao,
-                                TransactionManager transactionManager) {
+    public AnalyticsServiceImpl(AnalyticsDao analyticsDao, UserDao userDao, TransactionManager transactionManager) {
         this.analyticsDao = Objects.requireNonNull(analyticsDao, "analyticsDao must not be null");
         this.userDao = Objects.requireNonNull(userDao, "userDao must not be null");
         this.transactionManager = Objects.requireNonNull(transactionManager, "transactionManager must not be null");
@@ -70,12 +59,10 @@ public class AnalyticsServiceImpl implements AnalyticsService {
             totalLandedValue = MoneyUtils.scale(totalLandedValue);
             totalCatalogValue = MoneyUtils.scale(totalCatalogValue);
 
-            BigDecimal embeddedProfit = MoneyUtils.max(
-                    MoneyUtils.ZERO,
+            BigDecimal embeddedProfit = MoneyUtils.max(MoneyUtils.ZERO,
                     MoneyUtils.scale(totalCatalogValue.subtract(totalLandedValue)));
             BigDecimal portfolioMarginPct = MoneyUtils.isPositive(totalCatalogValue)
-                    ? MoneyUtils.divide(
-                            totalCatalogValue.subtract(totalLandedValue).multiply(MoneyUtils.ONE_HUNDRED),
+                    ? MoneyUtils.divide(totalCatalogValue.subtract(totalLandedValue).multiply(MoneyUtils.ONE_HUNDRED),
                             totalCatalogValue)
                     : MoneyUtils.ZERO;
 
@@ -98,24 +85,11 @@ public class AnalyticsServiceImpl implements AnalyticsService {
 
             BigDecimal discountLeakage = MoneyUtils.orZero(analyticsDao.calculateDiscountLeakage());
 
-            return new AnalyticsSummaryDto(
-                    totalLandedValue,
-                    totalCatalogValue,
-                    embeddedProfit,
-                    portfolioMarginPct,
-                    discountLeakage,
-                    totalCommittedSpend,
-                    totalDamageLossInr,
-                    totalOpenB2bExposure,
-                    analyticsDao.countActiveProducts(),
-                    analyticsDao.countLowStockProducts(),
-                    analyticsDao.countOpenAlerts(),
-                    analyticsDao.countPendingApprovals(),
-                    categories,
-                    vendorSpendBreakdown,
-                    creditAudits,
-                    skus
-            );
+            return new AnalyticsSummaryDto(totalLandedValue, totalCatalogValue, embeddedProfit, portfolioMarginPct,
+                    discountLeakage, totalCommittedSpend, totalDamageLossInr, totalOpenB2bExposure,
+                    analyticsDao.countActiveProducts(), analyticsDao.countLowStockProducts(),
+                    analyticsDao.countOpenAlerts(), analyticsDao.countPendingApprovals(), categories,
+                    vendorSpendBreakdown, creditAudits, skus);
         });
     }
 
@@ -124,8 +98,8 @@ public class AnalyticsServiceImpl implements AnalyticsService {
         ValidationUtils.requireNonNull(productId, "productId");
         return transactionManager.executeInTransaction(() -> {
             requireExecutiveAnalyticsAccess(actingUserId);
-            return analyticsDao.findSkuTraceability(productId)
-                    .orElseThrow(() -> new ResourceNotFoundException("Product not found for traceability: " + productId));
+            return analyticsDao.findSkuTraceability(productId).orElseThrow(
+                    () -> new ResourceNotFoundException("Product not found for traceability: " + productId));
         });
     }
 
@@ -142,32 +116,22 @@ public class AnalyticsServiceImpl implements AnalyticsService {
                 BigDecimal landedCost = MoneyUtils.orZero(sku.getLandedCost());
                 BigDecimal sellingPrice = MoneyUtils.orZero(sku.getSellingPrice());
                 BigDecimal unitMarginPct = MoneyUtils.isPositive(sellingPrice)
-                        ? MoneyUtils.divide(
-                                sellingPrice.subtract(landedCost).multiply(MoneyUtils.ONE_HUNDRED),
+                        ? MoneyUtils.divide(sellingPrice.subtract(landedCost).multiply(MoneyUtils.ONE_HUNDRED),
                                 sellingPrice)
                         : MoneyUtils.ZERO;
-                BigDecimal lockedCapital = MoneyUtils.multiply(
-                        BigDecimal.valueOf(sku.getAvailableQty()),
-                        landedCost);
+                BigDecimal lockedCapital = MoneyUtils.multiply(BigDecimal.valueOf(sku.getAvailableQty()), landedCost);
 
-                rows.add(CsvUtils.formatRow(List.of(
-                        sku.getSkuCode(),
-                        sku.getProductName(),
-                        sku.getSportCategory(),
-                        Integer.toString(sku.getAvailableQty()),
-                        landedCost.toPlainString(),
-                        sellingPrice.toPlainString(),
-                        unitMarginPct.toPlainString(),
-                        lockedCapital.toPlainString()
-                )));
+                rows.add(CsvUtils.formatRow(List.of(sku.getSkuCode(), sku.getProductName(), sku.getSportCategory(),
+                        Integer.toString(sku.getAvailableQty()), landedCost.toPlainString(),
+                        sellingPrice.toPlainString(), unitMarginPct.toPlainString(), lockedCapital.toPlainString())));
             }
             return String.join("\r\n", rows);
         });
     }
 
     private void requireExecutiveAnalyticsAccess(UUID actingUserId) {
-        AuthorizationSupport.requireActiveActorWithAnyRole(
-                userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER, RoleCode.ROLE_ACCOUNTANT);
+        AuthorizationSupport.requireActiveActorWithAnyRole(userDao, actingUserId, RoleCode.ROLE_SHOP_OWNER,
+                RoleCode.ROLE_ACCOUNTANT);
     }
 
     private List<VendorSpendDto> normalizeSpendShares(List<VendorSpendDto> rawVendors, BigDecimal totalCommittedSpend) {
@@ -178,19 +142,10 @@ public class AnalyticsServiceImpl implements AnalyticsService {
             BigDecimal sharePct = hasSpend
                     ? MoneyUtils.divide(committed.multiply(MoneyUtils.ONE_HUNDRED), totalCommittedSpend)
                     : MoneyUtils.ZERO;
-            result.add(new VendorSpendDto(
-                    vendor.getVendorId(),
-                    vendor.getLegalName(),
-                    vendor.isActive(),
-                    vendor.getPoCount(),
-                    committed,
-                    sharePct,
-                    vendor.getDeliveredOrders(),
-                    MoneyUtils.orZero(vendor.getOnTimeRatePct()),
-                    MoneyUtils.orZero(vendor.getDefectRatePct()),
-                    MoneyUtils.orZero(vendor.getTotalDamageLossInr()),
-                    vendor.getReliabilityStatus()
-            ));
+            result.add(new VendorSpendDto(vendor.getVendorId(), vendor.getLegalName(), vendor.isActive(),
+                    vendor.getPoCount(), committed, sharePct, vendor.getDeliveredOrders(),
+                    MoneyUtils.orZero(vendor.getOnTimeRatePct()), MoneyUtils.orZero(vendor.getDefectRatePct()),
+                    MoneyUtils.orZero(vendor.getTotalDamageLossInr()), vendor.getReliabilityStatus()));
         }
         return result;
     }

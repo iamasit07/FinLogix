@@ -1,12 +1,12 @@
 package com.finlogix.dto;
 
 import com.finlogix.enums.ReliabilityStatus;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Read-only procurement spend concentration and reliability loss audit per vendor.
+ * Read-only procurement spend concentration and reliability loss audit per
+ * vendor.
  */
 public class VendorSpendDto {
 
@@ -22,17 +22,9 @@ public class VendorSpendDto {
     private final BigDecimal totalDamageLossInr;
     private final ReliabilityStatus reliabilityStatus;
 
-    public VendorSpendDto(UUID vendorId,
-                          String legalName,
-                          boolean active,
-                          long poCount,
-                          BigDecimal committedSpend,
-                          BigDecimal spendSharePct,
-                          long deliveredOrders,
-                          BigDecimal onTimeRatePct,
-                          BigDecimal defectRatePct,
-                          BigDecimal totalDamageLossInr,
-                          ReliabilityStatus reliabilityStatus) {
+    public VendorSpendDto(UUID vendorId, String legalName, boolean active, long poCount, BigDecimal committedSpend,
+            BigDecimal spendSharePct, long deliveredOrders, BigDecimal onTimeRatePct, BigDecimal defectRatePct,
+            BigDecimal totalDamageLossInr, ReliabilityStatus reliabilityStatus) {
         this.vendorId = vendorId;
         this.legalName = legalName;
         this.active = active;

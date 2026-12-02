@@ -1,7 +1,8 @@
 package com.finlogix.exceptions;
 
 /**
- * Thrown when input validation fails (blank fields, invalid GSTIN/phone, negative quantities, or FK violations).
+ * Thrown when input validation fails (blank fields, invalid GSTIN/phone,
+ * negative quantities, or FK violations).
  */
 public class ValidationException extends FinLogixException {
 

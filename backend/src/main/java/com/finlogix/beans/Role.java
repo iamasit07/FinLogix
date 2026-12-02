@@ -1,7 +1,6 @@
 package com.finlogix.beans;
 
 import com.finlogix.enums.RoleCode;
-
 import java.util.Objects;
 import java.util.UUID;
 
@@ -75,11 +74,7 @@ public class Role {
 
     @Override
     public String toString() {
-        return "Role{" +
-                "roleId=" + roleId +
-                ", roleCode=" + roleCode +
-                ", displayName='" + displayName + '\'' +
-                ", authorityLevel=" + authorityLevel +
-                '}';
+        return "Role{" + "roleId=" + roleId + ", roleCode=" + roleCode + ", displayName='" + displayName + '\''
+                + ", authorityLevel=" + authorityLevel + '}';
     }
 }

@@ -2,7 +2,6 @@ package com.finlogix.dto;
 
 import com.finlogix.beans.PurchaseOrder;
 import com.finlogix.enums.PurchaseOrderStatus;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -27,18 +26,10 @@ public class PurchaseOrderResponse {
     private final OffsetDateTime createdAt;
     private final List<PurchaseOrderItemResponse> items;
 
-    public PurchaseOrderResponse(UUID poId,
-                                 String poNumber,
-                                 UUID vendorId,
-                                 UUID createdBy,
-                                 UUID approvedBy,
-                                 PurchaseOrderStatus status,
-                                 BigDecimal totalAmount,
-                                 LocalDate expectedDeliveryDate,
-                                 boolean riskyVendorOrder,
-                                 String cancelReason,
-                                 OffsetDateTime createdAt,
-                                 List<PurchaseOrderItemResponse> items) {
+    public PurchaseOrderResponse(UUID poId, String poNumber, UUID vendorId, UUID createdBy, UUID approvedBy,
+            PurchaseOrderStatus status, BigDecimal totalAmount, LocalDate expectedDeliveryDate,
+            boolean riskyVendorOrder, String cancelReason, OffsetDateTime createdAt,
+            List<PurchaseOrderItemResponse> items) {
         this.poId = poId;
         this.poNumber = poNumber;
         this.vendorId = vendorId;
@@ -57,20 +48,9 @@ public class PurchaseOrderResponse {
         List<PurchaseOrderItemResponse> itemResponses = po.getItems() == null
                 ? List.of()
                 : po.getItems().stream().map(PurchaseOrderItemResponse::from).toList();
-        return new PurchaseOrderResponse(
-                po.getPoId(),
-                po.getPoNumber(),
-                po.getVendorId(),
-                po.getCreatedBy(),
-                po.getApprovedBy(),
-                po.getStatus(),
-                po.getTotalAmount(),
-                po.getExpectedDeliveryDate(),
-                po.isRiskyVendorOrder(),
-                po.getCancelReason(),
-                po.getCreatedAt(),
-                itemResponses
-        );
+        return new PurchaseOrderResponse(po.getPoId(), po.getPoNumber(), po.getVendorId(), po.getCreatedBy(),
+                po.getApprovedBy(), po.getStatus(), po.getTotalAmount(), po.getExpectedDeliveryDate(),
+                po.isRiskyVendorOrder(), po.getCancelReason(), po.getCreatedAt(), itemResponses);
     }
 
     public UUID getPoId() {

@@ -2,12 +2,12 @@ package com.finlogix.dto;
 
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Read-only B2B customer credit utilization and cumulative discount exposure audit DTO.
+ * Read-only B2B customer credit utilization and cumulative discount exposure
+ * audit DTO.
  */
 public class CustomerCreditAuditDto {
 
@@ -22,16 +22,9 @@ public class CustomerCreditAuditDto {
     private final BigDecimal cumulativeDiscountGranted;
     private final long openOrderCount;
 
-    public CustomerCreditAuditDto(UUID customerId,
-                                  String companyName,
-                                  CustomerType customerType,
-                                  CustomerStatus status,
-                                  BigDecimal creditLimit,
-                                  BigDecimal openExposure,
-                                  BigDecimal remainingHeadroom,
-                                  BigDecimal utilizationPct,
-                                  BigDecimal cumulativeDiscountGranted,
-                                  long openOrderCount) {
+    public CustomerCreditAuditDto(UUID customerId, String companyName, CustomerType customerType, CustomerStatus status,
+            BigDecimal creditLimit, BigDecimal openExposure, BigDecimal remainingHeadroom, BigDecimal utilizationPct,
+            BigDecimal cumulativeDiscountGranted, long openOrderCount) {
         this.customerId = customerId;
         this.companyName = companyName;
         this.customerType = customerType;

@@ -1,7 +1,6 @@
 package com.finlogix.beans;
 
 import com.finlogix.enums.PurchaseOrderStatus;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -11,7 +10,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Domain entity mapped to {@code purchase_orders} and its {@code purchase_order_items}.
+ * Domain entity mapped to {@code purchase_orders} and its
+ * {@code purchase_order_items}.
  */
 public class PurchaseOrder {
 
@@ -31,18 +31,9 @@ public class PurchaseOrder {
     public PurchaseOrder() {
     }
 
-    public PurchaseOrder(UUID poId,
-                         String poNumber,
-                         UUID vendorId,
-                         UUID createdBy,
-                         UUID approvedBy,
-                         PurchaseOrderStatus status,
-                         BigDecimal totalAmount,
-                         LocalDate expectedDeliveryDate,
-                         boolean riskyVendorOrder,
-                         String cancelReason,
-                         OffsetDateTime createdAt,
-                         List<PurchaseOrderItem> items) {
+    public PurchaseOrder(UUID poId, String poNumber, UUID vendorId, UUID createdBy, UUID approvedBy,
+            PurchaseOrderStatus status, BigDecimal totalAmount, LocalDate expectedDeliveryDate,
+            boolean riskyVendorOrder, String cancelReason, OffsetDateTime createdAt, List<PurchaseOrderItem> items) {
         this.poId = poId;
         this.poNumber = poNumber;
         this.vendorId = vendorId;

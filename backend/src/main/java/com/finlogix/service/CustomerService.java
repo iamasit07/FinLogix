@@ -6,7 +6,6 @@ import com.finlogix.dto.UpdateCustomerCreditLimitRequest;
 import com.finlogix.dto.UpdateCustomerRequest;
 import com.finlogix.enums.CustomerStatus;
 import com.finlogix.enums.CustomerType;
-
 import java.util.List;
 import java.util.UUID;
 

@@ -2,13 +2,13 @@ package com.finlogix.dao;
 
 import com.finlogix.beans.PurchaseOrder;
 import com.finlogix.enums.PurchaseOrderStatus;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Data access contract for {@code purchase_orders} and {@code purchase_order_items}.
+ * Data access contract for {@code purchase_orders} and
+ * {@code purchase_order_items}.
  */
 public interface PurchaseOrderDao {
 
@@ -22,8 +22,5 @@ public interface PurchaseOrderDao {
 
     List<PurchaseOrder> findAll(PurchaseOrderStatus statusFilter);
 
-    PurchaseOrder updateStatus(UUID poId,
-                               PurchaseOrderStatus status,
-                               UUID approvedBy,
-                               String cancelReason);
+    PurchaseOrder updateStatus(UUID poId, PurchaseOrderStatus status, UUID approvedBy, String cancelReason);
 }
