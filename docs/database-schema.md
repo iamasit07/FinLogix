@@ -1,6 +1,6 @@
 # FinLogix — PostgreSQL Database Schema Specification (Single-Warehouse UUID Edition)
 
-> **Ground Truth Sync:** This document matches `finlogix_postgresql_setup.sql` column-for-column (PostgreSQL 13+, native UUIDs, `TIMESTAMPTZ`, `NUMERIC`). Run `finlogix_postgresql_setup.sql` in your PostgreSQL database (`finlogix_db` / `finlogix_test`) before running DAO integration tests.
+> **Ground Truth Sync:** This document matches `backend/src/main/resources/sql/setup.sql` column-for-column (PostgreSQL 13+, native UUIDs, `TIMESTAMPTZ`, `NUMERIC`). Run `backend/src/main/resources/sql/setup.sql` in your PostgreSQL database (`finlogix_db` / `finlogix_test`) before running DAO integration tests.
 
 ---
 

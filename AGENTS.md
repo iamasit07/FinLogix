@@ -18,7 +18,7 @@
 Read the relevant specification before writing or modifying any code. If a conflict ever arises, resolve it in this exact order:
 
 1. `AGENTS.md` — Global boundaries, active stack, and coding standards (this file).
-2. `finlogix_postgresql_setup.sql` — Executable PostgreSQL 13+ DDL, indexes, views, and v2.0.0 UUID seed data.
+2. `backend/src/main/resources/sql/setup.sql` — Executable PostgreSQL 13+ DDL, indexes, and `v_vendor_reliability` view.
 3. `docs/database-schema.md` — Synced schema reference, generated columns, and PostgreSQL-to-JDBC type mappings.
 4. `docs/business-logic.md` — Exact formulas, rounding rules, guardrail precedence, transactions, locking, and exception mappings.
 5. `docs/backend-jdbc-guide.md` — Maven project layout, `BaseDao` & `TransactionManager` patterns, pure JUnit 5 testing rules, and Spring migration readiness.

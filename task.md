@@ -2,7 +2,7 @@
 
 > **Instructions for Agent:**
 >
-> 1. Read `AGENTS.md`, `docs/database-schema.md`, `docs/business-logic.md`, `docs/backend-jdbc-guide.md`, `docs/api-and-state-machines.md`, and `finlogix_postgresql_setup.sql` before starting.
+> 1. Read `AGENTS.md`, `docs/database-schema.md`, `docs/business-logic.md`, `docs/backend-jdbc-guide.md`, `docs/api-and-state-machines.md`, and `backend/src/main/resources/sql/setup.sql` before starting.
 > 2. Execute **ONE phase/module at a time** and **STOP** for user review after completing it. Never auto-advance to the next module.
 > 3. Keep code in the monolithic package-by-layer structure (`config`, `util`, `exceptions`, `enums`, `beans`, `dto`, `dao`, `dao.impl`, `service`, `service.impl`) under `com.finlogix` — do NOT create feature subpackages.
 > 4. Run `mvn test` after finishing each module and report the exact Maven Surefire summary (`Tests run: X, Failures: 0, Errors: 0, Skipped: 0`). Never accept `Tests run: 0`.
@@ -16,7 +16,7 @@
 - [x] Single-warehouse **Victory Sports Emporium** domain finalized (8 sports SKUs, 4 vendors, 4 B2B + 1 Walk-In customer).
 - [x] Legacy multi-warehouse, multi-tenant, and Logistics modules removed.
 - [x] `frontend/` prototype audited and synced with `frontend/data/seed_data.json` (v2.0.0 UUID schema).
-- [x] `finlogix_postgresql_setup.sql` verified for PostgreSQL 13+ (16 tables, 11 indexes, `v_vendor_reliability` view, full UUID seed dataset).
+- [x] `backend/src/main/resources/sql/setup.sql` verified for PostgreSQL 13+ (16 tables, 11 indexes, `v_vendor_reliability` view).
 
 ---
 
@@ -86,12 +86,12 @@
 
 **Tables:** `products`
 
-- [ ] **Beans & DTOs:** `Product`, create/update/adjust-stock DTOs.
-- [ ] **DAO + JDBC Impl + Manual Stub:**
+- [x] **Beans & DTOs:** `Product`, create/update/adjust-stock DTOs.
+- [x] **DAO + JDBC Impl + Manual Stub:**
   - `ProductDao` / `JdbcProductDao` / `InMemoryProductDao` including `findBySkuCode`, `findShortfalls` (`is_active = TRUE AND available_qty < reorder_point`), `findByIdForUpdate` (`SELECT * FROM products WHERE product_id = ? FOR UPDATE`), and `adjustStock` (updates `available_qty`, increments `version += 1`).
-- [ ] **Service + Constructor-Injected Impl:**
+- [x] **Service + Constructor-Injected Impl:**
   - `ProductService` / `ProductServiceImpl` (unique SKU, non-negative stock/cost/price checks, `adjustStock` throwing `InsufficientStockException` if `available_qty + delta < 0`).
-- [ ] **JUnit 5 Tests (Positive, Negative, Edge):**
+- [x] **JUnit 5 Tests (Positive, Negative, Edge):**
   - `ProductDaoTest`, `ProductServiceTest`.
 
 ---
@@ -100,16 +100,22 @@
 
 **Tables / Views:** `vendors`, `vendor_product_quotes`, `v_vendor_reliability`
 
-- [ ] **Beans & DTOs:** `Vendor`, `VendorProductQuote`, `VendorReliabilityDto`, `ShortfallItemDto`, `VendorComparisonOptionDto`.
-- [ ] **DAOs + JDBC Impls + Manual Stubs:**
+- [x] **Beans & DTOs (Vendors & Quotes):** `Vendor`, `VendorProductQuote`, create/update/upsert DTOs.
+- [x] **Beans & DTOs (Shortfall Scorecard):** `VendorReliabilityDto`, `ShortfallItemDto`, `VendorComparisonOptionDto`.
+- [x] **DAOs + JDBC Impls + Manual Stubs (Vendors & Quotes):**
   - `VendorDao` / `JdbcVendorDao` / `InMemoryVendorDao`.
   - `VendorProductQuoteDao` / `JdbcVendorProductQuoteDao` / `InMemoryVendorProductQuoteDao` (native PostgreSQL `ON CONFLICT (vendor_id, product_id) DO UPDATE ... RETURNING`).
+- [x] **DAO + JDBC Impl + Manual Stub (Reliability View):**
   - `VendorReliabilityDao` / `JdbcVendorReliabilityDao` / `InMemoryVendorReliabilityDao` (queries `v_vendor_reliability` and the Shortfall Vendor Comparison SQL).
-- [ ] **Services + Constructor-Injected Impls:**
-  - `VendorService` / `VendorServiceImpl` (vendor CRUD with 15-char GSTIN & 10-digit Indian phone validation, plus `upsertVendorQuote` — single owner for quote upserts).
+- [x] **Services + Constructor-Injected Impls (Vendors & Quotes):**
+  - `VendorService` / `VendorServiceImpl` (vendor CRUD with 15-char GSTIN & 10-digit Indian phone validation).
+  - `VendorProductQuoteService` / `VendorProductQuoteServiceImpl` (quote create/upsert/lookups for active vendor & product).
+- [x] **Service + Constructor-Injected Impl (Shortfall Comparison):**
   - `InventoryShortfallService` / `InventoryShortfallServiceImpl` (active shortfalls + `effective_unit_cost = quoted_unit_price / (1 - defect_rate_pct/100)` with divide-by-zero guard at `100%` defect rate, ranked by `effective_unit_cost ASC` nulls last, tie-break `on_time_rate_pct DESC`, setting `isRecommended` and `requiresOwnerApproval`).
-- [ ] **JUnit 5 Tests (Positive, Negative, Edge):**
-  - `VendorDaoTest`, `VendorProductQuoteDaoTest`, `VendorReliabilityDaoTest`, `VendorServiceTest`, `InventoryShortfallServiceTest`.
+- [x] **JUnit 5 Tests (Vendors & Quotes):**
+  - `VendorDaoTest`, `VendorProductQuoteDaoTest`, `VendorServiceTest`, `VendorProductQuoteServiceTest`.
+- [x] **JUnit 5 Tests (Reliability & Shortfall):**
+  - `VendorReliabilityDaoTest`, `InventoryShortfallServiceTest`.
 
 ---
 
@@ -117,14 +123,14 @@
 
 **Tables:** `customers`
 
-- [ ] **Beans & DTOs:** `Customer`, create/update DTOs.
-- [ ] **DAO + JDBC Impl + Manual Stub:**
+- [x] **Beans & DTOs:** `Customer`, create/update DTOs.
+- [x] **DAO + JDBC Impl + Manual Stub:**
   - `CustomerDao` / `JdbcCustomerDao` / `InMemoryCustomerDao`.
-- [ ] **Service + Constructor-Injected Impl:**
+- [x] **Service + Constructor-Injected Impl:**
   - `CustomerService` / `CustomerServiceImpl`:
     - `B2B`: require non-blank `company_name`, valid unique 15-char `gstin`, valid Indian `phone` (if provided), `credit_limit >= 0.00`.
     - `WALK_IN`: automatically normalize `gstin = null` and `credit_limit = 0.00`.
-- [ ] **JUnit 5 Tests (Positive, Negative, Edge):**
+- [x] **JUnit 5 Tests (Positive, Negative, Edge):**
   - `CustomerDaoTest`, `CustomerServiceTest`.
 
 ---
@@ -133,21 +139,21 @@
 
 **Tables:** `approval_requests`, `financial_alerts`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`
 
-- [ ] **Governance Data Layer (required by Procurement & Sales transactions):**
+- [x] **Governance Data Layer (required by Procurement & Sales transactions):**
   - Beans: `ApprovalRequest`, `FinancialAlert`.
   - `ApprovalRequestDao` / `JdbcApprovalRequestDao` / `InMemoryApprovalRequestDao`.
   - `FinancialAlertDao` / `JdbcFinancialAlertDao` / `InMemoryFinancialAlertDao` (including check for existing `OPEN` alert by `product_id` + `alert_type`).
   - DAO tests: `ApprovalRequestDaoTest`, `FinancialAlertDaoTest`.
-- [ ] **Procurement & GRN Data Layer:**
+- [x] **Procurement & GRN Data Layer:**
   - Beans & DTOs: `PurchaseOrder`, `PurchaseOrderItem`, `GoodsReceipt`, `GoodsReceiptItem`, create/cancel/receive DTOs.
   - `PurchaseOrderDao` / `JdbcPurchaseOrderDao` / `InMemoryPurchaseOrderDao` (omit generated `line_total` on `INSERT`/`UPDATE`, read via `RETURNING`/`SELECT`).
   - `GoodsReceiptDao` / `JdbcGoodsReceiptDao` / `InMemoryGoodsReceiptDao` (omit generated `usable_qty` on `INSERT`/`UPDATE`, read via `RETURNING`/`SELECT`).
   - DAO tests: `PurchaseOrderDaoTest`, `GoodsReceiptDaoTest`.
-- [ ] **Service + Constructor-Injected Impl (`ProcurementService` / `ProcurementServiceImpl`):**
+- [x] **Service + Constructor-Injected Impl (`ProcurementService` / `ProcurementServiceImpl`):**
   - `createPurchaseOrder` (transactional): active vendor + valid lines, `baseline_price` defaults to `product.landed_cost`, guardrail evaluation (`RISKY_VENDOR > PRICE_SPIKE > PO_LIMIT_EXCEEDED`), zero tripped -> `APPROVED` (`approved_by = null`); >=1 tripped -> `PENDING_APPROVAL` + exactly ONE `approval_requests` row with `" & "` combined `threshold_text`; insert `OPEN` `PRICE_SPIKE_ALERT` per spiked item.
   - `cancelPurchaseOrder` (transactional): non-blank `cancelReason`, allowed ONLY from `PENDING_APPROVAL`/`APPROVED`, cascades linked `PENDING` approvals to `REJECTED` (`"PO Cancelled: " + cancelReason`).
   - `receivePurchaseOrder` (transactional): allowed ONLY from `APPROVED`, validate `damaged_qty <= received_qty`, `delay_days = MAX(0, actual - expected)`, increment `products.available_qty += usable_qty` and `version += 1`, set PO `RECEIVED`, re-query `v_vendor_reliability`, raise `VENDOR_QUALITY_ALERT` ONLY when `total_damaged > 0 OR (delay_days > 0 AND reliability_status == HIGH_RISK)`.
-- [ ] **Service Tests (Positive, Negative, Edge):**
+- [x] **Service Tests (Positive, Negative, Edge):**
   - `ProcurementServiceTest` (covering multi-guardrail precedence, `0.00` limit, `damaged_qty == received_qty`, on-time undamaged `HIGH_RISK` receipt producing zero alert).
 
 ---
@@ -156,13 +162,13 @@
 
 **Tables:** `sales_orders`, `sales_order_items`
 
-- [ ] **Beans & DTOs:** `SalesOrder`, `SalesOrderItem`, create-order DTOs.
-- [ ] **DAO + JDBC Impl + Manual Stub:**
+- [x] **Beans & DTOs:** `SalesOrder`, `SalesOrderItem`, create-order DTOs.
+- [x] **DAO + JDBC Impl + Manual Stub:**
   - `SalesOrderDao` / `JdbcSalesOrderDao` / `InMemorySalesOrderDao` (omit generated `net_payable` & `line_total` on `INSERT`/`UPDATE`, implement `calculateOpenCustomerExposure` summing `net_payable` where `status NOT IN ('COMPLETED', 'CANCELLED', 'REJECTED')`).
-- [ ] **Service + Constructor-Injected Impl (`SalesService` / `SalesServiceImpl`):**
+- [x] **Service + Constructor-Injected Impl (`SalesService` / `SalesServiceImpl`):**
   - `createSalesOrder` (transactional): validate `ACTIVE` customer & active products, freeze `unit_cost_snapshot = product.landed_cost`, normalize `WALK_IN` -> `SHOP_PICKUP` + `delivery_charge = 0.00` (skip credit check), normalize `SHOP_PICKUP` -> `delivery_charge = 0.00`, enforce B2B `openExposure + netPayable <= creditLimit` (exact `==` allowed; breach -> `CreditLimitExceededException`), enforce discount gate (`<= max_discount_pct` -> `AUTO_APPROVED`, `>` -> `PENDING_APPROVAL` + `DISCOUNT_CAP_EXCEEDED` approval).
   - `completeSalesOrder` (transactional): allowed ONLY from `AUTO_APPROVED`/`APPROVED`, sort distinct `product_id`s ascending UUID and lock via `findByIdForUpdate`, verify `available_qty >= quantity`, deduct stock & bump `version += 1`, set `COMPLETED`, raise `LOW_STOCK_ALERT` if `available_qty < reorder_point` and no `OPEN` alert exists for that product.
-- [ ] **JUnit 5 Tests (Positive, Negative, Edge):**
+- [x] **JUnit 5 Tests (Positive, Negative, Edge):**
   - `SalesOrderDaoTest`, `SalesServiceTest` (exact credit boundary, exact discount boundary, exact `available_qty == ordered_qty`, duplicate low-stock alert suppression).
 
 ---
@@ -171,7 +177,7 @@
 
 **Tables:** `approval_requests`, `financial_alerts`, `purchase_orders`, `sales_orders`, `products`
 
-- [ ] **Services + Constructor-Injected Impls:**
+- [x] **Services + Constructor-Injected Impls:**
   - `ApprovalService` / `ApprovalServiceImpl`:
     - `getPendingApprovals` and transactional `processDecision(approvalId, decision, remarks, reviewerUserId)`.
     - Allow ONLY `PENDING` requests and `APPROVED`/`REJECTED` decisions.
@@ -182,7 +188,7 @@
     - `resolvePriceSpikeAndReprice(productId, newSellingPrice, actingUserId)` (transactional: validate `> 0`, update `products.selling_price`, resolve all `OPEN` `PRICE_SPIKE_ALERT` rows for `productId`).
     - Margin-preserving recommended reprice calculation (fallback `0.25` when `base_margin_ratio <= 0`).
     - `simulateSupplyChainShock` (validates `vendor_defect_pct < 100`, computes inflated cost, effective unit cost, eroded margin %, recommended price).
-- [ ] **JUnit 5 Tests (Positive, Negative, Edge):**
+- [x] **JUnit 5 Tests (Positive, Negative, Edge):**
   - `ApprovalServiceTest`, `FinancialAlertServiceTest`.
 
 ---
@@ -191,14 +197,15 @@
 
 **Tables:** Cross-table read-only aggregations across all domains
 
-- [ ] **Analytics Layer:**
+- [x] **Analytics Layer:**
   - DTOs: `AnalyticsSummaryDto`, `CategoryValuationDto`, `SkuUnitEconomicsDto`, `SkuTraceabilityDto`, `VendorSpendDto`, `CustomerCreditAuditDto`.
   - `AnalyticsDao` / `JdbcAnalyticsDao` / `InMemoryAnalyticsDao` (portfolio valuation, category breakdown, discount leakage, vendor spend & damage loss, customer credit audit, SKU traceability).
   - `AnalyticsService` / `AnalyticsServiceImpl` (summary orchestration, traceability, RFC-4180 CSV export with exact required header columns and proper quoting/escaping).
-- [ ] **Tests & End-to-End Verification:**
-  - `AnalyticsDaoTest`, `AnalyticsServiceTest`.
+- [x] **Tests & End-to-End Verification:**
+  - `AnalyticsDaoTest`, `AnalyticsServiceTest`, `CsvUtilsTest`.
   - `integration/FinLogixEndToEndTest.java` (full rolled-back PostgreSQL lifecycle tests: Shortfall -> Risky PO -> Owner Approval -> Damaged/Late GRN -> Vendor Reliability & Quality Alert; Excess Discount B2B Quote -> Approval -> Sale Completion -> Stock Deduction & Low Stock Alert; Price Spike -> Reprice & Alert Resolution).
-- [ ] **Final Spring-Migration Readiness Audit:**
+  - `FinLogixMasterTestSuite.java` (`@Suite` single-go runner with `junit-platform-suite` executing all 151 tests via `mvn test` and `mvn test -Dtest=FinLogixMasterTestSuite`).
+- [x] **Final Spring-Migration Readiness Audit:**
   - Verify zero `new Jdbc*Dao()` instantiations inside `service.impl`.
   - Verify zero Spring, Hibernate/JPA, Lombok, or Mockito dependencies in `pom.xml` or `src/`.
   - Verify zero `double`/`float` used for monetary or percentage fields.

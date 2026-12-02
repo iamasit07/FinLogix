@@ -114,7 +114,7 @@ Do **not** force a rigid generic `CrudDao<T, ID>` interface across composite-key
 
 ### A. DAO Tests (`src/test/java/com/finlogix/dao/`)
 
-- Connect to a dedicated PostgreSQL test database (`finlogix_test` pre-loaded with `finlogix_postgresql_setup.sql`).
+- Connect to a dedicated PostgreSQL test database (`finlogix_test` pre-loaded with `backend/src/main/resources/sql/setup.sql`).
 - Use `TestDbSupport` (`@BeforeEach` opens a transaction on `TransactionManager` with `autoCommit = false`; `@AfterEach` unconditionally calls `rollback()` and closes the connection).
 - Because `TransactionManager` is re-entrant, even transactional service/integration tests executed inside `TestDbSupport` cleanly roll back at the end of every test, keeping `finlogix_test` spotless.
 
