@@ -1,13 +1,18 @@
-# FinLogix — Backend Development Execution Plan (Java 17 + JDBC + JUnit 5)
+# FinLogix — Backend Development Execution Plan
 
-> **Instructions for Agent:**
+> **Instructions for Active Segment 2 Agents (Spring Boot 3 Microservices):**
 >
-> 1. Read `AGENTS.md`, `docs/database-schema.md`, `docs/business-logic.md`, `docs/backend-jdbc-guide.md`, `docs/api-and-state-machines.md`, and `backend/src/main/resources/sql/setup.sql` before starting.
-> 2. Execute **ONE phase/module at a time** and **STOP** for user review after completing it. Never auto-advance to the next module.
-> 3. Keep code in the monolithic package-by-layer structure (`config`, `util`, `exceptions`, `enums`, `beans`, `dto`, `dao`, `dao.impl`, `service`, `service.impl`) under `com.finlogix` — do NOT create feature subpackages.
-> 4. Run `mvn test` after finishing each module and report the exact Maven Surefire summary (`Tests run: X, Failures: 0, Errors: 0, Skipped: 0`). Never accept `Tests run: 0`.
-> 5. If PostgreSQL (`finlogix_test`) is unreachable or schema mismatches occur, **STOP and ask** — never disable, `@Disabled`, skip, or mock out `*DaoTest` classes to force a green build.
-> 6. Mark `[x]` items complete only after all positive, negative, and edge-case tests for that module pass.
+> 1. Read `AGENTS.md`, `docs/database-schema.md`, `docs/business-logic.md`, `docs/api-and-state-machines.md`, and `backend/sql/setup.sql` before starting. Treat `docs/backend-jdbc-guide.md` and `backend/_legacy_jdbc_ref/` as **archived Segment 1 reference only**.
+> 2. Execute **ONE MS-Phase at a time** and **STOP** for user review after completing it. Never auto-advance to the next phase.
+> 3. Follow the multi-module Maven layout (`backend/common` plain JAR + 6 Spring Boot 3 services on ports `8021`–`8026`; ports `8020` and `8027`–`8029` reserved). **Do NOT add `spring-boot-starter-security`.**
+> 4. Use Spring Data JPA (`maximum-pool-size: 5`, `open-in-view: false`, `ddl-auto: validate`/`none`), Spring `RestClient` for `/internal/v1/**` (`X-Internal-Service-Key`), and custom stateless JWT (`jjwt`) via `JwtAuthInterceptor` + `ActorContext`.
+> 5. Run `mvn test` across the affected modules (and full reactor when verified) and report the exact Maven Surefire summary (`Tests run: X, Failures: 0, Errors: 0, Skipped: 0`). Never accept `Tests run: 0`.
+> 6. If PostgreSQL (`finlogix_test`) is unreachable or schema mismatches occur, **STOP and ask** — never disable, `@Disabled`, or skip tests to force a green build.
+> 7. Mark `[x]` items complete only after all positive, negative, and edge-case tests for that phase pass.
+
+---
+
+# Segment 1: Plain Java + JDBC + JUnit 5 Monolith (COMPLETED)
 
 ---
 
@@ -210,3 +215,111 @@
   - Verify zero Spring, Hibernate/JPA, Lombok, or Mockito dependencies in `pom.xml` or `src/`.
   - Verify zero `double`/`float` used for monetary or percentage fields.
   - Run `mvn clean test` and confirm 100% pass with full non-zero test count.
+
+---
+
+# Segment 2: Spring Boot 3 Microservices Migration
+
+## MS-Phase 0: Multi-Module Parent POM, `backend/common` & 6 Service Skeletons (`8021`–`8026`)
+
+**Goal:** Establish the multi-module Maven reactor under `backend/`, preserve the completed Segment 1 codebase read-only in `backend/_legacy_jdbc_ref/` (with shared DDL at `backend/sql/setup.sql`), implement `backend/common` as a plain shared JAR, and stand up compiling/bootable skeletons for all 6 Spring Boot 3 microservices.
+
+### Deliverables
+
+- [x] **Legacy Preservation & Shared Schema Layout:**
+  - Preserve Segment 1 plain-JDBC code read-only under `backend/_legacy_jdbc_ref/` for reference until MS-Phase 4 deletion.
+  - Place canonical PostgreSQL schema at `backend/sql/setup.sql`.
+- [x] **Multi-Module Parent `backend/pom.xml`:**
+  - Java 17, Spring Boot 3.x parent/BOM, `<modules>`: `common`, `auth-policy-service`, `inventory-service`, `procurement-service`, `sales-service`, `governance-service`, `analytics-service`.
+  - Explicitly exclude `spring-boot-starter-security`.
+- [x] **`backend/common` (Plain Shared JAR — NOT a Spring Boot Fat JAR):**
+  - Configure `<packaging>jar</packaging>` with no `spring-boot-maven-plugin` repackaging.
+  - Shared 14 domain enums and 10 `FinLogixException` subclasses.
+  - Shared utilities (`MoneyUtils`, `ValidationUtils`, `PasswordHashUtils`, `CodeGenerator`, `CsvUtils`).
+  - Custom stateless JWT (`jjwt`) token generator/validator, `ActorContext` (carrying `actorId` UUID and roles), `JwtAuthInterceptor`, RBAC role guard annotation/interceptor, and `InternalServiceAuthInterceptor` (verifying `X-Internal-Service-Key` on `/internal/v1/**`).
+  - Shared web plumbing: `GlobalExceptionHandler` (`@RestControllerAdvice` mapping all domain exceptions + optimistic lock/validation errors), shared CORS `WebMvcConfigurer`, and shared `/internal/v1/**` DTOs.
+- [x] **6 Service Skeletons (Reserved ports `8020` and `8027`–`8029` unused):**
+  - `auth-policy-service` (`8021`), `inventory-service` (`8022`), `procurement-service` (`8023`), `sales-service` (`8024`), `governance-service` (`8025`), `analytics-service` (`8026`).
+  - Each module includes `pom.xml` (depending on `common`), `@SpringBootApplication` main class, `application.yml` (`spring.datasource.hikari.maximum-pool-size: 5`, `spring.jpa.open-in-view: false`, `spring.jpa.hibernate.ddl-auto: validate` or `none`, JWT & internal key config), and `RestClient` configuration where needed.
+- [x] **MS-Phase 0 Tests:**
+  - JUnit 5 tests for `backend/common` (`jjwt` token parsing/expiry/invalid signature, `JwtAuthInterceptor`, `InternalServiceAuthInterceptor`, `GlobalExceptionHandler`, shared utilities) and reactor `mvn clean test` passing.
+
+---
+
+## MS-Phase 1: `auth-policy-service` (`8021`) & `inventory-service` (`8022`)
+
+**Goal:** Migrate identity, RBAC policy enforcement, singleton shop policy, and the single-shop product/stock ledger with JPA optimistic + pessimistic locking.
+
+### Deliverables
+
+- [x] **`auth-policy-service` (port `8021`):**
+  - JPA entities & Spring Data repositories for `roles`, `users`, `user_roles`, `shop_policies` (`is_singleton = TRUE`).
+  - Public endpoints: `POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `GET /api/v1/users`, `POST /api/v1/users`, `PUT /api/v1/users/{userId}`, `GET /api/v1/policy`, `PUT /api/v1/policy`.
+  - Derive `actingUserId` / `created_by` / `updated_by` strictly from `ActorContext` (never request bodies); allow exact `0.00` policy values.
+  - Internal endpoints (`/internal/v1/**` protected by `X-Internal-Service-Key`): `GET /internal/v1/policy`, `GET /internal/v1/users/{userId}`.
+- [x] **`inventory-service` (port `8022`):**
+  - JPA entity & repository for `products` with `@Version` on `products.version` and `LockModeType.PESSIMISTIC_WRITE` (`SELECT ... FOR UPDATE`) for stock mutations.
+  - Public endpoints: `GET /api/v1/products` (mask `landedCost` for `ROLE_SALES_OFFICER`), `POST /api/v1/products`, `PUT /api/v1/products/{productId}`, `PATCH /api/v1/products/{productId}/stock`, `GET /api/v1/products/shortfalls`.
+  - Internal endpoints (`/internal/v1/**` protected by `X-Internal-Service-Key`): `GET /internal/v1/products/{productId}`, `POST /internal/v1/products/batch`, `GET /internal/v1/products/shortfalls`, `POST /internal/v1/products/receive-stock`, `POST /internal/v1/products/deduct-stock` (ordered by `product_id ASC`), `PATCH /internal/v1/products/{productId}/selling-price`.
+- [x] **MS-Phase 1 Tests (Positive, Negative, Edge):**
+  - Unit tests, MockMvc controller/JWT/RBAC/internal-key tests, and PostgreSQL JPA/locking integration tests (`finlogix_test`) including `0.00` policy thresholds, `InsufficientStockException` boundaries, and `@Version` / `PESSIMISTIC_WRITE` coverage.
+
+---
+
+## MS-Phase 2: `procurement-service` (`8023`)
+
+**Goal:** Migrate vendors, vendor quotes, shortfall vendor comparison, purchase order guardrails, PO cancellation, and GRN receipt with `RestClient` orchestration.
+
+### Deliverables
+
+- [x] **JPA Persistence (`procurement-service`, port `8023`):**
+  - Entities & repositories for `vendors`, `vendor_product_quotes` (native PostgreSQL `ON CONFLICT (vendor_id, product_id) DO UPDATE`), `purchase_orders`, `purchase_order_items` (`line_total` marked `insertable = false, updatable = false`), `goods_receipts`, `goods_receipt_items` (`usable_qty` marked `insertable = false, updatable = false`), and native queries on `v_vendor_reliability`.
+- [x] **`RestClient` Collaborators (`X-Internal-Service-Key`):**
+  - `auth-policy-service` (`GET /internal/v1/policy`), `inventory-service` (`GET /internal/v1/products/{productId}`, `POST /internal/v1/products/batch`, `GET /internal/v1/products/shortfalls`, `POST /internal/v1/products/receive-stock`), `governance-service` (`POST /internal/v1/approvals`, `POST /internal/v1/approvals/cancel-by-entity`, `POST /internal/v1/alerts`).
+- [x] **Public & Internal Endpoints:**
+  - Public: `GET /api/v1/products/{productId}/vendor-comparison` (and shortfall comparison with `100%` defect divide-by-zero guard), `GET/POST/PUT /api/v1/vendors/**`, `PUT /api/v1/vendors/{vendorId}/quotes`, `GET/POST /api/v1/purchase-orders`, `POST /api/v1/purchase-orders/{poId}/cancel`, `POST /api/v1/purchase-orders/{poId}/receive`.
+  - Derive `created_by` / `received_by` from `ActorContext`; enforce guardrail precedence `RISKY_VENDOR > PRICE_SPIKE > PO_LIMIT_EXCEEDED`, single approval request per PO, `PRICE_SPIKE_ALERT` emission, `usable_qty = received_qty - damaged_qty`, and conditional `VENDOR_QUALITY_ALERT`.
+  - Internal (`/internal/v1/**` protected by `X-Internal-Service-Key`): `POST /internal/v1/purchase-orders/{poId}/decision`.
+- [x] **MS-Phase 2 Tests (Positive, Negative, Edge):**
+  - Unit, MockMvc, `RestClient` (`MockRestServiceServer`), and PostgreSQL JPA integration tests covering multi-guardrail precedence, `0.00` PO limit, `damaged_qty == received_qty`, and on-time undamaged `HIGH_RISK` receipt producing zero alert.
+
+---
+
+## MS-Phase 3: `sales-service` (`8024`) & `governance-service` (`8025`)
+
+**Goal:** Migrate customer management, sales billing/stock deduction, approval queue with Maker != Checker governance, and financial alert / shock simulation workflows.
+
+### Deliverables
+
+- [x] **`sales-service` (port `8024`):**
+  - JPA entities & repositories for `customers`, `sales_orders` (`net_payable` marked `insertable = false, updatable = false`), `sales_order_items` (`line_total` marked `insertable = false, updatable = false`), and `calculateOpenCustomerExposure`.
+  - `RestClient` calls (`X-Internal-Service-Key`) to `auth-policy-service` (`/internal/v1/policy`), `inventory-service` (`/internal/v1/products/batch`, `/internal/v1/products/deduct-stock`), and `governance-service` (`/internal/v1/approvals`, `/internal/v1/alerts`).
+  - Public endpoints: `GET/POST/PUT /api/v1/customers/**` (`B2B` & `WALK_IN` normalization), `GET/POST /api/v1/sales-orders`, `POST /api/v1/sales-orders/{orderId}/complete`.
+  - Internal endpoint (`/internal/v1/**`): `POST /internal/v1/sales-orders/{orderId}/decision`.
+- [x] **`governance-service` (port `8025`):**
+  - JPA entities & repositories for `approval_requests` and `financial_alerts`.
+  - `RestClient` calls (`X-Internal-Service-Key`) to `procurement-service` (`/internal/v1/purchase-orders/{poId}/decision`), `sales-service` (`/internal/v1/sales-orders/{orderId}/decision`), and `inventory-service` (`GET /internal/v1/products/{productId}`, `PATCH /internal/v1/products/{productId}/selling-price`).
+  - Public endpoints: `GET /api/v1/approvals`, `POST /api/v1/approvals/{approvalId}/decision` (strict Maker != Checker `requested_by != actorId` on BOTH `APPROVED` and `REJECTED`), `GET /api/v1/finance/alerts`, `POST /api/v1/finance/alerts/{alertId}/resolve`, `POST /api/v1/finance/products/{productId}/reprice`, `POST /api/v1/finance/shock-simulation`.
+  - Internal endpoints (`/internal/v1/**`): `POST /internal/v1/approvals`, `POST /internal/v1/approvals/cancel-by-entity`, `POST /internal/v1/alerts` (including `LOW_STOCK_ALERT` open-alert deduplication).
+- [x] **MS-Phase 3 Tests (Positive, Negative, Edge):**
+  - Unit, MockMvc, `RestClient`, and PostgreSQL integration tests covering exact credit/discount/stock boundaries, Maker != Checker `403`, duplicate low-stock alert suppression, and shock simulation edge cases.
+
+---
+
+## MS-Phase 4: `analytics-service` (`8026`), Legacy Cleanup & CI/Containerization
+
+**Goal:** Deliver read-only analytics & CSV export, verify cross-service end-to-end flows, remove `_legacy_jdbc_ref/`, and update container/CI definitions for the multi-module microservices build.
+
+### Deliverables
+
+- [x] **`analytics-service` (port `8026`):**
+  - Read-only native SQL queries executed via its own JPA/DB connection (`EntityManager` / `@Query(nativeQuery = true)`, `maximum-pool-size: 5`, `open-in-view: false`).
+  - Public endpoints: `GET /api/v1/analytics/summary`, `GET /api/v1/analytics/products/{productId}/traceability`, `GET /api/v1/analytics/export/csv` (RFC-4180 CSV via `CsvUtils`).
+  - Positive, negative, and edge-case tests against `finlogix_test`.
+- [x] **Cross-Service Integration & Security Verification:**
+  - End-to-end verification of full domain lifecycles across `8021`–`8026`, JWT authentication & RBAC enforcement, `ActorContext` identity isolation, and `X-Internal-Service-Key` rejection on missing/invalid headers.
+- [x] **Legacy Removal:**
+  - Delete `backend/_legacy_jdbc_ref/` once full parity and multi-module `mvn clean test` pass 100%.
+- [x] **Multi-Module `Containerfile` & `Jenkinsfile`:**
+  - Update `Containerfile` for multi-module Spring Boot 3 service packaging (`common` + `8021`–`8026`) and `backend/sql/setup.sql`.
+  - Update `Jenkinsfile` for multi-module Maven build/test across `common` and all 6 services, `backend/sql/setup.sql` schema bootstrap, and container packaging.

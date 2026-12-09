@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${FINLOGIX_TEST_DB_URL:jdbc:postgresql://127.0.0.1:5432/finlogix_test}
+    username: ${FINLOGIX_DB_USER:iamasit07}
+    password: ${FINLOGIX_DB_PASSWORD:asit@123}
+    hikari:
+      maximum-pool-size: 5
+      pool-name: sales-test-hikari-pool
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate

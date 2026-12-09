@@ -1,6 +1,6 @@
 # FinLogix — Order State Machines, RBAC Reference & Future REST API Contracts
 
-> **Phase Note:** REST controllers and Spring Security RBAC enforcement are deferred until the Spring migration phase. The state machines below govern the current plain-JDBC Service layer, while the RBAC matrix and REST contracts serve as the target specification for the frontend prototype and future Spring controllers.
+> **Segment 2 Architecture Note:** These state machines, RBAC rules, and `/api/v1/**` contracts govern the 6 Spring Boot 3 microservices (`8021`–`8026`). Authentication uses custom stateless JWT (`jjwt`) via `JwtAuthInterceptor` and `ActorContext` in `backend/common` (**no `spring-boot-starter-security`**), and inter-service workflows call `/internal/v1/**` over Spring `RestClient` protected by `X-Internal-Service-Key`.
 
 ---
 
@@ -50,7 +50,7 @@ AUTO_APPROVED / APPROVED
 
 ---
 
-## 2. Single-Shop RBAC Matrix (Reference for Frontend & Future Spring Security)
+## 2. Single-Shop RBAC Matrix (Enforced via Custom JWT & `ActorContext`)
 
 | Role (`role_code`) | Level | Permitted Modules | Key Permissions |
 | :--- | :---: | :--- | :--- |
@@ -62,7 +62,7 @@ AUTO_APPROVED / APPROVED
 
 ---
 
-## 3. Target REST API Contracts (UUID Route Parameters — Future Spring Controllers)
+## 3. Target REST API Contracts (UUID Route Parameters — `/api/v1/**`)
 
 ### Shop Policy & Alerts
 - `GET /api/v1/policy` — Returns singleton `shop_policies`.
@@ -96,3 +96,40 @@ AUTO_APPROVED / APPROVED
 - `GET /api/v1/analytics/summary` — Portfolio valuation, category breakdown, discount leakage, vendor spend & damage loss, customer credit audit.
 - `GET /api/v1/analytics/products/{productId}/traceability` — Linked POs, GRN damage items, and Sales Orders for a SKU.
 - `GET /api/v1/analytics/export/csv` — Downloads RFC-4180 SKU unit economics CSV.
+
+---
+
+## 4. Microservice Ownership & Port Routing (`8021`–`8026`)
+
+> **Reserved Ports:** `8020` and `8027`–`8029` are reserved and MUST NOT be assigned to any service below.
+
+| Service | Port | Owned Tables / Views | Public `/api/v1/**` Ownership |
+| :--- | :---: | :--- | :--- |
+| `auth-policy-service` | `8021` | `roles`, `users`, `user_roles`, `shop_policies` | `/api/v1/auth/**` (`POST /login`, `GET /me`), `/api/v1/users/**`, `/api/v1/policy/**` |
+| `inventory-service` | `8022` | `products` | `/api/v1/products`, `/api/v1/products/shortfalls`, `/api/v1/products/{productId}`, `/api/v1/products/{productId}/stock` |
+| `procurement-service` | `8023` | `vendors`, `vendor_product_quotes`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `v_vendor_reliability` | `/api/v1/vendors/**`, `/api/v1/purchase-orders/**`, `/api/v1/products/{productId}/vendor-comparison` |
+| `sales-service` | `8024` | `customers`, `sales_orders`, `sales_order_items` | `/api/v1/customers/**`, `/api/v1/sales-orders/**` |
+| `governance-service` | `8025` | `approval_requests`, `financial_alerts` | `/api/v1/approvals/**`, `/api/v1/finance/**` |
+| `analytics-service` | `8026` | Read-only native SQL queries across shared schema | `/api/v1/analytics/**` |
+
+---
+
+## 5. Internal Inter-Service HTTP Contracts (`/internal/v1/**`)
+
+All cross-service calls use Spring `RestClient` and MUST include the `X-Internal-Service-Key` header verified by `InternalServiceAuthInterceptor` (`backend/common`). Public callers must never reach `/internal/v1/**` without a valid service key.
+
+| Target Service (`Port`) | Endpoint | Caller(s) | Responsibility |
+| :--- | :--- | :--- | :--- |
+| `auth-policy-service` (`8021`) | `GET /internal/v1/policy` | `procurement-service`, `sales-service`, `governance-service` | Returns singleton `shop_policies` thresholds (`poApprovalLimit`, `maxDiscountPct`, `priceSpikeAlertPct`, `minAcceptableMarginPct`, `maxVendorDefectPct`, `minVendorOntimePct`) |
+| `auth-policy-service` (`8021`) | `GET /internal/v1/users/{userId}` | `procurement-service`, `sales-service`, `governance-service` | Validates active user existence / retrieves actor display metadata |
+| `inventory-service` (`8022`) | `GET /internal/v1/products/{productId}` | `procurement-service`, `sales-service`, `governance-service` | Returns single product snapshot (`landedCost`, `sellingPrice`, `availableQty`, `reorderPoint`, `isActive`) |
+| `inventory-service` (`8022`) | `POST /internal/v1/products/batch` | `procurement-service`, `sales-service` | Batch lookup of product snapshots for PO/SO line validation |
+| `inventory-service` (`8022`) | `GET /internal/v1/products/shortfalls` | `procurement-service` | Lists active shortfall SKUs (`is_active = TRUE AND available_qty < reorder_point`) for vendor comparison |
+| `inventory-service` (`8022`) | `POST /internal/v1/products/receive-stock` | `procurement-service` | Locks product rows (`PESSIMISTIC_WRITE`, `product_id ASC`) and increments `available_qty += usableQty`, bumping `@Version` |
+| `inventory-service` (`8022`) | `POST /internal/v1/products/deduct-stock` | `sales-service` | Locks product rows (`PESSIMISTIC_WRITE`, `product_id ASC`), verifies `available_qty >= qty`, deducts stock, bumps `@Version`, and returns updated `availableQty`/`reorderPoint` |
+| `inventory-service` (`8022`) | `PATCH /internal/v1/products/{productId}/selling-price` | `governance-service` | Updates `products.selling_price` (`> 0`) during price-spike resolution |
+| `procurement-service` (`8023`) | `POST /internal/v1/purchase-orders/{poId}/decision` | `governance-service` | Cascades approval `APPROVED` / `REJECTED` + `approved_by` onto `purchase_orders` (enforcing `created_by != approved_by`) |
+| `sales-service` (`8024`) | `POST /internal/v1/sales-orders/{orderId}/decision` | `governance-service` | Cascades approval `APPROVED` / `REJECTED` + `approved_by` onto `sales_orders` (enforcing `created_by != approved_by`) |
+| `governance-service` (`8025`) | `POST /internal/v1/approvals` | `procurement-service`, `sales-service` | Creates single `approval_requests` row (`PURCHASE_ORDER` or `SALES_ORDER`) with trigger precedence and `thresholdText` |
+| `governance-service` (`8025`) | `POST /internal/v1/approvals/cancel-by-entity` | `procurement-service` | Cascades linked `PENDING` approvals to `REJECTED` when a PO is cancelled (`"PO Cancelled: " + cancelReason`) |
+| `governance-service` (`8025`) | `POST /internal/v1/alerts` | `procurement-service`, `sales-service` | Persists `PRICE_SPIKE_ALERT`, `VENDOR_QUALITY_ALERT`, or deduplicated `LOW_STOCK_ALERT` |

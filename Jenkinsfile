@@ -11,14 +11,14 @@ pipeline {
         MAVEN_OPTS      = '-Dmaven.repo.local=.m2/repository'
         PG_IMAGE        = 'postgres:16-alpine'
         PG_CONTAINER    = "finlogix-ci-pg-${env.BUILD_NUMBER}"
-        CI_DB_NAME      = 'finlogix_ci_db'
+        CI_DB_NAME      = 'finlogix_test'
         CI_DB_USER      = 'finlogix_ci'
         CI_DB_PASSWORD  = 'finlogix_ci_pass'
-        IMAGE_TAG       = "finlogix-backend:ci-${env.BUILD_NUMBER}"
+        CI_IMAGE_PREFIX = 'finlogix'
     }
 
     stages {
-        stage('1. Checkout & Compile') {
+        stage('1. Checkout & Compile Reactor') {
             steps {
                 checkout scm
                 sh 'java -version'
@@ -26,19 +26,18 @@ pipeline {
             }
         }
 
-        stage('2. Fast Unit Tests (In-Memory Stubs)') {
+        stage('2. Fast Unit & Web Tests (No DB)') {
             steps {
                 sh '''
                     mvn -f backend/pom.xml -B test \
-                      -Dtest="*ServiceTest,*UtilsTest,CodeGeneratorTest,TransactionManagerTest"
+                      -Dtest="*UtilsTest,CodeGeneratorTest,*TokenProviderTest,*InterceptorTest,*ExceptionHandlerTest,*ServiceTest,*RestClientsTest,*WebMvcTest,*ControllerTest"
                 '''
             }
         }
 
-        stage('3. Start PostgreSQL & Load setup.sql') {
+        stage('3. Start Ephemeral PostgreSQL & Load setup.sql') {
             steps {
                 script {
-                    // Launch an isolated PostgreSQL container on a free host port
                     sh """
                         docker run -d \
                           --name ${PG_CONTAINER} \
@@ -49,7 +48,6 @@ pipeline {
                           ${PG_IMAGE}
                     """
 
-                    // Wait until PostgreSQL accepts connections
                     sh """
                         for i in \$(seq 1 30); do
                           if docker exec ${PG_CONTAINER} pg_isready -U ${CI_DB_USER} -d ${CI_DB_NAME} >/dev/null 2>&1; then
@@ -61,45 +59,64 @@ pipeline {
                         done
                     """
 
-                    // Bootstrap schema, constraints, views, and seed data from setup.sql
                     sh """
                         docker exec -i ${PG_CONTAINER} \
                           psql -v ON_ERROR_STOP=1 -U ${CI_DB_USER} -d ${CI_DB_NAME} \
-                          < backend/src/main/resources/sql/setup.sql
+                          < backend/sql/setup.sql
                     """
 
-                    // Capture the dynamically assigned host port
                     def hostPort = sh(
                         script: "docker port ${PG_CONTAINER} 5432/tcp | awk -F: '{print \$2}'",
                         returnStdout: true
                     ).trim()
 
-                    env.FINLOGIX_DB_URL      = "jdbc:postgresql://127.0.0.1:${hostPort}/${CI_DB_NAME}"
+                    def jdbcUrl = "jdbc:postgresql://127.0.0.1:${hostPort}/${CI_DB_NAME}"
+                    env.FINLOGIX_DB_URL      = jdbcUrl
+                    env.FINLOGIX_TEST_DB_URL = jdbcUrl
                     env.FINLOGIX_DB_USER     = env.CI_DB_USER
                     env.FINLOGIX_DB_PASSWORD = env.CI_DB_PASSWORD
                 }
             }
         }
 
-        stage('4. Full Suite (DAO, Services & E2E)') {
+        stage('4. Full Multi-Module Reactor Test Suite') {
             steps {
-                // DatabaseConfig automatically picks up FINLOGIX_DB_URL / USER / PASSWORD
-                sh 'mvn -f backend/pom.xml -B test -Dtest=FinLogixMasterTestSuite'
+                sh 'mvn -f backend/pom.xml -B test'
             }
         }
 
-        stage('5. Package JAR & Verify Containerfile') {
+        stage('5. Package All 6 JARs & Verify Containerfile') {
             steps {
                 sh 'mvn -f backend/pom.xml -B package -DskipTests'
                 sh """
+                    RUNTIME=""
                     if command -v docker >/dev/null 2>&1; then
-                        docker build -f Containerfile -t ${IMAGE_TAG} .
-                        docker run --rm ${IMAGE_TAG}
+                        RUNTIME=docker
                     elif command -v podman >/dev/null 2>&1; then
-                        podman build -f Containerfile -t ${IMAGE_TAG} .
-                        podman run --rm ${IMAGE_TAG}
+                        RUNTIME=podman
                     else
                         echo "Neither docker nor podman found on agent; skipping image verification."
+                    fi
+
+                    if [ -n "\${RUNTIME}" ]; then
+                        for spec in \
+                            "auth-policy-service:8021" \
+                            "inventory-service:8022" \
+                            "procurement-service:8023" \
+                            "sales-service:8024" \
+                            "governance-service:8025" \
+                            "analytics-service:8026"
+                        do
+                            SVC="\${spec%%:*}"
+                            PORT="\${spec##*:}"
+                            TAG="${CI_IMAGE_PREFIX}-\${SVC}:ci-${BUILD_NUMBER}"
+                            echo "Building \${TAG} (port \${PORT})..."
+                            \${RUNTIME} build -f Containerfile \
+                                --build-arg SERVICE_MODULE="\${SVC}" \
+                                --build-arg SERVICE_PORT="\${PORT}" \
+                                -t "\${TAG}" .
+                            \${RUNTIME} run --rm --entrypoint sh "\${TAG}" -c "test -s /app/app.jar && test -s /app/sql/setup.sql"
+                        done
                     fi
                 """
             }
@@ -108,16 +125,17 @@ pipeline {
 
     post {
         always {
-            // Always destroy the ephemeral DB container and temporary CI image
             sh """
                 docker rm -f ${PG_CONTAINER} >/dev/null 2>&1 || true
-                docker rmi -f ${IMAGE_TAG} >/dev/null 2>&1 || true
+                for svc in auth-policy-service inventory-service procurement-service sales-service governance-service analytics-service; do
+                    docker rmi -f "${CI_IMAGE_PREFIX}-\${svc}:ci-${BUILD_NUMBER}" >/dev/null 2>&1 || true
+                    podman rmi -f "${CI_IMAGE_PREFIX}-\${svc}:ci-${BUILD_NUMBER}" >/dev/null 2>&1 || true
+                done
             """
-            // Publish JUnit test results in Jenkins UI
-            junit allowEmptyResults: true, testResults: 'backend/target/surefire-reports/*.xml'
+            junit allowEmptyResults: true, testResults: 'backend/*/target/surefire-reports/*.xml'
         }
         success {
-            archiveArtifacts artifacts: 'backend/target/*.jar', fingerprint: true, allowEmptyArchive: true
+            archiveArtifacts artifacts: 'backend/*-service/target/*.jar', excludes: 'backend/*-service/target/original-*.jar,backend/*-service/target/*.jar.original', fingerprint: true, allowEmptyArchive: true
         }
     }
 }

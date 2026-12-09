@@ -1,6 +1,12 @@
 # FinLogix — Plain Java, JDBC & JUnit 5 Backend Implementation Guide
 
-> **Scope:** Authoritative engineering blueprint for `backend/` before migrating to Spring Boot 3 and Spring Security 6.
+> [!WARNING]
+> **ARCHIVED / SEGMENT 1 REFERENCE ONLY**
+> This document describes the completed **Segment 1** plain-Java + JDBC monolith (preserved read-only at `backend/_legacy_jdbc_ref/` until MS-Phase 4).
+> **Do NOT apply** plain-JDBC patterns from this file (`BaseDao`, `DatabaseConfig`, `TransactionManager` with `ThreadLocal<Connection>`, `Jdbc*Dao`, or `NoOpTransactionManager`) to **Segment 2** Spring Boot 3 / Spring Data JPA microservices.
+> For active Segment 2 rules, read `AGENTS.md`, `task.md`, and `docs/api-and-state-machines.md`.
+
+> **Historical Scope:** Authoritative engineering blueprint used for Segment 1 (`backend/`) before migrating to Spring Boot 3 microservices.
 
 ---
 

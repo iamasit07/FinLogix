@@ -1,0 +1,31 @@
+server:
+  port: 8023
+
+spring:
+  application:
+    name: procurement-service
+  datasource:
+    url: ${FINLOGIX_DB_URL:jdbc:postgresql://127.0.0.1:5432/finlogix_db}
+    username: ${FINLOGIX_DB_USER:iamasit07}
+    password: ${FINLOGIX_DB_PASSWORD:asit@123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      pool-name: procurement-hikari-pool
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+finlogix:
+  jwt:
+    secret: ${FINLOGIX_JWT_SECRET:VictorySportsEmporiumFinLogixJwtSecretKey2026!}
+    expiration-ms: ${FINLOGIX_JWT_EXPIRATION_MS:86400000}
+  internal:
+    service-key: ${FINLOGIX_INTERNAL_SERVICE_KEY:finlogix-internal-dev-key-2026}
+  services:
+    auth-policy-url: ${FINLOGIX_AUTH_SERVICE_URL:http://127.0.0.1:8021}
+    inventory-url: ${FINLOGIX_INVENTORY_SERVICE_URL:http://127.0.0.1:8022}
+    procurement-url: ${FINLOGIX_PROCUREMENT_SERVICE_URL:http://127.0.0.1:8023}
+    sales-url: ${FINLOGIX_SALES_SERVICE_URL:http://127.0.0.1:8024}
+    governance-url: ${FINLOGIX_GOVERNANCE_SERVICE_URL:http://127.0.0.1:8025}
